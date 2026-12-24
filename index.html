@@ -602,6 +602,8 @@ const CONFIG = {
   WHATSAPP: "959952285933",
   // Paste your Google Apps Script web app URL here (see backend/SETUP.txt).
   // While empty, answers are only kept on the player's own device.
+  // GoatCounter visitor counts: https://wathun.goatcounter.com
+  COUNTER: "https://wathun.goatcounter.com/count",
   ENDPOINT: "https://script.google.com/macros/s/AKfycbxAWsHMjlxyfnUf-Yc4Ji2KsaS7cg6qzt6Ol_YgJuHyFjRKkyzLbU3ouGQi0UKr_bTa/exec"
 };
 
@@ -1591,7 +1593,7 @@ function gameBrief(el){
   const intro=()=>{ B=pickRandom(L.briefs,"lastBrief"); found=[]; falses=0; missPicks=0; log=[];
     const n=B.segs.filter(s=>s.c).length;
     el.innerHTML=`<div class="intro"><span class="round-tag">Round 1 of 2 · random brief</span><h3>A brief from ${esc(B.brand)}</h3>
-      <p>Some lines are useful, and some will cause problems later. Find the <b>${n} problems</b>. Tap a line and you’ll see why it helps or hurts. A useful line counts as a false alarm.</p>
+      <p>Some lines are useful, and some will cause problems later. Find the <b>${n} problems</b>. Tap a line and you’ll see why it helps or hurts. Useful lines are counted as false alarms, but they don’t cost you points.</p>
       <button class="btn" data-go>Open the email ${icon("arrowR",18)}</button></div>`;
     $("[data-go]",el).onclick=round1; };
   const round1=()=>{ const n=B.segs.filter(s=>s.c).length;
@@ -1622,7 +1624,7 @@ function gameBrief(el){
       $("[data-chk]",el).onclick=()=>draw(true); };
     draw(); };
   const finish=()=>{ const n=B.segs.filter(s=>s.c).length, need=B.missing.filter(m=>m.m).length;
-    finishGame(el,"brief",{score:Math.max(0,found.length+missPicks-falses),total:n+need,answers:log,
+    finishGame(el,"brief",{score:found.length+missPicks,total:n+need,answers:log,
       ranks:[{min:.85,t:"Chief Brief Detective",d:"No vague brief gets past you. Your account director owes you coffee."},{min:.6,t:"Sharp Account Exec",d:"You caught most of it. The ones you missed are the ones that cause late-night revisions."},{min:0,t:"Fresh Recruit",d:"Briefs are tricky. Look at the good brief in Technique, then try a new one."}],
       extra:`${esc(B.brand)} brief · ${found.length}/${n} problems · ${missPicks}/${need} missing items · ${falses} false alarm${falses===1?"":"s"}`,onAgain:intro}); };
   intro();
@@ -1702,7 +1704,7 @@ const STATIONS=[
   {k:"cooldown",t:"Cool-down",i:"cards",d:"Key terms"}
 ];
 const prog=id=>store.get("prog_"+id,{});
-const markDone=(id,k)=>{ const p=prog(id); p[k]=true; store.set("prog_"+id,p); };
+const markDone=(id,k)=>{ const p=prog(id); if(!p[k]) track("finished-"+k+"-"+id,true); p[k]=true; store.set("prog_"+id,p); };
 const doneCount=id=>STATIONS.filter(s=>prog(id)[s.k]).length;
 const stamps=()=>IDS.filter(id=>doneCount(id)===STATIONS.length).length;
 
@@ -1804,6 +1806,7 @@ const RUBRICS={
   headline:v=>[
     ["It’s a new headline",words(v.headline)>=4&&!same(v.headline,LESSONS.news.tryit.given),"Write your own version, at least 4 words long."],
     ["Uses one of the client’s stronger facts",/\b60\b|sixty|30 ?%|30 per ?cent|first|direct|village|famil/i.test(v.headline),"The syrup alone isn’t news. Try the 60 families, the 30%, or the first in the city."],
+    ["The numbers match the client’s facts",!!v.headline&&(v.headline.match(/\d+/g)||[]).every(n=>["60","30","40","4","1"].includes(n))&&(!/\b30\b/.test(v.headline)||/more|extra|higher|increase|rise|raise|\bup\b|above|better|boost|grow|jump|\+/i.test(v.headline)),"Check them again. For example, the farmers earn 30% more. They don’t earn 30%."],
     ["Short enough to scan (under 16 words)",words(v.headline)>0&&words(v.headline)<16,"Cut it to 15 words or fewer."],
     ["No hype words",!!v.headline&&!HYPE.test(v.headline),"Words like “exciting” or “innovative” tell people how to feel. Show them the fact instead."],
     ["Names a CATNIPP value and gives a reason",/conflict|action|timel|novel|impact|proxim|promin/i.test(v.why)&&words(v.why)>=5,"Name the value, then say why it matters to readers."]],
@@ -1874,7 +1877,7 @@ function stTechnique(el,id){
     const n=$("[data-partnext]",el); if(n) n.onclick=()=>{ k++; draw(); scrollStage(); };
     $("[data-partback]",el).onclick=()=>{ k=Math.max(0,k-1); draw(); scrollStage(); };
     const seen=store.get("seen_"+id,[]); if(!seen.includes(k)){ seen.push(k); store.set("seen_"+id,seen); }
-    if(seen.length>=mods.length){ markDone(id,"technique"); updateTabs(id); }
+    if(seen.length>=mods.length&&!prog(id).technique){ markDone(id,"technique"); updateTabs(id); logEvent("technique",id,{}); }
     if(k===mods.length-1){ if(seen.length<mods.length) $(".tech-nav",el).insertAdjacentHTML("afterend",`<p class="progress-note">You’ve opened ${seen.length} of ${mods.length} parts. Open them all to get the tick.</p>`); bindAfter(el,id); } };
   draw();
 }
@@ -2019,7 +2022,7 @@ function hub(){
       <div class="about-card"><span class="kick">The Copy Gym</span><div class="ac-row">${IDS.map(id=>`<span style="background:${LESSONS[id].color};${LESSONS[id].dark?"color:#fff":""}">${icon(LESSONS[id].icon,22)}</span>`).join("")}</div><p>4 topics, 20 stations. All brands are made up.</p></div>
     </div>
   </section>
-  <footer>${CONFIG.SITE} · ${CONFIG.AUTHOR} · Brands in the games are made up</footer></div>`;
+  <footer>${CONFIG.SITE} · ${CONFIG.AUTHOR} · Brands in the games are made up · Visits are counted without names</footer></div>`;
 }
 
 function lessonPage(id){
@@ -2036,19 +2039,22 @@ function lessonPage(id){
 }
 
 /* ---------------- router ---------------- */
+window.goatcounter={no_onload:true}; let waiting=[];
+function track(path,event){ const v={path,title:path,event:!!event}; if(window.goatcounter.count) window.goatcounter.count(v); else waiting.push(v); }
+if(CONFIG.COUNTER&&location.protocol==="https:"){ const s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js"; s.dataset.goatcounter=CONFIG.COUNTER; s.onload=()=>{ waiting.forEach(v=>window.goatcounter.count(v)); waiting=[]; }; document.head.appendChild(s); }
 function route(){
   visit++; $$(".modal-bg").forEach(m=>m.remove()); $("#app").inert=false;
   if(stageEl&&stageEl._cleanup) stageEl._cleanup(); stageEl=null;
   const app=$("#app"), m=location.hash.match(/^#\/lesson\/(\w+)/);
   if(m&&LESSONS[m[1]]){
-    const id=m[1]; app.innerHTML=lessonPage(id); document.title=`${LESSONS[id].title} · ${CONFIG.SITE}`;
+    const id=m[1]; track("/topic/"+id); app.innerHTML=lessonPage(id); document.title=`${LESSONS[id].title} · ${CONFIG.SITE}`;
     $$(".tab").forEach(t=>t.onclick=()=>openStation(id,t.dataset.k));
     const start=()=>{ const p=prog(id); const first=STATIONS.find(s=>!p[s.k]); openStation(id,store.get("last_"+id,first?first.k:"warmup"),true); };
     window.scrollTo(0,0);
     start();
   } else {
     if(location.hash&&!location.hash.startsWith("#/")) return;
-    app.innerHTML=hub(); initWhy(); document.title=`${CONFIG.SITE} · Workouts for comms people`; window.scrollTo(0,0);
+    track("/home"); app.innerHTML=hub(); initWhy(); document.title=`${CONFIG.SITE} · Workouts for comms people`; window.scrollTo(0,0);
     $$("[data-scroll]").forEach(a=>a.onclick=e=>{ e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth"}); });
   }
 }
