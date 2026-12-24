@@ -86,7 +86,7 @@ main{padding-bottom:96px}
 .topics a{display:grid;grid-template-columns:56px minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:16px;padding:12px 0;border-bottom:3px solid var(--ink);text-decoration:none}
 .t-n{display:grid;place-items:center;width:52px;height:52px;background:var(--c);color:var(--on,var(--ink));border:3px solid var(--ink);border-radius:50%;font-family:var(--display);font-weight:800;font-size:24px}
 .t-t{font-family:var(--display);font-weight:800;font-size:clamp(23px,4.2vw,42px);line-height:1.05;overflow-wrap:anywhere}
-.t-w{color:var(--ink2)}
+.t-w{color:var(--ink2)}.t-w b{display:block;color:var(--ink)}
 .topics a:hover .t-t{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
 @media(max-width:640px){.topics a{grid-template-columns:44px minmax(0,1fr);gap:2px 12px}.t-n{width:42px;height:42px;font-size:19px;grid-row:1/3}.t-w{font-size:14px}}
 .sec-p{max-width:60ch;margin:-6px 0 20px;color:var(--ink2);font-size:17px}
@@ -195,6 +195,7 @@ footer{font-family:var(--type);font-size:12.5px;color:var(--ink2);text-align:cen
 .choices .btn{padding:14px 8px;font-size:17px}
 .choices.four .btn{font-size:15px;background:var(--paper2)}
 .feedback{border:3px solid var(--ink);border-radius:18px;padding:16px;margin-top:14px;animation:pop .28s}
+[data-next]{scroll-margin-bottom:28px}
 .feedback.ok{background:var(--ok)} .feedback.no{background:var(--no)}
 .verdict{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:21px;margin:0 0 6px}
 .feedback p{margin:0 0 10px} .feedback .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
@@ -217,7 +218,8 @@ footer{font-family:var(--type);font-size:12.5px;color:var(--ink2);text-align:cen
 
 .timer{height:14px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin-bottom:14px}
 .timer i{display:block;height:100%;background:var(--orange);width:100%}
-.sentence{font-family:var(--serif);font-size:clamp(21px,4.6vw,28px);line-height:1.3;text-align:center;min-height:120px;display:grid;place-items:center;padding:8px 4px 16px}
+.sentence{font-family:var(--serif);font-size:clamp(21px,4.6vw,28px);line-height:1.3;text-align:center;min-height:104px;display:grid;place-items:center;padding:4px 4px 14px}
+.nob{white-space:nowrap}
 .blank{display:inline-block;min-width:90px;border-bottom:4px solid var(--ink);margin:0 4px}
 
 .memo{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
@@ -231,6 +233,9 @@ footer{font-family:var(--type);font-size:12.5px;color:var(--ink2);text-align:cen
 .seg.good{background:#e6f7ee}
 .cluelog{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .clue{border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;background:var(--paper2);font-size:14.5px;animation:pop .25s}
+.clue-in{display:block;margin:6px 0 10px;line-height:1.45;scroll-margin:180px 0 24px}
+.cluelog[hidden]{display:none}
+.hud.keep{position:sticky;top:94px;z-index:10;background:var(--paper2);padding:7px 0;margin-bottom:8px}
 .clue b{font-family:var(--display);display:inline-flex;align-items:center;gap:4px}
 .clue.useful{background:#e6f7ee} .clue.miss{border-style:dashed;background:var(--no)}
 .picklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
@@ -240,6 +245,10 @@ footer{font-family:var(--type);font-size:12.5px;color:var(--ink2);text-align:cen
 .pick.on{background:var(--lilac)} .pick.right{background:var(--ok)} .pick.wrong{background:var(--no)} .pick.missed{outline:3px dashed var(--okd);outline-offset:2px}
 
 /* message house game */
+.stage.st-workout{overflow:visible}
+.hand{position:sticky;top:96px;z-index:10;display:flex;align-items:center;gap:10px;background:var(--yellow);border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 12px;margin-bottom:12px;min-height:74px}
+.hand-c{flex:1;min-width:0}.hand-c small{display:block;font-size:13px}.hand-c b{display:block;font-size:16.5px;line-height:1.25}
+.hand .btn{white-space:nowrap}
 .house{display:flex;flex-direction:column;align-items:center;margin:8px 0 16px}
 .roof{width:100%;max-width:540px;display:flex;flex-direction:column}
 .roof .tri{height:56px;background:var(--ink);clip-path:polygon(50% 0,100% 100%,0 100%);position:relative}
@@ -255,9 +264,7 @@ footer{font-family:var(--type);font-size:12.5px;color:var(--ink2);text-align:cen
 .slot-label{display:flex;align-items:center;gap:6px;font-family:var(--type);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:2px 0 6px;color:var(--ink2)}
 .bin{margin-top:14px;border:3px solid var(--ink);border-radius:16px;padding:10px;background:#efe6d4;width:100%;max-width:540px}
 .bin .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.tray{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.piece{border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:9px 11px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-align:left}
-.piece.sel{background:var(--yellow);transform:translate(-1px,-2px) rotate(-1deg)}
+@media(max-width:560px){.house .roof .tri{height:34px}.house .slot{min-height:44px;font-size:12px;padding:4px;line-height:1.25}.house .pcol .slot{min-height:48px}.house .pcol .s-proof{min-height:54px}.house .slot.filled{font-size:12.5px}.house .beam{padding:3px 8px 7px}.house .foundation{padding:7px 8px}.house .bin{margin-top:8px;padding:6px 8px}.house .pillars{padding:6px 4px;gap:5px}.house .slot-label{margin:0 0 4px}}
 
 /* result */
 .result{border:3px solid var(--ink);border-radius:22px;padding:22px 18px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--sh);animation:pop .35s}
@@ -299,12 +306,15 @@ footer{font-family:var(--type);font-size:12.5px;color:var(--ink2);text-align:cen
 .said{margin:0;padding:16px;font-family:var(--serif);font-size:16.5px;line-height:1.6}
 .sub-h{font-family:var(--display);font-weight:800;font-size:20px;margin:26px 0 6px}
 .rating{margin-top:16px;border:3px solid var(--ink);border-radius:18px;padding:16px;background:#fff;animation:pop .3s}
-.stars{display:flex;gap:6px;justify-content:center;color:#d8cdb8}
-.stars span{animation:pop .3s both;animation-delay:var(--d)}
-.stars span.on{color:var(--ink)} .stars span.on .ico{fill:var(--yellow)}
-.r-sum{text-align:center;margin:6px 0 10px;font-family:var(--display)}
 .checks{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-direction:column;gap:6px}
 .checks li{display:flex;gap:8px;align-items:center;font-size:14.5px;padding:7px 10px;border-radius:10px}
+#rating{scroll-margin-top:96px}
+.rating h4{font-family:var(--display);font-weight:800;font-size:21px;margin:20px 0 4px}.rating h4:first-child{margin-top:0}.rating>p{margin:0 0 10px}
+.cr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(26,22,17,.25);font-weight:600}.cr>span{flex:1 1 230px}.cr div{display:flex;gap:6px;flex:0 0 auto}
+.cr button{min-height:40px;padding:5px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--paper);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}.cr button[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
+.craft-next:not(:empty){background:var(--lilac);border-radius:10px;padding:12px 14px;margin:8px 0 0!important}
+.model{border:2.5px solid var(--ink);border-radius:12px;padding:0 14px;background:var(--paper)}.model summary{cursor:pointer;font-weight:700;padding:12px 0}.model dl{margin:0}.model dt{font-weight:700;font-size:14px}.model dd{margin:0 0 10px}.model p{margin:0 0 12px}
+.checks small{display:block;font-size:13px}
 .checks li.y{background:var(--ok)} .checks li.n{background:var(--no)}
 
 /* cool-down */
@@ -322,6 +332,7 @@ footer{font-family:var(--type);font-size:12.5px;color:var(--ink2);text-align:cen
 @keyframes stampin{0%{transform:scale(2) rotate(-10deg);opacity:0}100%{transform:scale(1) rotate(-10deg);opacity:1}}
 
 /* modal */
+.pg{list-style:none;margin:10px 0 0;padding:0}.pg li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(26,22,17,.2);font-weight:600}.pg b{display:flex;gap:4px}.pg i{width:15px;height:15px;border:2px solid var(--ink);border-radius:50%}.pg i.on{background:var(--mint)}
 .modal-bg{position:fixed;inset:0;background:rgba(26,22,17,.55);display:grid;place-items:center;z-index:100;padding:16px;animation:pop .2s}
 .modal{width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper2);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--sh-lg);padding:20px}
 .modal h3{font-family:var(--display);font-size:26px;margin:14px 0 4px}
@@ -446,6 +457,12 @@ footer{font-family:var(--type);font-size:12.5px;color:var(--ink2);text-align:cen
 .tone-card{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:14px}
 .tone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:520px){.tone-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Decoder */
+.dec-m{background:#fff;border:3px solid var(--ink);border-radius:20px 20px 20px 4px;padding:12px 16px}.dec-m p{margin:2px 0 0;font-size:17px;line-height:1.75}
+.dw{font:inherit;font-weight:700;color:inherit;background:var(--yellow);border:0;border-bottom:3px solid var(--ink);border-radius:5px 5px 0 0;padding:1px 5px;cursor:pointer}
+.dw.seen{background:var(--ok)}.dw.on{background:var(--ink);color:var(--yellow)}
+.dec-d{position:sticky;bottom:10px;margin-top:12px;min-height:88px;background:var(--lilac);border:3px solid var(--ink);border-radius:16px;padding:12px 16px}.dec-d h4{font-family:var(--display);font-size:21px;margin:0 0 2px}.dec-d p{margin:0}
 
 /* PESO */
 .peso-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
@@ -579,7 +596,7 @@ const CONFIG = {
   FIRST_NAME: "Wathun",
   SITE: "The Copy Gym",
   // Your public site link, once hosted (used in WhatsApp share text). Leave "" until then.
-  SITE_URL: "",
+  SITE_URL: "https://wathunmyetchai.github.io/CopyGym/",
   LINKEDIN: "https://www.linkedin.com/in/wathunmyetchal",
   // WhatsApp: +959952285933. wa.me links need the digits only, no plus sign.
   WHATSAPP: "959952285933",
@@ -669,7 +686,7 @@ const BRANDS = [
    say:"Look after dry lips while you sleep.",
    care:"Don’t say it “cures” or “heals”. The medical team checks every claim.",
    news:["In shops from 5 November, at the start of the dry season","Tested by 120 office workers for 4 weeks","Dr Nita, skin specialist at Glow Skin, can give interviews","Samples and test results are in the press kit"],
-   notes:"It’s a lip balm but for night. You put it on, you sleep, that’s it. Four dollars, and one pot lasts about three months. It’s for women 18 to 30, office jobs mostly, because the air con destroys your lips. We had 120 of them test it for four weeks. No smell and it doesn’t stick to your pillow. We launch on 5 November because that’s when it gets dry. I want 15,000 pots sold by the end of January. We need a press release, nine posts and six small creators. $10,000, everything in. Ideas on 20 September. The medical team checks the words, then Nina approves.",
+   notes:"It’s a lip balm but for night. You put it on, you sleep, that’s it. Four dollars, and one pot lasts about three months. It’s for women 18 to 30, office jobs mostly, because the air con destroys your lips. We had 120 of them test it for four weeks. No smell and it doesn’t stick to your pillow. We launch on 5 November because that’s when it gets dry. I want 15,000 pots sold by the end of January. We need a press release, nine posts and six small creators. $10,000, everything in. Ideas on 20 September. The medical team checks the words, then May gives the final yes.",
    facts:/\$4|3 months|three months|night|sleep|pillow|120|5 nov|lip/i, check:{goal:/15[,.]?000|15k/i,budget:/10[,.]?000|10k/i,date:/5 nov|nov\w* 5|20 sep|sep\w* 20/i}},
   {id:"green", name:"Green Ride", product:"Monthly Pass", color:"var(--orange)",
    what:"One monthly price for the bike-sharing app, instead of paying per ride.",
@@ -703,7 +720,7 @@ LESSONS.news = {
   where:"Press releases",
   tagline:"Think like an editor. Learn what makes a story news, then decide which pitches get run and which get spiked.",
   mins:"15 min",
-  outcome:"Judge any announcement with CATNIPP and write a press release a journalist would open.",
+  outcome:"Judge any announcement with CATNIPP, know the parts of a press release, and write a headline a journalist would open.",
 
   warmup:[
     {q:"A journalist gets 100+ pitches a day. What makes them open yours?",o:["A clear news angle in the subject line","A long intro about the company","Lots of exclamation marks"],c:0},
@@ -750,7 +767,16 @@ LESSONS.news = {
   ],
 
   game:{
+    show:8, /* half news, half not, picked at random from this list */
     pitches:[
+      {from:"Little Wave",h:"Grandmother, 71, swims her first 25 metres after 8 weeks of lessons",news:true,tags:["Novelty","Action"],note:"One real person can carry a whole story. Ask if she’s happy to be interviewed."},
+      {from:"Mango Moon",h:"Mango Moon buys 40 tonnes of fruit that storms would have left to rot",news:true,tags:["Impact","Timeliness","Action"],note:"It’s useful, it’s happening now, and there’s a number. Lead with the farmers."},
+      {from:"Drizzle",h:"Tiny raincoat maker takes a global sports brand to court over its design",news:true,tags:["Conflict"],note:"Little against big is a story people pick a side on. Check every word with legal first."},
+      {from:"Hush Hotel",h:"Health minister opens a hotel with free rooms for the families of patients",news:true,tags:["Prominence","Impact"],boss:true,note:"A person who matters, plus people who benefit. The families are still the better headline."},
+      {from:"Night Owl",h:"Night Owl wins “Best Laundry” at its own company awards",news:false,tags:[],note:"You can’t give yourself a prize and call it news."},
+      {from:"Sprout Box",h:"Sprout Box reaches 5,000 followers on social media",news:false,tags:[],note:"Say thank you to your followers. A journalist’s readers won’t care."},
+      {from:"The Fix Shop",h:"The Fix Shop celebrates its third birthday with a cake",news:false,tags:[],note:"Birthdays are for staff photos. What changed for customers in three years?"},
+      {from:"Coin Jar",h:"Coin Jar signs an agreement to explore future partnership opportunities",news:false,tags:[],boss:true,note:"It sounds important, but nothing has happened yet. Pitch it when there’s a result."},
       {from:"Pocket Pay",h:"Pocket Pay updates its logo from blue to a slightly darker blue",news:false,tags:[],note:"Nobody outside the brand team will notice. A logo change only becomes news with a bigger story behind it."},
       {from:"Night Owl",h:"Night Owl opens the country’s first laundry where hospital night staff wash for free",news:true,tags:["Novelty","Action","Impact"],note:"A first, plus real people who need it. Lead with the nurses, not the washing machines."},
       {from:"Spark Mobile",h:"Spark Mobile’s CEO says the company is “passionate about innovation”",news:false,tags:[],note:"A quote is not news. What did they actually do? Find the action, then add the quote."},
@@ -760,14 +786,21 @@ LESSONS.news = {
       {from:"Glow Skin",h:"Glow Skin donates 500 sunscreens to a charity fun run",news:false,tags:[],boss:true,note:"Kind, but small CSR isn’t news on its own. Add impact: who benefits, how many, and is it a first?"},
       {from:"Green Ride",h:"Green Ride’s bikes take 4,000 cars off downtown roads in the first month",news:true,tags:["Impact","Proximity","Timeliness"],boss:true,note:"A big local number with a clear effect. This is the story a city editor wants."}
     ],
-    order:[
+    order:[[
       {t:"Riders swap 5,000 torn ponchos for free raincoats",s:"Headline"},
       {t:"20 May · Raincoat brand Drizzle will give free raincoats to 5,000 motorbike riders in the capital this week, in exchange for their torn plastic ponchos.",s:"Intro paragraph"},
       {t:"Riders can swap at 12 petrol stations, from 7am to 7pm. The old plastic will be recycled into bags.",s:"Content"},
       {t:"“I buy a new poncho every month because they always tear,” said Dara, a delivery rider.",s:"Quote"},
       {t:"To find the nearest swap point, visit the Drizzle page.",s:"Call to action"},
       {t:"About Drizzle: Drizzle makes pocket raincoats for motorbike riders. Media contact: name, phone, email.",s:"Boilerplate and media contact"}
-    ]
+    ],[
+      {t:"Free swimming lessons for 200 fishermen before storm season",s:"Headline"},
+      {t:"3 March · Little Wave will teach 200 fishermen in the south to swim this month, free of charge, before the storms arrive in May.",s:"Intro paragraph"},
+      {t:"Classes run every Sunday at two public pools. Each one has a teacher and a lifeguard.",s:"Content"},
+      {t:"“I’ve worked on the water for 20 years and I can’t swim,” said Bo, who has joined the first class.",s:"Quote"},
+      {t:"Fishermen can sign up at the harbour office until 10 March.",s:"Call to action"},
+      {t:"About Little Wave: Little Wave runs swimming lessons for adults. Media contact: name, phone, email.",s:"Boilerplate and media contact"}
+    ]]
   },
 
   tryit:{
@@ -795,7 +828,7 @@ LESSONS.words = {
   title:"Comms Lingo Showdown",
   where:"PR and marketing terms",
   tagline:"Embargo or exclusive? Reach or impressions? Learn the words people use in briefs, newsrooms and reports, then race the clock.",
-  mins:"12 min",
+  mins:"15 min",
   outcome:"Use the everyday terms of PR and marketing correctly, in meetings, emails and reports.",
 
   warmup:[
@@ -804,7 +837,14 @@ LESSONS.words = {
     {q:"A journalist says the story is “under embargo”. That means…",o:["They can’t publish before a set time","It’s been cancelled","It’s only for one outlet"],c:0}
   ],
 
-  learn:["peso","reach","record","cutter"],
+  learn:["decoder","peso","reach","record","cutter"],
+
+  /* [[word|meaning]] becomes a tappable word */
+  messages:[
+    {t:"Launch day",m:"One paper gets the [[exclusive|The story goes to one outlet only, before anyone else.]]. Everyone else gets it under [[embargo|You share the story early, but nobody may publish before the time you agreed.]] until 9am. Send the [[media advisory|A short invite to an event: who, what, when and where.]] today. Check the [[media list|Your list of journalists, with their outlet and contacts.]] and each reporter’s [[beat|The topic a journalist covers, like health or tech.]]. Magazines have a long [[lead time|How early they need your story before it’s printed. Often months.]], so call them first. Everything they need is in the [[press kit|Logos, photos, facts and bios, all in one place.]]. If they publish our CEO’s article, she gets the [[byline|The line that names the writer.]]."},
+    {t:"Crisis day",m:"The app is down! I need a [[holding statement|A short, honest first reply while you find out what happened.]] in an hour, then a [[Q&A document|The hard questions, with approved answers next to them.]] for the CEO. Give her one good [[soundbite|A short line that’s easy to quote.]]. Next month she can write an [[op-ed|An opinion article by an outside expert. Nobody pays for it.]] about safe payments. A real one, not an [[advertorial|A paid ad that looks like an article.]]. And no [[newsjacking|Joining a trending news story to get attention for your brand.]] today, please."},
+    {t:"Report day",m:"This one’s [[B2B|Business to business. You sell to companies. B2C means you sell to people.]], so find a [[KOL|Key opinion leader. An expert or creator that people trust.]] shop owners listen to. Repost the best [[UGC|User-generated content. Photos, videos and reviews made by customers.]]. One [[CTA|Call to action. The one thing you ask people to do next.]] per post. Our [[KPI|Key performance indicator. The number that shows if it worked.]] is 500 sign-ups, and I want more [[share of voice|How much of the talk in your category is about you, compared with competitors.]] than last year."}
+  ],
 
   peso:[
     {k:"P",w:"Paid",d:"You pay for the space.",ex:"Sponsored posts, ads, advertorials"},
@@ -997,7 +1037,8 @@ LESSONS.brief = {
       {k:"deliverables",label:"Deliverables",ph:"e.g. 1 press release, 6 posts",long:false},
       {k:"budget",label:"Budget",ph:"e.g. $8,000",long:false},
       {k:"timeline",label:"Timeline",ph:"Key dates",long:false},
-      {k:"kpi",label:"How we’ll measure success",ph:"e.g. 15 earned articles",long:false}
+      {k:"kpi",label:"How we’ll measure success",ph:"e.g. 15 earned articles",long:false},
+      {k:"ask",label:"2 questions you’d ask the client before you start",ph:"What’s still missing or risky?",long:true}
     ],
     rubric:"brief"
   },
@@ -1279,6 +1320,18 @@ tones:{
 },
 
 /* ---------------- WORDS ---------------- */
+decoder:{
+  t:"Decode your boss", i:"Three messages, 20 words you’ll hear at work. Tap every highlighted word before you go to the workout, because they’re all in the game.",
+  html:L=>`<div class="chips-row">${L.messages.map((m,k)=>`<button class="tchip" data-k="${k}">${esc(m.t)}</button>`).join("")}</div><div class="dec"></div>`,
+  init:(el,L)=>{ const seen=L.messages.map(()=>new Set()); let k=0;
+    const show=()=>{ let n=0; const total=(L.messages[k].m.match(/\[\[/g)||[]).length;
+      $$(".tchip",el).forEach((b,i)=>b.classList.toggle("on",i===k));
+      $(".dec",el).innerHTML=`<div class="dec-m"><small>Your boss</small><p>${esc(L.messages[k].m).replace(/\[\[(.+?)\|(.+?)\]\]/g,(_,w,d)=>`<button class="dw ${seen[k].has(n)?"seen":""}" data-w="${n++}" data-d="${d}">${w}</button>`)}</p></div><div class="dec-d" aria-live="polite"><p class="muted">Tap a highlighted word.</p></div><p class="progress-note"></p>`;
+      const count=()=>{ const all=seen.every((s,i)=>s.size===(L.messages[i].m.match(/\[\[/g)||[]).length); $(".progress-note",el).textContent=all?"All 20 words done. You’re ready for the clock.":`${seen[k].size} of ${total} words in this message`; }; count();
+      $$(".dw",el).forEach(b=>b.onclick=()=>{ $$(".dw",el).forEach(x=>x.classList.remove("on")); b.classList.add("on","seen"); seen[k].add(+b.dataset.w); const d=$(".dec-d",el); d.innerHTML=`<h4>${b.innerHTML}</h4><p></p>`; $("p",d).textContent=b.dataset.d; count(); }); };
+    $$(".tchip",el).forEach(b=>b.onclick=()=>{ k=+b.dataset.k; show(); }); show(); }
+},
+
 peso:{
   t:"The PESO model", i:"Every channel you use fits one of four types. Tap a circle.",
   html:L=>`<div class="peso-wrap"><div class="peso">${L.peso.map((p,k)=>`<button class="pc pc${k}" data-k="${k}"><b>${p.k}</b><span>${p.w}</span></button>`).join("")}</div><div class="peso-info" aria-live="polite"></div></div>`,
@@ -1457,34 +1510,36 @@ const dotsHud = (n, i, marks, score, label) => `<div class="hud"><span>${label} 
 
 /* ---------------- Newsworthy or Not ---------------- */
 function gameNews(el){
-  const G=LESSONS.news.game; let i, score, marks, log, locked, orderScore;
-  const intro=()=>{ i=0;score=0;marks=[];log=[];orderScore=0;
+  const G=LESSONS.news.game; let i, score, marks, log, locked, orderScore, deck, release;
+  const intro=()=>{ i=0;score=0;marks=[];log=[];orderScore=0; release=pickRandom(G.order,"lastRelease");
+    const pick=(news,boss,n)=>shuffle(G.pitches.filter(p=>p.news===news&&!!p.boss===boss)).slice(0,n);
+    deck=[...shuffle([...pick(true,false,G.show/2-1),...pick(false,false,G.show/2-1)]),...shuffle([...pick(true,true,1),...pick(false,true,1)])];
     el.innerHTML=`<div class="intro"><span class="round-tag">Round 1 of 2</span><h3>You’re the news editor</h3>
       <p>8 pitches just landed. <b>Run it</b> if a journalist would care, or <b>spike it</b> if it doesn’t belong in a newsroom. Swipe or tap.</p>
       <button class="btn" data-go>Open the inbox ${icon("arrowR",18)}</button></div>`;
     $("[data-go]",el).onclick=card; };
-  const card=()=>{ locked=false; const p=G.pitches[i];
-    el.innerHTML=`${dotsHud(G.pitches.length,i,marks,score,"Pitch")}
+  const card=()=>{ locked=false; const p=deck[i];
+    el.innerHTML=`${dotsHud(deck.length,i,marks,score,"Pitch")}
       <div class="deck"><article class="pitch" id="pc">${p.boss?'<span class="boss">Heavy set</span>':""}
         <span class="ghost run">RUN IT</span><span class="ghost spike">SPIKE</span>
         <div class="from">From: ${esc(p.from)} · For immediate release</div><p class="hl">${esc(p.h)}</p></article></div>
       <div class="swipe-hint">${icon("arrowL",14)} swipe to spike · swipe to run ${icon("arrowR",14)}</div>
-      <div class="choices"><button class="btn pink" data-a="0">${icon("trash",18)} Spike it</button><button class="btn mint" data-a="1">${icon("send",18)} Run it</button></div><div id="fb"></div>`;
-    $$("[data-a]",el).forEach(b=>b.onclick=()=>answer(b.dataset.a==="1")); swipe($("#pc",el)); };
+      <div class="choices"><button class="btn pink" data-a="0">${icon("trash",18)} Spike it</button><button class="btn mint" data-a="1">${icon("send",18)} Run it</button></div><div id="fb" aria-live="polite"></div>`;
+    $$("[data-a]",el).forEach(b=>b.onclick=()=>answer(b.dataset.a==="1")); swipe($("#pc",el)); scrollStage(); };
   const swipe=c=>{ let x0=null,dx=0; const run=$(".ghost.run",c), sp=$(".ghost.spike",c);
     c.addEventListener("pointerdown",e=>{ if(locked) return; x0=e.clientX; dx=0; c.classList.add("dragging"); c.setPointerCapture(e.pointerId); });
     c.addEventListener("pointermove",e=>{ if(x0===null) return; dx=e.clientX-x0; c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`; run.style.opacity=Math.max(0,dx/90); sp.style.opacity=Math.max(0,-dx/90); });
     const end=()=>{ if(x0===null) return; c.classList.remove("dragging"); x0=null; if(Math.abs(dx)>90) answer(dx>0); else { c.style.transform=""; run.style.opacity=0; sp.style.opacity=0; } };
     c.addEventListener("pointerup",end); c.addEventListener("pointercancel",end); };
-  const answer=said=>{ if(locked) return; locked=true; const p=G.pitches[i], ok=said===p.news;
+  const answer=said=>{ if(locked) return; locked=true; const p=deck[i], ok=said===p.news;
     if(ok) score++; marks[i]=ok; log.push({pitch:p.h,said:said?"run":"spike",correct:ok});
     const c=$("#pc",el); c.style.transform=`translateX(${said?40:-40}px) rotate(${said?4:-4}deg)`; $(said?".ghost.run":".ghost.spike",c).style.opacity=1;
-    $$("[data-a]",el).forEach(b=>b.disabled=true); $(".hud",el).outerHTML=dotsHud(G.pitches.length,i,marks,score,"Pitch");
+    $$("[data-a]",el).forEach(b=>b.disabled=true); $(".hud",el).outerHTML=dotsHud(deck.length,i,marks,score,"Pitch");
     $("#fb",el).innerHTML=`<div class="feedback ${ok?"ok":"no"}"><p class="verdict">${icon(ok?"check":"x",20)} ${ok?"Good call.":"Not quite."} ${p.news?"It’s news.":"Spike it."}</p>
       ${p.tags.length?`<div class="chips">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>`:""}<p>${esc(p.note)}</p>
-      <button class="btn sm" data-next>${i<G.pitches.length-1?"Next pitch":"Go to round 2"} ${icon("arrowR",16)}</button></div>`;
-    $("[data-next]",el).onclick=()=>{ i++; i<G.pitches.length?card():orderRound(); }; };
-  const orderRound=()=>{ const items=shuffle(G.order.map((o,k)=>({...o,k}))); let picked=[];
+      <button class="btn sm" data-next>${i<deck.length-1?"Next pitch":"Go to round 2"} ${icon("arrowR",16)}</button></div>`;
+    $("[data-next]",el).onclick=()=>{ i++; i<deck.length?card():orderRound(); }; showNext(el); };
+  const orderRound=()=>{ const items=shuffle(release.map((o,k)=>({...o,k}))); let picked=[];
     const draw=(done=false)=>{ el.innerHTML=`<div class="intro tight"><span class="round-tag">Round 2 of 2</span><h3>Build the release</h3><p>This release got mixed up. Tap the parts in the right order, top to bottom.</p></div>
       <div class="order-list">${items.map(it=>{ const pos=picked.indexOf(it.k); let cls=pos>-1?"picked":""; if(done) cls=pos===it.k?"right":"wrong";
         return `<button class="order-item ${cls}" data-k="${it.k}" ${done?"disabled":""}><span class="badge">${pos>-1?pos+1:""}</span><span>${esc(it.t)}${done?`<small>${esc(it.s)}</small>`:""}</span>${done&&pos!==it.k?`<span class="goes">goes #${it.k+1}</span>`:""}</button>`; }).join("")}</div>
@@ -1494,38 +1549,38 @@ function gameNews(el){
         if(picked.length===items.length){ orderScore=picked.filter((k,pos)=>k===pos).length; log.push({order:picked}); draw(true); } else draw(); });
       const u=$("[data-undo]",el); if(u) u.onclick=()=>{ picked.pop(); draw(); }; };
     draw(); };
-  const finish=()=>finishGame(el,"news",{score:score+orderScore,total:G.pitches.length+G.order.length,answers:log,
+  const finish=()=>finishGame(el,"news",{score:score+orderScore,total:deck.length+release.length,answers:log,
     ranks:[{min:.85,t:"Front Page Editor",d:"Journalists would open every email you send."},{min:.6,t:"Sharp Desk Reporter",d:"Good instincts. Have another look at CATNIPP before your next set."},{min:0,t:"Newsroom Intern",d:"Everyone starts here. Go back to Technique and try again."}],
-    extra:`Round 1: ${score}/${G.pitches.length} pitches · Round 2: ${orderScore}/${G.order.length} sections`,onAgain:intro});
+    extra:`Round 1: ${score}/${deck.length} pitches · Round 2: ${orderScore}/${release.length} sections`,onAgain:intro});
   intro();
 }
 
 /* ---------------- Comms Lingo Showdown ---------------- */
 function gameWords(el){
-  const G=LESSONS.words.game; let deck,i,score,marks,log,t,timer,speed;
-  const intro=()=>{ el.innerHTML=`<div class="intro"><span class="round-tag">${G.rounds} rounds · ${G.seconds} seconds each</span><h3>Speak the lingo</h3>
-      <p>Pick the right term before the clock runs out. Right or wrong, you’ll see what it means and how people use it at work.</p>
-      <button class="btn" data-go>Start ${icon("stopwatch",18)}</button></div>`; $("[data-go]",el).onclick=start; };
-  const start=()=>{ deck=shuffle(G.pool).slice(0,G.rounds).map(q=>{ const f=Math.random()<.5; return {...q,o:f?[q.o[1],q.o[0]]:q.o,c:f?1-q.c:q.c}; }); i=0;score=0;marks=[];log=[];speed=0; q(); };
+  const G=LESSONS.words.game; let deck,i,score,marks,log,t,timer,speed,timed;
+  const intro=()=>{ el.innerHTML=`<div class="intro"><span class="round-tag">${G.rounds} rounds</span><h3>Speak the lingo</h3>
+      <p>Pick the right term. With the clock on, you get ${G.seconds} seconds each. Right or wrong, you’ll see what it means and how people use it at work.</p>
+      <div class="btn-row center"><button class="btn" data-go>Race the clock ${icon("stopwatch",18)}</button><button class="btn white" data-slow>Practise, no timer</button></div></div>`; $("[data-go]",el).onclick=()=>start(true); $("[data-slow]",el).onclick=()=>start(false); };
+  const start=t0=>{ timed=t0; deck=shuffle(G.pool).slice(0,G.rounds).map(q=>{ const f=Math.random()<.5; return {...q,o:f?[q.o[1],q.o[0]]:q.o,c:f?1-q.c:q.c}; }); i=0;score=0;marks=[];log=[];speed=0; q(); };
   const q=()=>{ const x=deck[i]; t=G.seconds;
-    el.innerHTML=`${dotsHud(deck.length,i,marks,score,"Round")}<div class="timer"><i id="tb"></i></div>
-      <div class="sentence">${esc(x.s).replace("___",'<span class="blank">&nbsp;</span>')}</div>
-      <div class="choices">${x.o.map((o,k)=>`<button class="btn ${k?"blue":""}" data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="fb"></div>`;
+    el.innerHTML=`${dotsHud(deck.length,i,marks,score,"Round")}${timed?`<div class="timer"><i id="tb"></i></div>`:""}
+      <div class="sentence"><span>${esc(x.s).replace(/___(\W*)$/,'<span class="nob"><span class="blank">&nbsp;</span>$1</span>').replace("___",'<span class="blank">&nbsp;</span>')}</span></div>
+      <div class="choices">${x.o.map((o,k)=>`<button class="btn ${k?"blue":""}" data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="fb" aria-live="polite"></div>`;
     $$("[data-k]",el).forEach(b=>b.onclick=()=>answer(+b.dataset.k));
-    clearInterval(timer); const tb=$("#tb",el); requestAnimationFrame(()=>{ tb.style.transition=`width ${G.seconds}s linear`; tb.style.width="0%"; });
-    timer=setInterval(()=>{ t--; if(t<=0) answer(-1); },1000); };
+    clearInterval(timer); const tb=$("#tb",el); if(timed) requestAnimationFrame(()=>{ tb.style.transition=`width ${G.seconds}s linear`; tb.style.width="0%"; });
+    if(timed) timer=setInterval(()=>{ t--; if(t<=0) answer(-1); },1000); scrollStage(); };
   const answer=k=>{ clearInterval(timer); const x=deck[i], ok=k===x.c; if(marks[i]!==undefined) return;
     if(ok){ score++; speed+=t; } marks[i]=ok; log.push({q:x.s,picked:k<0?"(time up)":x.o[k],correct:ok});
-    const tb=$("#tb",el); const w=getComputedStyle(tb).width; tb.style.transition="none"; tb.style.width=w;
+    const tb=$("#tb",el); if(tb){ const w=getComputedStyle(tb).width; tb.style.transition="none"; tb.style.width=w; }
     $$("[data-k]",el).forEach(b=>{ b.disabled=true; const bk=+b.dataset.k; if(bk===x.c) b.classList.add("is-right"); else if(bk===k) b.classList.add("is-wrong"); });
     $(".hud",el).outerHTML=dotsHud(deck.length,i,marks,score,"Round");
     $("#fb",el).innerHTML=`<div class="feedback ${ok?"ok":"no"}"><p class="verdict">${icon(ok?"check":"x",20)} ${k<0?"Time’s up.":ok?"Correct.":"Not this time."}</p>
       <div class="term-card"><p><b>${esc(x.m)}</b></p><p class="usage">${icon("words",16)} ${esc(x.u)}</p></div>
       <button class="btn sm" data-next>${i<deck.length-1?"Next round":"See my score"} ${icon("arrowR",16)}</button></div>`;
-    $("[data-next]",el).onclick=()=>{ i++; i<deck.length?q():finish(); }; };
+    $("[data-next]",el).onclick=()=>{ i++; i<deck.length?q():finish(); }; showNext(el); };
   const finish=()=>finishGame(el,"words",{score,total:deck.length,answers:log,
     ranks:[{min:.9,t:"Lingo Pro",d:"You speak fluent agency. Nobody can lose you in a status meeting."},{min:.6,t:"Fluent in Meetings",d:"Solid. Look again at the terms that tripped you up."},{min:0,t:"Learning the Lingo",d:"Lots of new words. Flip through the Cool-down cards and go again."}],
-    extra:`${score}/${deck.length} correct · ${speed} seconds to spare`,onAgain:intro});
+    extra:timed?`${speed} seconds to spare`:"Practice mode. Try the clock when you’re ready.",onAgain:intro});
   el._cleanup=()=>clearInterval(timer);
   intro();
 }
@@ -1536,19 +1591,22 @@ function gameBrief(el){
   const intro=()=>{ B=pickRandom(L.briefs,"lastBrief"); found=[]; falses=0; missPicks=0; log=[];
     const n=B.segs.filter(s=>s.c).length;
     el.innerHTML=`<div class="intro"><span class="round-tag">Round 1 of 2 · random brief</span><h3>A brief from ${esc(B.brand)}</h3>
-      <p>Some lines are useful, and some will cause problems later. Find the <b>${n} problems</b>. If you tap a useful line, it counts as a false alarm.</p>
+      <p>Some lines are useful, and some will cause problems later. Find the <b>${n} problems</b>. Tap a line and you’ll see why it helps or hurts. A useful line counts as a false alarm.</p>
       <button class="btn" data-go>Open the email ${icon("arrowR",18)}</button></div>`;
     $("[data-go]",el).onclick=round1; };
   const round1=()=>{ const n=B.segs.filter(s=>s.c).length;
     el.innerHTML=`<div class="hud keep"><span id="cnt">Problems 0/${n}</span><span id="fa">False alarms 0</span></div>
       <div class="memo"><div class="memo-h"><span>From: ${esc(B.from)}</span><span>Subject: ${esc(B.subject)}</span></div>
       <div class="memo-b">${B.segs.map((s,k)=>(s.c||s.u)?`<button class="seg" data-k="${k}">${esc(s.t)}</button>`:esc(s.t)).join("")}</div></div>
-      <div class="btn-row center" style="margin-top:14px"><button class="btn" data-done>I’m done ${icon("arrowR",16)}</button></div><div class="cluelog" id="log"></div>`;
-    $$(".seg",el).forEach(b=>b.onclick=()=>{ const k=+b.dataset.k, s=B.segs[k]; if(b.classList.contains("found")||b.classList.contains("false")) return;
-      if(s.c){ found.push(k); b.classList.add("found"); $("#log",el).insertAdjacentHTML("afterbegin",`<div class="clue"><b>${icon("target",15)} ${esc(s.c)}:</b> ${esc(s.n)}</div>`); $("#cnt",el).textContent=`Problems ${found.length}/${n}`; if(found.length===n) toast("All "+n+" problems found"); }
-      else { falses++; b.classList.add("false","shake"); $("#fa",el).textContent=`False alarms ${falses}`; $("#log",el).insertAdjacentHTML("afterbegin",`<div class="clue useful"><b>${icon("check",15)} Actually useful:</b> ${esc(s.u)}</div>`); setTimeout(()=>b.classList.remove("shake"),600); } });
-    $("[data-done]",el).onclick=reveal; };
-  const reveal=()=>{ B.segs.forEach((s,k)=>{ const b=$(`.seg[data-k="${k}"]`,el); if(!b) return; b.disabled=true;
+      <div class="btn-row center" style="margin-top:14px"><button class="btn" data-done>I’m done ${icon("arrowR",16)}</button></div><div class="cluelog" id="log" hidden></div>`;
+    $$(".seg",el).forEach(b=>b.onclick=()=>{ const k=+b.dataset.k, s=B.segs[k], again=b.classList.contains("found")||b.classList.contains("false");
+      const note=s.c?`<b>${icon("target",15)} ${esc(s.c)}:</b> ${esc(s.n)}`:`<b>${icon("check",15)} Actually useful:</b> ${esc(s.u)}`, cls=s.c?"clue":"clue useful";
+      const old=$(".clue-in",el); if(old) old.remove(); b.insertAdjacentHTML("afterend",`<span class="${cls} clue-in" role="status">${note}</span>`); $(".clue-in",el).scrollIntoView({block:"center",behavior:"smooth"});
+      if(again) return; $("#log",el).insertAdjacentHTML("afterbegin",`<div class="${cls}">${note}</div>`);
+      if(s.c){ found.push(k); b.classList.add("found"); $("#cnt",el).textContent=`Problems ${found.length}/${n}`+(found.length===n?". That’s all of them!":""); }
+      else { falses++; b.classList.add("false","shake"); $("#fa",el).textContent=`False alarms ${falses}`; setTimeout(()=>b.classList.remove("shake"),600); } });
+    $("[data-done]",el).onclick=reveal; scrollStage(); };
+  const reveal=()=>{ const open=$(".clue-in",el); if(open) open.remove(); $("#log",el).hidden=false; B.segs.forEach((s,k)=>{ const b=$(`.seg[data-k="${k}"]`,el); if(!b) return; b.disabled=true;
       if(s.c&&!found.includes(k)){ b.classList.add("missed"); $("#log",el).insertAdjacentHTML("afterbegin",`<div class="clue miss"><b>Missed · ${esc(s.c)}:</b> ${esc(s.n)}</div>`); }
       if(s.u&&!b.classList.contains("false")) b.classList.add("good"); });
     log.push({brief:B.id,found:found.map(k=>B.segs[k].c),falseAlarms:falses});
@@ -1578,25 +1636,24 @@ function gameMessage(el){
       <button class="btn" data-go>Start reviewing ${icon("arrowR",18)}</button></div>`; $("[data-go]",el).onclick=item; };
   const item=()=>{ const it=items[i];
     el.innerHTML=`${dotsHud(items.length,i,marks,score,"Message")}<article class="pitch flat"><div class="from">${esc(it.b)}</div><p class="hl">“${esc(it.m)}”</p></article>
-      <div class="choices four">${G.opts.map((o,k)=>`<button class="btn" data-k="${k}">${o}</button>`).join("")}</div><div id="fb"></div>`;
-    $$("[data-k]",el).forEach(b=>b.onclick=()=>answer(+b.dataset.k)); };
+      <div class="choices four">${G.opts.map((o,k)=>`<button class="btn" data-k="${k}">${o}</button>`).join("")}</div><div id="fb" aria-live="polite"></div>`;
+    $$("[data-k]",el).forEach(b=>b.onclick=()=>answer(+b.dataset.k)); scrollStage(); };
   const answer=k=>{ const it=items[i], ok=k===it.c; if(ok) score++; marks[i]=ok; log.push({message:it.m,picked:G.opts[k],correct:ok});
     $$("[data-k]",el).forEach(b=>{ b.disabled=true; const bk=+b.dataset.k; if(bk===it.c) b.classList.add("is-right"); else if(bk===k) b.classList.add("is-wrong"); });
     $(".hud",el).outerHTML=dotsHud(items.length,i,marks,score,"Message");
-    $("#fb",el).innerHTML=`<div class="feedback ${ok?"ok":"no"}"><p class="verdict">${icon(ok?"check":"x",20)} ${ok?"Correct.":"It’s "+G.opts[it.c].toLowerCase()+"."}</p><p>${esc(it.why)}</p>
+    $("#fb",el).innerHTML=`<div class="feedback ${ok?"ok":"no"}"><p class="verdict">${icon(ok?"check":"x",20)} ${ok?"Correct.":it.c===3?"This one’s already great.":"It’s "+G.opts[it.c].toLowerCase()+"."}</p><p>${esc(it.why)}</p>
       ${it.fix?`<div class="fixline">A stronger version: ${esc(it.fix)}</div>`:""}<button class="btn sm" data-next>${i<items.length-1?"Next message":"Round 2: build the house"} ${icon("arrowR",16)}</button></div>`;
-    $("[data-next]",el).onclick=()=>{ i++; i<items.length?item():house(); }; };
+    $("[data-next]",el).onclick=()=>{ i++; i<items.length?item():house(); }; showNext(el); };
   const house=()=>{ const H=pickRandom(G.houses,"lastHouse");
     /* t = where it goes, g = which pillar a proof belongs under */
     const cards=[{t:H.insight,s:"insight"},{t:H.roof,s:"roof"},...H.pillars.flatMap((p,g)=>[{t:p[0],s:"pillar",g},{t:p[1],s:"proof",g}]),...H.bin.map(t=>({t,s:"bin"}))];
-    const tray=shuffle(cards.map((_,k)=>k)); const slots={roof:[null],pillar:[null,null,null],proof:[null,null,null],insight:[null],bin:[null,null]}; let sel=null, checked=false;
-    const placed=()=>Object.values(slots).flat().filter(v=>v!==null);
+    let deck=shuffle(cards.map((_,k)=>k)), checked=false; const slots={roof:[null],pillar:[null,null,null],proof:[null,null,null],insight:[null],bin:[null,null]};
     const right=(t,n)=>{ const c=cards[slots[t][n]]; if(!c||c.s!==t) return false; if(t!=="proof") return true; const above=cards[slots.pillar[n]]; return !!above&&above.s==="pillar"&&above.g===c.g; };
-    const slot=(t,n,label)=>{ const v=slots[t][n], c=v!==null?cards[v]:null; let cls=c?"filled":(sel!==null?"armed":""); if(checked&&c) cls+=right(t,n)?" right":" wrong";
+    const slot=(t,n,label)=>{ const v=slots[t][n], c=v!==null?cards[v]:null; let cls=c?"filled":"armed"; if(checked&&c) cls+=right(t,n)?" right":" wrong";
       return `<button class="slot s-${t} ${cls}" data-t="${t}" data-n="${n}" ${checked?"disabled":""}>${c?esc(c.t):label}</button>`; };
-    const draw=()=>{ const pl=placed(), all=pl.length===cards.length;
-      el.innerHTML=`<div class="intro tight"><span class="round-tag">Round 2 of 3</span><h3>Build the house for ${esc(H.brand)}</h3><p>${esc(H.who)}. Tap a card, then tap where it goes. Put each proof under the pillar it supports, and bin the two cards that don’t belong.</p></div>
-        ${checked?"":`<div class="tray">${tray.filter(k=>!pl.includes(k)).map(k=>`<button class="piece ${sel===k?"sel":""}" data-p="${k}">${esc(cards[k].t)}</button>`).join("")||'<span class="muted small">All cards placed. Check your house below.</span>'}</div>`}
+    const start=()=>{ el.innerHTML=`<div class="intro"><span class="round-tag">Round 2 of 3</span><h3>Build the house for ${esc(H.brand)}</h3><p>${esc(H.who)}.</p><p>You’ll get 10 cards, one at a time. Tap the spot where each one goes. Every proof sits under the pillar it supports, and 2 cards belong in the bin.</p><button class="btn" data-go>Start building ${icon("arrowR",18)}</button></div>`; $("[data-go]",el).onclick=()=>{ draw(); scrollStage(); }; };
+    const draw=()=>{
+      el.innerHTML=`${checked?`<div class="intro tight"><h3>${houseScore} of ${cards.length} in the right place</h3></div>`:`<div class="hand">${deck.length?`<div class="hand-c"><small>Card ${cards.length-deck.length+1} of ${cards.length}: where does it go?</small><b>${esc(cards[deck[0]].t)}</b></div>${deck.length>1?`<button class="btn sm white" data-later>Later</button>`:""}`:`<div class="hand-c"><small>All placed. Tap a card to move it.</small></div><button class="btn sm" data-chk>Check my house</button>`}</div>`}
         <div class="house">
           <div class="roof"><div class="tri"></div><div class="beam">${slot("roof",0,"Key message")}</div></div>
           <div class="pillars">${[0,1,2].map(n=>`<div class="pcol">${slot("pillar",n,"Pillar "+(n+1))}${slot("proof",n,"Its proof")}</div>`).join("")}</div>
@@ -1604,24 +1661,25 @@ function gameMessage(el){
           <div class="bin"><div class="slot-label">${icon("trash",14)} Doesn’t belong</div><div class="slots">${slot("bin",0,"Bin")}${slot("bin",1,"Bin")}</div></div>
         </div>
         ${checked&&houseScore<cards.length?`<div class="feedback no"><p class="verdict">The finished house</p><p><b>${esc(H.roof)}</b></p><ul>${H.pillars.map(p=>`<li><b>${esc(p[0])}:</b> ${esc(p[1])}</li>`).join("")}</ul><p>${esc(H.insight)}</p></div>`:""}
-        <div class="btn-row center">${checked?`<button class="btn" data-r3>Round 3: plan the content ${icon("arrowR",16)}</button>`:`<button class="btn" data-chk ${all?"":"disabled"}>Check my house</button>`}</div>`;
-      $$("[data-p]",el).forEach(b=>b.onclick=()=>{ sel=sel===+b.dataset.p?null:+b.dataset.p; draw(); });
-      $$(".slot",el).forEach(b=>b.onclick=()=>{ const t=b.dataset.t,n=+b.dataset.n; if(slots[t][n]!==null){ slots[t][n]=null; draw(); return; } if(sel===null){ toast("Tap a card first, then a slot"); return; } slots[t][n]=sel; sel=null; draw(); });
-      const c=$("[data-chk]",el); if(c) c.onclick=()=>{ checked=true; houseTotal=cards.length; houseScore=Object.entries(slots).reduce((a,[t,arr])=>a+arr.filter((_,n)=>right(t,n)).length,0); log.push({house:H.brand,correct:houseScore}); draw(); };
+        ${checked?`<div class="btn-row center"><button class="btn" data-r3>Round 3: plan the content ${icon("arrowR",16)}</button></div>`:""}`;
+      const later=$("[data-later]",el); if(later) later.onclick=()=>{ deck.push(deck.shift()); draw(); };
+      $$(".slot",el).forEach(b=>b.onclick=()=>{ const t=b.dataset.t,n=+b.dataset.n, was=slots[t][n];
+        if(was!==null){ slots[t][n]=null; deck.unshift(was); } else if(deck.length) slots[t][n]=deck.shift(); draw(); });
+      const c=$("[data-chk]",el); if(c) c.onclick=()=>{ checked=true; houseTotal=cards.length; houseScore=Object.entries(slots).reduce((a,[t,arr])=>a+arr.filter((_,n)=>right(t,n)).length,0); log.push({house:H.brand,correct:houseScore}); draw(); scrollStage(); };
       const f=$("[data-r3]",el); if(f) f.onclick=()=>content(H); };
-    draw(); };
+    start(); scrollStage(); };
   const content=H=>{ const C=H.content, posts=shuffle(C.posts), pm=[]; let n=0; postScore=0;
     const start=()=>{ el.innerHTML=`<div class="intro tight"><span class="round-tag">Round 3 of 3</span><h3>${esc(H.brand)}’s content pillars</h3></div>
         <div class="cp"><p class="cp-why"><b>${esc(C.same)}.</b> ${esc(C.note)}</p>${C.p.map(p=>`<div class="cp-row"><div><small>${esc(p[1])}</small><b>${esc((m=>m?H.pillars[m[1]-1][0]:H.insight)(p[1].match(/illar (\d)/)))}</b></div>${icon("arrowR",20)}<div class="cp-to"><b>${esc(p[0])}</b></div></div>`).join("")}</div>
         <div class="intro tight"><p>Next, sort 6 post ideas into these pillars. One of them doesn’t fit anywhere.</p><button class="btn" data-go>Sort the posts ${icon("arrowR",18)}</button></div>`; $("[data-go]",el).onclick=post; };
     const post=()=>{ const x=posts[n];
       el.innerHTML=`${dotsHud(posts.length,n,pm,postScore,"Post")}<article class="pitch flat"><div class="from">Post idea for ${esc(H.brand)}</div><p class="hl">${esc(x.t)}</p></article>
-        <div class="choices four">${[...C.p.map(p=>p[0]),"Doesn’t fit"].map((o,k)=>`<button class="btn" data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="fb"></div>`;
+        <div class="choices four">${[...C.p.map(p=>p[0]),"Doesn’t fit"].map((o,k)=>`<button class="btn" data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="fb" aria-live="polite"></div>`;
       $$("[data-k]",el).forEach(b=>b.onclick=()=>{ const k=+b.dataset.k, ok=k===x.p; if(ok) postScore++; pm[n]=ok; log.push({post:x.t,correct:ok});
         $$("[data-k]",el).forEach(o=>{ o.disabled=true; const ok2=+o.dataset.k; if(ok2===x.p) o.classList.add("is-right"); else if(ok2===k) o.classList.add("is-wrong"); });
         $(".hud",el).outerHTML=dotsHud(posts.length,n,pm,postScore,"Post");
         $("#fb",el).innerHTML=`<div class="feedback ${ok?"ok":"no"}"><p class="verdict">${icon(ok?"check":"x",20)} ${ok?"Correct.":"Not this one."}</p><p>${esc(x.why)}</p><button class="btn sm" data-next>${n<posts.length-1?"Next post":"See my score"} ${icon("arrowR",16)}</button></div>`;
-        $("[data-next]",el).onclick=()=>{ n++; n<posts.length?post():finish(posts.length); }; }); };
+        $("[data-next]",el).onclick=()=>{ n++; n<posts.length?post():finish(posts.length); }; showNext(el); }); scrollStage(); };
     start(); scrollStage(); };
   const finish=postTotal=>finishGame(el,"message",{score:score+houseScore+postScore,total:items.length+houseTotal+postTotal,answers:log,
     ranks:[{min:.85,t:"Message Architect",d:"Clients will quote your key messages back to you."},{min:.6,t:"Message Mechanic",d:"You can tell what’s broken. Next step: fix it in one line."},{min:0,t:"Apprentice Builder",d:"Go back to the message house in Technique and rebuild."}],
@@ -1655,6 +1713,7 @@ function confetti(el){ const cols=["var(--pink)","var(--yellow)","var(--blue)","
 const player=()=>store.get("player",null);
 function pid(){ let id=store.get("pid",null); if(!id){ id="p_"+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4); store.set("pid",id); } return id; }
 function logEvent(type,lesson,data){
+  if(!player()){ setTimeout(()=>{ if(!$(".modal-bg")) profileModal(()=>logEvent(type,lesson,data)); },1200); return; }
   const p=player()||{};
   const row={ts:new Date().toISOString(),playerId:pid(),name:p.name||"",level:p.level||"",workplace:p.work||"",lesson:lesson?LESSONS[lesson].title:"",type,score:data.score??"",total:data.total??"",data};
   const local=store.get("log",[]); local.push(row); store.set("log",local.slice(-300));
@@ -1667,7 +1726,8 @@ function profileModal(onDone){
   const m=document.createElement("div"); m.className="modal-bg";
   m.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
     <div class="member-card"><span class="kick">${CONFIG.SITE}</span><b>Membership card</b>${icon("card",26)}</div>
-    <h3 id="mt">${edit?"Your details":"Before your first set"}</h3><p class="muted">${edit?"Change anything here, any time.":"So your scores make sense, tell us a little about you."}</p>
+    <h3 id="mt">${edit?`${stamps()} of ${IDS.length} stamps`:"Nice work!"}</h3><p class="muted">${edit?"Finish all 5 stations in a topic to get its stamp.":"Get your membership card before the next one. It takes 10 seconds."}</p>
+    ${edit?`<ul class="pg">${IDS.map(id=>`<li><span>${esc(LESSONS[id].title)}</span><b>${STATIONS.map(s=>`<i class="${prog(id)[s.k]?"on":""}" title="${s.t}"></i>`).join("")}</b></li>`).join("")}</ul><h4 class="sub-h">Your details</h4>`:""}
     <label>First name<input id="pn" value="${esc(p.name||"")}" placeholder="e.g. Su" autocomplete="given-name"></label>
     <label>Your level<select id="pl">${["","Student or new to comms","Junior (0 to 2 years)","Mid-level (3 to 6 years)","Senior (7+ years)"].map(o=>`<option ${o===p.level?"selected":""} value="${o}">${o||"Choose one"}</option>`).join("")}</select></label>
     <label>Where you work<select id="pw">${["","Agency","In-house","Freelance","Studying","Other"].map(o=>`<option ${o===p.work?"selected":""} value="${o}">${o||"Choose one"}</option>`).join("")}</select></label>
@@ -1676,7 +1736,7 @@ function profileModal(onDone){
   document.body.appendChild(m); $("#app").inert=true;
   const close=save=>{ if(save){ const v={name:$("#pn",m).value.trim(),level:$("#pl",m).value,work:$("#pw",m).value,share:$("#ps",m).checked}; store.set("player",v); if(!edit) logEvent("joined",null,{}); } else if(!edit) store.set("player",{share:false,skipped:true}); m.remove(); $("#app").inert=false; onDone&&onDone(); updatePill(); };
   $("[data-ok]",m).onclick=()=>close(true); $("[data-skip]",m).onclick=()=>close(false); m.onkeydown=e=>{ if(e.key==="Escape") close(false); };
-  setTimeout(()=>$("#pn",m).focus(),50);
+  setTimeout(()=>(edit?$("[data-skip]",m):$("#pn",m)).focus({preventScroll:true}),50);
 }
 
 /* ---------------- result card ---------------- */
@@ -1706,47 +1766,84 @@ function nextOrRest(id,k){
 }
 function bindAfter(el,id){ $$("[data-goto]",el).forEach(b=>b.onclick=()=>openStation(id,b.dataset.goto)); }
 
+/* One good answer per client, shown after players write their own. Not the only right answer. */
+const MODELS={
+  headline:{any:{a:[["Headline","60 farming families earn 30% more as Sunny Brew buys palm sugar direct"],["CATNIPP value","Impact: 60 families earn 30% more. It’s also a first for the city, so there’s Novelty too."]],why:"The people and the change come first. The syrup isn’t even mentioned."}},
+  message:{
+    sunny:{a:[["I want to feel…","Ready for the day, even when I got up late"],["This product gives me…","A warm breakfast and coffee in 2 minutes"],["Key message","Snooze again. Breakfast takes 2 minutes."],["Pillars","Fast: ready in 2 minutes. Real food: eggs cooked in store every morning. Easy to afford: $3 with coffee."],["Content pillars","Morning excuses: the reasons people skip breakfast. Fresh at 6am: meet the person cooking your eggs."]],why:"It’s on the sleeper’s side. It doesn’t tell anyone off for getting up late."},
+    spark:{a:[["I want to feel…","Like I have my own quiet room"],["This product gives me…","One tap that blocks the noise"],["Key message","Your quiet room costs $15."],["Pillars","Quiet: one tap blocks the noise. Lasts all day: 30 hours with the case. Easy to replace: lose one, pay $6."],["Content pillars","Loudest place to study: students send in their worst spots. Study with me: quiet sessions before exams."]],why:"It sells the room, not the earbuds, and the price becomes part of the idea."},
+    pocket:{a:[["I want to feel…","Relaxed about money with my friends"],["This product gives me…","A reminder that comes from the app, not from me"],["Key message","Let the app be the annoying one."],["Pillars","Quick: 3 taps. Never awkward: the app sends the reminder. For the whole table: free for up to 10 people."],["Content pillars","Types of friends at dinner: the one who “forgot” their wallet. Bill confessions: real stories from users."]],why:"It’s funny and honest, and it doesn’t blame the friend who owes money."},
+    glow:{a:[["I want to feel…","Comfortable in my own skin all day at work"],["This product gives me…","Care that works in one go, while I sleep"],["Key message","Your lips can do night shifts."],["Pillars","No effort: use it once, at night. Nice to sleep in: no smell, no sticky pillow. Lasts: one $4 pot for 3 months."],["Content pillars","Air con diaries: life at a freezing desk. Bedside table: what’s next to your bed?"]],why:"It turns “overnight” into a small joke, and it promises nothing medical."},
+    green:{a:[["I want to feel…","Like I don’t have to think about my commute"],["This product gives me…","One price for the whole month"],["Key message","Pay once. Forget about it until next month."],["Pillars","One price: $12 a month. Your choice: pause it any month. Covered in bad weather: a free bus ticket on stormy days."],["Content pillars","What $12 buys: compared with other things in the city. Commute stories: riders and their routes."]],why:"The insight is about worry, so the message takes the worry away."}},
+  pitch:{
+    sunny:{a:[["Subject","Exclusive: the $3 breakfast for people who sleep in"],["Email","Hi Ko Aung, office workers keep telling Sunny Brew they’d rather sleep than eat breakfast. On 3 August, Sunny Brew becomes the first coffee chain in the city to sell a full breakfast for under $4. I’m offering you the exclusive, with an interview with Thida, Head of Food. Would you like to join the tasting at 7am on 2 August? The press kit is ready."]],why:"It opens with the readers, not the brand. The ask is one easy question."},
+    spark:{a:[["Subject","Under embargo: $15 earbuds for noisy homes"],["Email","Hi Su Su, students keep telling Spark Mobile the same thing: there’s nowhere quiet to study. The brand’s new $15 earbuds block noise with one tap. They go on sale on 10 September, and this is under embargo until then. Would you like a test pair and a short call with Vuthy, the Product Lead? The press kit has everything else."]],why:"The problem is bigger than the product, so there’s a story even without the earbuds."},
+    pocket:{a:[["Subject","6 in 10 people were never paid back by a friend"],["Email","Hi Dara, Pocket Pay asked 2,000 users about money and friends. 6 in 10 have paid for someone and never been paid back. The full results are in the press kit, under embargo until 1 October, when the app adds a button that splits the bill. Would you like to speak to the CEO, Maly, before then?"]],why:"The survey is the news. The new button only comes in at the end."},
+    glow:{a:[["Subject","Is your office air con ruining your lips?"],["Email","Hi Thiri, the dry season is coming, and air conditioning makes it worse. Glow Skin tested a new night lip balm with 120 office workers for 4 weeks. I can offer you the exclusive on the results, and an interview with Dr Nita, a skin specialist at Glow Skin. It’s in shops from 5 November. Shall I send samples with the press kit?"]],why:"The season gives it a reason to run now, and nothing claims to “cure” anything."},
+    green:{a:[["Subject","What does it really cost to get to work?"],["Email","Hi Lina, most commuters can’t tell you what they’ll spend on travel this month. Green Ride compared the costs, and you can have the numbers as an exclusive before 1 September. That’s when its $12 monthly pass starts. Lin, Head of Marketing, is free to talk this week. Would the comparison work for your city page? It’s in the press kit."]],why:"It gives the journalist useful data that helps readers, even if they never ride a bike."}},
+  brief:{
+    sunny:{a:[["Objective","Sell 20,000 Breakfast Boxes by the end of September"],["Audience","Office workers aged 22 to 35 who’d rather sleep than eat breakfast"],["Key message","A proper breakfast, even when you’re late"],["Deliverables","1 press release, 10 social posts, 1 media tasting"],["Budget","$12,000 for everything"],["Timeline","Ideas 1 July, on sale 3 August"],["Measuring success","20,000 boxes sold, plus media at the tasting"],["Questions","Which stores sell the most in the morning? Can we film in a kitchen?"]],why:"Thida approves, and “healthy” is off limits. Those belong in the brief too."},
+    spark:{a:[["Objective","Sell 8,000 pairs in the first 8 weeks"],["Audience","University students with nowhere quiet to study"],["Key message","Find some quiet anywhere"],["Deliverables","1 press release, 12 short videos, pop-ups at 5 universities"],["Budget","$20,000 in total"],["Timeline","Ideas 5 August, online from 10 September"],["Measuring success","8,000 pairs sold, and visitors at each pop-up"],["Questions","Which 5 universities? Does the budget include staff for the pop-ups?"]],why:"The question about staff matters. Five pop-ups can eat the whole budget."},
+    pocket:{a:[["Objective","50,000 bills split in the first 3 months"],["Audience","People aged 20 to 30 who go out with friends every weekend"],["Key message","Money doesn’t have to be awkward"],["Deliverables","1 press release on the survey, 8 posts, 2 creators"],["Budget","$18,000"],["Timeline","Ideas 25 August, live 1 October"],["Measuring success","50,000 bills split, not only downloads"],["Questions","Can we publish the survey numbers? Who chooses the creators?"]],why:"The goal is people using the button, so that’s what gets measured."},
+    glow:{a:[["Objective","Sell 15,000 pots by the end of January"],["Audience","Women aged 18 to 30 who work in air-conditioned offices"],["Key message","Look after your lips while you sleep"],["Deliverables","1 press release, 9 posts, 6 small creators"],["Budget","$10,000 for everything"],["Timeline","Ideas 20 September, in shops 5 November"],["Measuring success","15,000 pots sold, and sales from each creator’s link"],["Questions","How long does the medical team need to check our words? Are the creators paid or gifted?"]],why:"The medical check takes time, so asking early protects the launch date."},
+    green:{a:[["Objective","Sell 6,000 passes in 10 weeks"],["Audience","People who live about 5 km from work"],["Key message","One price, one less thing to think about"],["Deliverables","1 press release, 8 posts, posters at bus stops"],["Budget","$14,000"],["Timeline","Ideas 15 July, starts 1 September"],["Measuring success","6,000 passes sold, and how many people renew"],["Questions","How many bus stops? Does the $14,000 include printing and poster space?"]],why:"Posters cost money to print and place. Better to ask now than find out later."}}
+};
+/* What a person has to judge. Most important first. [question, what to try if the answer is “not yet”] */
+const CRAFT={
+  headline:[["Would someone outside the company care?","Start with the people it changes, not the brand. Who is better off, and by how much?"],["Is the strongest fact near the front?","Move the most surprising number or word into the first five words."],["Could you say it out loud to a friend?","Read it out loud, and cut the first word you trip over."],["Does your “why” explain what it means for readers?","Naming the value isn’t enough. Finish the sentence “This matters because…”"]],
+  message:[["Does it come from something the audience really feels?","Go back to “What they told us” in the brief, and write it as if you were that person."],["Do the pillars make the key message easier to believe?","Cover the key message and read only your pillars. Would you guess it?"],["Could only this brand say it?","Swap in a competitor’s name. If it still works, make it more specific."],["Are your content pillars really different ideas?","If one post could sit in both, they’re the same pillar with two names."]],
+  pitch:[["Is there a story, even without the product?","Look for the problem, the season or the number behind the launch, and open with that."],["Is it right for this journalist’s readers?","Decide who you’re writing to first. What did they write about last week?"],["Is the ask easy to say yes to?","Ask for one thing only: a call, a sample or a visit."],["Would you open it on a busy morning?","Read only the subject line. Does it make you curious without shouting?"]],
+  brief:[["Could a new teammate start work from this alone?","Give it to someone who wasn’t on the call. Note the first thing they ask."],["Does the key message fit the audience and the goal?","Read the objective, then the message. Would one help the other happen?"],["Can this be done with the money and time?","Divide the budget by the deliverables. Does each one still look possible?"],["Do your questions uncover something risky?","Ask about the thing that would hurt most if you found out late."]]
+};
+
 /* ---------------- rating (Your set) ---------------- */
 const HYPE=/\b(exciting|excited|amazing|passionate|passion|innovative|innovation|revolutionary|world-class|game-?changing|best-in-class|cutting-edge|seamless|leverage|optimi[sz]e|synergy|solutions?|empower|quality|trusted)\b/i;
 const words=s=>(s||"").trim().split(/\s+/).filter(Boolean).length;
+/* Automatic checks: only things code can judge fairly. [check, passed, what to do if not] */
 const RUBRICS={
-  headline:(v)=>[
-    ["You wrote a new headline",words(v.headline)>=4&&v.headline.toLowerCase()!==LESSONS.news.tryit.given.toLowerCase()],
-    ["Short enough to scan (under 16 words)",words(v.headline)>0&&words(v.headline)<16],
-    ["Names the brand",/sunny/i.test(v.headline)],
-    ["Has a number, a first, or a place",/\d|first|only|record|city|town|local|downtown/i.test(v.headline)],
-    ["No hype words like “exciting” or “innovative”",!!v.headline&&!HYPE.test(v.headline)],
-    ["Names a CATNIPP value",/conflict|action|timel|novel|impact|proxim|promin/i.test(v.why)]],
+  headline:v=>[
+    ["It’s a new headline",words(v.headline)>=4&&!same(v.headline,LESSONS.news.tryit.given),"Write your own version, at least 4 words long."],
+    ["Uses one of the client’s stronger facts",/\b60\b|sixty|30 ?%|30 per ?cent|first|direct|village|famil/i.test(v.headline),"The syrup alone isn’t news. Try the 60 families, the 30%, or the first in the city."],
+    ["Short enough to scan (under 16 words)",words(v.headline)>0&&words(v.headline)<16,"Cut it to 15 words or fewer."],
+    ["No hype words",!!v.headline&&!HYPE.test(v.headline),"Words like “exciting” or “innovative” tell people how to feel. Show them the fact instead."],
+    ["Names a CATNIPP value and gives a reason",/conflict|action|timel|novel|impact|proxim|promin/i.test(v.why)&&words(v.why)>=5,"Name the value, then say why it matters to readers."]],
   pitch:(v,b)=>{ const text=v.subject+" "+v.body, terms=["embargo","exclusive","press kit","media advisory","on the record","on background","boilerplate","holding statement","kol","soundbite","op-ed","byline","media list"]; const used=terms.filter(t=>new RegExp("\\b"+t+"s?\\b","i").test(text)).length; return [
-    ["Subject line under 12 words",words(v.subject)>0&&words(v.subject)<12],
-    ["Pitch between 15 and 100 words",words(v.body)>=15&&words(v.body)<=100],
-    ["Uses at least 2 terms from the lesson",used>=2],
-    ["Names the brand",new RegExp(b.name.split(" ")[0],"i").test(text)],
-    ["Uses a fact from the client’s brief",b.facts.test(v.body)],
-    ["Gives a date or time",/\d\s?(am|pm)\b|\b(mon|tues|wednes|thurs|fri|satur|sun)day\b|\b(today|tomorrow)\b|\d+ (july|aug|sept|oct|nov)/i.test(text)],
-    ["Has a clear ask",/\?|would you|could you|let me know|happy to/i.test(v.body)]]; },
+    ["Subject line under 12 words",words(v.subject)>0&&words(v.subject)<12,"Long subject lines get cut off on phones."],
+    ["Email between 15 and 100 words",words(v.body)>=15&&words(v.body)<=100,`Yours has ${words(v.body)}. Journalists skim, so keep only what they need to say yes.`],
+    ["Uses a fact from the client’s brief",usesFact(v.body,b),OWNWORDS],
+    ["Names the brand",new RegExp(b.name.split(" ")[0],"i").test(text),"They need to know who it’s about."],
+    ["Gives a date or time",/\d\s?(am|pm)\b|\b(mon|tues|wednes|thurs|fri|satur|sun)day\b|\b(today|tomorrow)\b|\b(january|february|march|april|june|july|august|september|october|november|december)\b|\bmay \d|\d may\b/i.test(text),"Say when it happens, so they can plan."],
+    ["Asks for something",/\?|would you|could you|let me know|happy to/i.test(v.body),"End with one clear question."],
+    ["Uses at least 2 terms from the lesson",used>=2,"For example: exclusive, embargo or press kit. Only use one where it’s true."]]; },
   brief:(v,b)=>[
-    ["Objective uses the client’s target number",b.check.goal.test(v.objective)],
-    ["Audience is specific (5+ words)",words(v.audience)>=5],
-    ["Key message is short (under 12 words), with no hype",words(v.message)>0&&words(v.message)<12&&!HYPE.test(v.message)],
-    ["Deliverables include a press release and a number",/release/i.test(v.deliverables)&&/\d|\b(one|two|five|six|eight|nine|ten|twelve)\b/i.test(v.deliverables)],
-    ["Budget matches what the client said",b.check.budget.test(v.budget)],
-    ["Timeline has a date from the call",b.check.date.test(v.timeline)],
-    ["Success has a number",/\d/.test(v.kpi)],
-    ["Every box says something different",allDifferent(v)]],
+    ["Objective has the client’s target number",b.check.goal.test(v.objective),"It’s in the call notes. Look for “want”, “hoping for” or “target”."],
+    ["Audience is specific (5+ words)",words(v.audience)>=5,"Add an age, a place or a habit."],
+    ["Key message is under 12 words, with no hype",words(v.message)>0&&words(v.message)<12&&!HYPE.test(v.message),"One plain line your team can remember."],
+    ["Deliverables include the press release and a number",/release/i.test(v.deliverables)&&/\d|\b(one|two|five|six|eight|nine|ten|twelve)\b/i.test(v.deliverables),"List each item with how many."],
+    ["Budget matches what the client said",b.check.budget.test(v.budget),"Check the notes again. A wrong number here is expensive."],
+    ["Timeline has a date from the call",b.check.date.test(v.timeline),"The client gave you two dates: one for ideas and one for launch."],
+    ["Success can be measured",/\d|sales|sold|visit|sign|download|coverage|articles/i.test(v.kpi),"Say what you’ll count."],
+    ["Asks the client at least 2 questions",(v.ask.match(/\?/g)||[]).length>=2,"What would you hate to find out a week before launch?"]],
   message:(v,b)=>[
-    ["Starts from a feeling (4+ words)",words(v.feel)>=4],
-    ["Benefit uses a fact from the brief",b.facts.test(v.gives)],
-    ["Key message is short (10 words or fewer)",words(v.message)>0&&words(v.message)<=10],
-    ["No jargon or generic words",!!v.message&&!HYPE.test(v.message)],
-    ["It’s your own line, not one from the brief or the lesson",!!v.message&&![b.say,b.insight,LESSONS.message.house.roof,...LESSONS.message.formulas.map(f=>f.msg)].some(x=>same(x,v.message))],
-    ["All 3 pillars have proof from the brief",[v.p1,v.p2,v.p3].every(x=>words(x)>=3&&b.facts.test(x))],
-    ["2 content pillars, each with a post idea",words(v.c1)>=5&&words(v.c2)>=5],
-    ["Every box says something different",allDifferent(v)]]
+    ["Starts from a feeling (4+ words)",words(v.feel)>=4,"Finish the sentence “I want to feel…” as the audience, not the brand."],
+    ["Benefit uses a fact from the brief",usesFact(v.gives,b),OWNWORDS],
+    ["Key message is 10 words or fewer",words(v.message)>0&&words(v.message)<=10,"If people can’t repeat it, it’s too long."],
+    ["No jargon or empty words",!!v.message&&!HYPE.test(v.message),"Words like “quality” and “innovative” fit any brand."],
+    ["It’s your own line",!!v.message&&![b.say,b.insight,LESSONS.message.house.roof,...LESSONS.message.formulas.map(f=>f.msg)].some(x=>same(x,v.message)),"This one is already in the brief or the lesson."],
+    ["All 3 pillars have proof from the brief",[v.p1,v.p2,v.p3].every(x=>words(x)>=3&&usesFact(x,b)),OWNWORDS],
+    ["The 3 pillars don’t repeat each other",distinct([v.p1,v.p2,v.p3]),"Two of them use almost the same words."],
+    ["2 different content pillars, each with a post idea",words(v.c1)>=5&&words(v.c2)>=5&&distinct([v.c1,v.c2]),"Name the theme, then give one post you’d make for it."]]
 };
+/* does this text use something from the brief? numbers count in words or digits ("three", "3"), other words by their first 5 letters */
+const NUMS={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,thirty:30};
+const COMMON=new Set("about after again before between everyone first from have into just more only over same small some than that their them then there they this time under when with without your people brand press ready give gives interviews photos head".split(" "));
+const tokens=s=>(s||"").toLowerCase().replace(/(\d)[,.](?=\d{3})/g,"$1").split(/[^a-z0-9]+/).map(w=>String(NUMS[w]||w)).filter(w=>/^\d+$/.test(w)?+w>1:w.length>=4&&!COMMON.has(w)).map(w=>w.slice(0,5));
+const usesFact=(s,b)=>{ const have=new Set(tokens([b.product,b.what,...b.usps,...b.news].join(" "))); return b.facts.test(s||"")||tokens(s).some(w=>have.has(w)); };
+const OWNWORDS="If you said it in your own words, give yourself this one.";
 const plain=s=>(s||"").toLowerCase().replace(/[^a-z0-9 ]/g,"").trim();
 const same=(a,b)=>plain(a)===plain(b);
-const allDifferent=v=>{ const a=Object.values(v).map(plain).filter(Boolean); return a.length>1&&new Set(a).size===a.length; };
+/* true when no two answers share more than 60% of their main words */
+const distinct=a=>a.every(Boolean)&&a.every((x,i)=>a.slice(i+1).every(y=>{ const X=new Set(tokens(x)), Y=new Set(tokens(y)), n=[...X].filter(w=>Y.has(w)).length; return !same(x,y)&&n<=.6*Math.max(1,Math.min(X.size,Y.size)); }));
 
 /* ---------------- stations ---------------- */
 function stWarmup(el,id){
@@ -1776,7 +1873,9 @@ function stTechnique(el,id){
     $$("[data-j]",el).forEach(b=>b.onclick=()=>{ k=+b.dataset.j; draw(); scrollStage(); });
     const n=$("[data-partnext]",el); if(n) n.onclick=()=>{ k++; draw(); scrollStage(); };
     $("[data-partback]",el).onclick=()=>{ k=Math.max(0,k-1); draw(); scrollStage(); };
-    if(k===mods.length-1){ markDone(id,"technique"); updateTabs(id); bindAfter(el,id); } };
+    const seen=store.get("seen_"+id,[]); if(!seen.includes(k)){ seen.push(k); store.set("seen_"+id,seen); }
+    if(seen.length>=mods.length){ markDone(id,"technique"); updateTabs(id); }
+    if(k===mods.length-1){ if(seen.length<mods.length) $(".tech-nav",el).insertAdjacentHTML("afterend",`<p class="progress-note">You’ve opened ${seen.length} of ${mods.length} parts. Open them all to get the tick.</p>`); bindAfter(el,id); } };
   draw();
 }
 /* kind: "brief" (message), "news" (pitch), "notes" (raw call notes for the brief lesson) */
@@ -1793,24 +1892,34 @@ function stSet(el,id){
     ${T.facts?`<div class="sheet"><h4>What the client told you</h4><ul>${T.facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
     ${T.brandPick?`<div class="shelf" role="group" aria-label="Pick a client">${BRANDS.map(b=>`<button class="item" data-b="${b.id}" aria-pressed="${brand===b.id}">${productArt(b.id)}<span>${b.name}</span></button>`).join("")}</div><div id="sheet" aria-live="polite"></div>`:""}
     ${T.fields.map(f=>`${f.h?`<h4 class="sub-h">${esc(f.h)}</h4>`:""}<label class="fl" for="f_${f.k}">${esc(f.label)}</label>${f.long?`<textarea id="f_${f.k}" data-f="${f.k}" placeholder="${esc(f.ph)}">${esc(saved[f.k]||"")}</textarea>`:`<input id="f_${f.k}" data-f="${f.k}" placeholder="${esc(f.ph)}" value="${esc(saved[f.k]||"")}">`}`).join("")}
-    <div class="btn-row" style="margin-top:16px;align-items:center"><button class="btn" data-rate>${icon("star",16)} Rate my answer</button><span class="muted small" id="sv"></span></div>
+    <div class="btn-row" style="margin-top:16px;align-items:center"><button class="btn" data-rate>Check my answer</button><button class="btn white" data-draft>${icon("copy",16)} Copy my draft</button><span class="muted small" id="sv"></span></div>
+    <p class="muted small">First, an automatic check of the basics. Then you judge the idea yourself, and see one good answer. Your draft stays on this device${CONFIG.ENDPOINT&&(player()||{}).share?`, and ${CONFIG.FIRST_NAME} gets a copy because you chose to share`:". It isn’t sent anywhere"}.</p>
     <div id="rating"></div></div>`;
   const vals=()=>{ const v={}; $$("[data-f]",el).forEach(f=>v[f.dataset.f]=f.value.trim()); return v; };
   const save=()=>{ store.set("try_"+id,{...vals(),_brand:brand}); $("#sv",el).textContent="Saved on this device"; };
   $$("[data-f]",el).forEach(f=>f.addEventListener("input",save));
   const sheet=()=>{ const s=$("#sheet",el); if(!s) return; const b=BRANDS.find(x=>x.id===brand); s.innerHTML=b?briefSheet(b,T.sheet):'<p class="shelf-hint">Pick a product to open its brief.</p>'; };
   $$(".item",el).forEach(b=>b.onclick=()=>{ brand=b.dataset.b; $$(".item",el).forEach(x=>x.setAttribute("aria-pressed",x===b)); sheet(); save(); }); sheet();
+  $("[data-draft]",el).onclick=async()=>{ const v=vals(), b=BRANDS.find(x=>x.id===brand); if(!Object.values(v).some(Boolean)){ toast("Write your answer first"); return; }
+    const text=[L.title+(b?": "+b.name+" "+b.product:""),"",...T.fields.filter(f=>v[f.k]).map(f=>f.label.replace("…","")+"\n"+v[f.k]+"\n")].join("\n");
+    try{ await navigator.clipboard.writeText(text); toast("Copied. Paste it anywhere."); }catch(e){ toast("Couldn’t copy on this browser"); } };
   $("[data-rate]",el).onclick=()=>{
     if(T.brandPick&&!brand){ toast("Pick a client first"); return; }
     const v=vals(); if(!Object.values(v).some(Boolean)){ toast("Write your answer first"); return; }
-    const B=BRANDS.find(b=>b.id===brand); const checks=RUBRICS[T.rubric](v,B); const pass=checks.filter(c=>c[1]).length; const stars=Math.max(1,Math.round(pass/checks.length*5));
-    logEvent("your_set",id,{score:pass,total:checks.length,brand:B?B.name:"",answers:v,stars});
+    const B=BRANDS.find(b=>b.id===brand); const checks=RUBRICS[T.rubric](v,B); const pass=checks.filter(c=>c[1]).length; const last=store.get("score_"+id,null); store.set("score_"+id,pass);
+    logEvent("your_set",id,{score:pass,total:checks.length,brand:B?B.name:"",answers:v});
     markDone(id,"set"); updateTabs(id);
-    const shared=CONFIG.ENDPOINT&&(player()||{}).share;
-    $("#rating",el).innerHTML=`<div class="rating"><div class="stars" aria-label="${stars} out of 5">${[1,2,3,4,5].map(n=>`<span class="${n<=stars?"on":""}" style="--d:${n*90}ms">${icon("star",28)}</span>`).join("")}</div>
-      <p class="r-sum"><b>${pass} of ${checks.length}</b> checks passed</p>
-      <ul class="checks">${checks.map(c=>`<li class="${c[1]?"y":"n"}">${icon(c[1]?"check":"x",16)} ${esc(c[0])}</li>`).join("")}</ul>
-      <p class="muted small">This automatic check covers the basics. It can’t tell if your idea is good. For that, read it out loud, or send it to a friend.${shared?` Your answer was shared with ${CONFIG.FIRST_NAME}.`:""}</p></div>${nextOrRest(id,"set")}`;
+    const craft=CRAFT[T.rubric], model=MODELS[T.rubric][brand||"any"], ups=last===null||last===pass?"":pass>last?` Up from ${last} last time.`:` It was ${last} last time.`;
+    $("#rating",el).innerHTML=`<div class="rating">
+      <h4>1. The basics</h4><p><b>${pass} of ${checks.length} checks passed.</b>${ups}</p>
+      <ul class="checks">${checks.map(c=>`<li class="${c[1]?"y":"n"}">${icon(c[1]?"check":"x",16)} <span>${esc(c[0])}${!c[1]&&c[2]?`<small>${esc(c[2])}</small>`:""}</span></li>`).join("")}</ul>
+      <h4>2. The idea</h4><p>A computer can’t judge this part, so you’re the creative director. Read your answer out loud, then be honest.</p>
+      <div class="craft">${craft.map((c,k)=>`<div class="cr" data-c="${k}"><span>${esc(c[0])}</span><div><button data-v="1" aria-pressed="false">Yes</button><button data-v="0" aria-pressed="false">Not yet</button></div></div>`).join("")}</div>
+      <p class="craft-next" aria-live="polite"></p>
+      <h4>3. One good answer</h4><details class="model"><summary>Show me</summary><dl>${model.a.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl><p><b>Why it works:</b> ${esc(model.why)}</p><p class="muted small">Yours can be completely different and still be better.</p></details></div>${nextOrRest(id,"set")}`;
+    const said={}; $$(".cr button",el).forEach(b=>b.onclick=()=>{ const r=b.closest(".cr"), k=+r.dataset.c; said[k]=b.dataset.v==="1"; $$("button",r).forEach(x=>x.setAttribute("aria-pressed",x===b));
+      const no=craft.findIndex((_,n)=>said[n]===false); $(".craft-next",el).innerHTML=no>-1?`<b>Your next challenge:</b> ${esc(craft[no][1])}`:Object.keys(said).length===craft.length?"<b>All yes?</b> Send it to a friend and ask them the same questions.":""; });
+    $("#rating",el).scrollIntoView({block:"start",behavior:"smooth"});
     bindAfter(el,id);
   };
 }
@@ -1819,17 +1928,20 @@ function stCooldown(el,id){
   el.innerHTML=`<span class="round-tag">${icon("cards",14)} Cool-down</span><h3 class="tech-h">Words to keep</h3><p class="tech-i">Tap a card to flip it.</p>
     <div class="flips">${L.words.map((w,k)=>`<button class="flip" style="--d:${k*80}ms"><span class="f-front"><b>${esc(w.en)}</b><small>tap to flip</small></span><span class="f-back"><span>${esc(w.d)}</span><em>${esc(w.use)}</em></span></button>`).join("")}</div>
     <div class="complete"></div>`;
-  $$(".flip",el).forEach(f=>f.onclick=()=>f.classList.toggle("on"));
-  markDone(id,"cooldown"); updateTabs(id); logEvent("cooldown",id,{});
-  const all=doneCount(id)===STATIONS.length, next=IDS[IDS.indexOf(id)+1];
-  $(".complete",el).innerHTML=all?`<div class="stamp-done">${icon(L.icon,28)}<b>${esc(L.title)}</b><span>Topic complete</span></div><div class="rest">${next?`<a class="btn" href="#/lesson/${next}">Next topic: ${esc(LESSONS[next].title)} ${icon("arrowR",16)}</a>`:""}<a class="btn white" href="#/">Back to the gym floor</a></div>`
-    :`<div class="rest"><a class="btn white" href="#/">${icon("cup",16)} Take a break</a><span class="muted small">Finish all 5 stations to earn this topic’s stamp.</span></div>`;
-  updatePill();
+  const flipped=new Set(), cards=$$(".flip",el);
+  const end=()=>{ const cool=!!prog(id).cooldown, all=doneCount(id)===STATIONS.length, next=IDS[IDS.indexOf(id)+1], left=STATIONS.filter(s=>!prog(id)[s.k]&&s.k!=="cooldown").map(s=>s.t);
+    $(".complete",el).innerHTML=all?`<div class="stamp-done">${icon(L.icon,28)}<b>${esc(L.title)}</b><span>Topic complete</span></div><div class="rest">${next?`<a class="btn" href="#/lesson/${next}">Next topic: ${esc(LESSONS[next].title)} ${icon("arrowR",16)}</a>`:""}<a class="btn white" href="#/">Back to the gym floor</a></div>`
+      :`<div class="rest"><a class="btn white" href="#/">${icon("cup",16)} Take a break</a><span class="muted small">${cool?"Cool-down done.":`${flipped.size} of ${cards.length} cards flipped. Flip them all to finish.`}${left.length?` For the stamp, you still need: ${left.join(", ")}.`:""}</span></div>`;
+    updateTabs(id); updatePill(); };
+  cards.forEach((f,k)=>f.onclick=()=>{ f.classList.toggle("on"); flipped.add(k); if(flipped.size===cards.length&&!prog(id).cooldown){ markDone(id,"cooldown"); logEvent("cooldown",id,{}); } end(); });
+  end();
 }
 const ST={warmup:stWarmup,technique:stTechnique,workout:(el,id)=>GAMES[id](el),set:stSet,cooldown:stCooldown};
 
 let stageEl=null, visit=0; /* visit changes on every page or tab change, so late timers know to stop */
 function scrollStage(){ const s=$("#stage"); if(s){ const y=s.getBoundingClientRect().top+scrollY-84; if(Math.abs(scrollY-y)>40) scrollTo({top:y,behavior:"smooth"}); } }
+/* after an answer, bring the Next button into view if it is below the screen */
+function showNext(el){ const n=$("[data-next]",el); if(n) n.scrollIntoView({block:"nearest",behavior:"smooth"}); }
 function openStation(id,k,noScroll){
   visit++;
   if(stageEl&&stageEl._cleanup) stageEl._cleanup();
@@ -1841,7 +1953,7 @@ function updateTabs(id){ const p=prog(id); $$(".tab").forEach(t=>t.classList.tog
 function updatePill(){ const s=$(".pill-stamps"); if(s) s.innerHTML=`${icon("card",16)} ${stamps()}/${IDS.length} stamps`; }
 
 /* ---------------- pages ---------------- */
-function topbar(){ return `<header class="top"><a class="logo" href="#/"><span class="logo-mark">${icon("dumbbell",18)} The Copy Gym</span><span class="logo-by">by ${CONFIG.AUTHOR}</span></a><button class="pill-stamps" title="Change your details">${icon("card",16)} ${stamps()}/${IDS.length} stamps</button></header>`; }
+function topbar(){ return `<header class="top"><a class="logo" href="#/"><span class="logo-mark">${icon("dumbbell",18)} The Copy Gym</span><span class="logo-by">by ${CONFIG.AUTHOR}</span></a><button class="pill-stamps" title="Your stamps and details">${icon("card",16)} ${stamps()}/${IDS.length} stamps</button></header>`; }
 
 /* four everyday conversations: [who’s talking, what they say, your answer before, your answer after, why it matters] */
 const SCENES={
@@ -1863,7 +1975,7 @@ const person=(id,ok)=>`<svg viewBox="0 0 150 130" fill="none" stroke="#1a1611" s
   <circle cx="44" cy="56" r="2.5" fill="#1a1611"/><circle cx="65" cy="56" r="2.5" fill="#1a1611"/>
   ${ok?'<path d="M45 66c5 7 14 7 19 0"/>':'<path d="M47 70c3-5 6 2 9-2s5 1 6 1"/><path d="M39 47l8-2M62 45l8 2" stroke-width="3"/><path d="M93 34c5 7 6 10 6 13a6 6 0 0 1-12 0c0-3 1-6 6-13z" fill="#fff" stroke-width="3"/>'}
   ${PROPS[id]}</svg>`;
-const drawPanel=(b,ok)=>{ const id=b.dataset.id, s=SCENES[id]; b.dataset.ok=ok?1:""; b.innerHTML=`<span class="pn-cap">${esc(s[4])}</span><span class="pn-them"><small>${esc(s[0])}</small>${esc(s[1])}</span><span class="pn-you">${esc(s[ok?3:2])}</span>${person(id,ok)}<span class="pn-tag">${ok?"After":"Before"}</span>`; };
+const drawPanel=(b,ok)=>{ const id=b.dataset.id, s=SCENES[id]; b.dataset.ok=ok?1:""; b.innerHTML=`<span class="pn-cap">${esc(s[4])}</span><span class="pn-them"><small>${esc(s[0])}</small>${esc(s[1])}</span><span class="pn-you">${esc(s[ok?3:2])}</span>${person(id,ok)}<span class="pn-tag">${ok?"See before":"See after"}</span>`; };
 function initWhy(){ const ps=$$(".panel"), sw=$$("[data-sw]");
   const sync=()=>{ const n=ps.filter(p=>p.dataset.ok).length; sw.forEach((b,i)=>b.setAttribute("aria-pressed",i?n===ps.length:n===0)); };
   ps.forEach(p=>{ drawPanel(p,false); p.onclick=()=>{ drawPanel(p,!p.dataset.ok); sync(); }; });
@@ -1877,7 +1989,7 @@ function hub(){
     <p class="lede">${p&&p.name?`Welcome back, ${esc(p.name)}. `:""}Four short workouts for PR and comms people, built from real workshop material.</p>
   </section>
 
-  <nav class="topics" aria-label="The four topics">${IDS.map(id=>{ const L=LESSONS[id]; return `<a href="#/lesson/${id}" style="--c:${L.color};${L.dark?"--on:#fff":""}"><span class="t-n">${L.order}</span><span class="t-t">${esc(L.title)}</span><span class="t-w">${esc(L.where)}</span></a>`; }).join("")}</nav>
+  <nav class="topics" aria-label="The four topics">${IDS.map(id=>{ const L=LESSONS[id]; return `<a href="#/lesson/${id}" style="--c:${L.color};${L.dark?"--on:#fff":""}"><span class="t-n">${L.order}</span><span class="t-t">${esc(L.title)}</span><span class="t-w">${esc(L.where)}<b>${L.mins}, ${doneCount(id)===STATIONS.length?"done":doneCount(id)?doneCount(id)+" of 5 done":"5 stations"}</b></span></a>`; }).join("")}</nav>
 
   <section class="sec" id="why">
     <div class="sec-h"><h2>Why these four?</h2></div>
@@ -1890,7 +2002,7 @@ function hub(){
     <div class="sec-h"><h2>Now, play</h2></div>
     <p class="sec-p">New to comms? Start with number 1. Been around a while? Jump in anywhere.</p>
     <div class="starter">${IDS.map(id=>{ const L=LESSONS[id], b=best(id), d=doneCount(id);
-      const play={words:"10 terms, 10 seconds each. Pick the right word before the clock runs out.",message:"Review 8 key messages, build a message house, then sort posts into content pillars.",news:"You’re the editor. Run the pitch or spike it, then put a mixed-up release back in order.",brief:"Read a client’s email, find the lines that will cause trouble, and spot what’s missing."}[id];
+      const play={words:"10 terms from real work messages. Race the clock, or practise without it.",message:"Review 8 key messages, build a message house, then sort posts into content pillars.",news:"You’re the editor. Run the pitch or spike it, then put a mixed-up release back in order.",brief:"Read a client’s email, find the lines that will cause trouble, and spot what’s missing."}[id];
       return `<a class="game-card" href="#/lesson/${id}" style="background:${L.color};${L.dark?"color:#fff":""}">
         <div class="gc-top"><h3>${esc(L.title)}</h3><span class="badge-ico">${icon(L.icon,30)}</span></div><p>${play}</p>
         <div class="meter"><i style="width:${d/STATIONS.length*100}%"></i></div>
@@ -1931,9 +2043,9 @@ function route(){
   if(m&&LESSONS[m[1]]){
     const id=m[1]; app.innerHTML=lessonPage(id); document.title=`${LESSONS[id].title} · ${CONFIG.SITE}`;
     $$(".tab").forEach(t=>t.onclick=()=>openStation(id,t.dataset.k));
-    const start=()=>{ const p=prog(id); const first=STATIONS.find(s=>!p[s.k]); openStation(id,first?first.k:store.get("last_"+id,"warmup"),true); };
+    const start=()=>{ const p=prog(id); const first=STATIONS.find(s=>!p[s.k]); openStation(id,store.get("last_"+id,first?first.k:"warmup"),true); };
     window.scrollTo(0,0);
-    if(!player()) profileModal(start); else start();
+    start();
   } else {
     if(location.hash&&!location.hash.startsWith("#/")) return;
     app.innerHTML=hub(); initWhy(); document.title=`${CONFIG.SITE} · Workouts for comms people`; window.scrollTo(0,0);
