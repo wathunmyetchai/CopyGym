@@ -1,0 +1,1948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf3e4">
+<title>The Copy Gym · Workouts for comms people</title>
+<meta name="description" content="Short, interactive workouts for PR and comms people, by Wathun Myet Chal.">
+<style>
+/* Jost is a free Futura-style font, so headlines look the same on every phone and laptop */
+@font-face{font-family:"Jost";font-weight:100 900;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/jost@5/files/jost-latin-wght-normal.woff2") format("woff2")}
+:root{
+  --paper:#fbf3e4; --paper2:#fffaf0; --ink:#1a1611; --ink2:#4a4238;
+  --pink:#ff6fae; --blue:#3d5cff; --yellow:#ffd23f; --mint:#3ddc9d; --orange:#ff8a45; --lilac:#b8a4ff;
+  --ok:#d9f8e9; --okd:#0d8a5b; --no:#ffe0ee; --nod:#c41f63;
+  --display:"Jost","Futura","Futura PT","Avenir Next Condensed","Avenir Next","Trebuchet MS",sans-serif;
+  --body:"Avenir Next","Avenir","Segoe UI","Helvetica Neue",sans-serif;
+  --type:"American Typewriter","Courier New",monospace;
+  --serif:"Georgia","Iowan Old Style",serif;
+  --sh:4px 4px 0 var(--ink); --sh-lg:7px 7px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;background:var(--paper);
+  background-image:radial-gradient(rgba(26,22,17,.12) 1px,transparent 1.2px);background-size:22px 22px;-webkit-font-smoothing:antialiased}
+a{color:inherit} button{font:inherit;color:inherit}
+.ico{flex:0 0 auto;vertical-align:-0.18em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.narrow{max-width:680px}
+main{padding-bottom:96px}
+.muted{color:var(--ink2)} .small{font-size:13.5px}
+.kick{display:block;font-family:var(--type);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.center{justify-content:center}
+
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.logo-mark{display:inline-flex;align-items:center;gap:7px;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--yellow);padding:7px 11px 6px;border-radius:10px;transform:rotate(-3deg);white-space:nowrap}
+.logo-by{font-family:var(--type);font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill-stamps{cursor:pointer;color:inherit;display:inline-flex;align-items:center;gap:6px;font-family:var(--type);font-size:13px;background:var(--paper2);border:2.5px solid var(--ink);border-radius:999px;padding:5px 12px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+@media(max-width:560px){.logo-by{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--display);font-weight:800;font-size:16px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:12px 20px;box-shadow:var(--sh);cursor:pointer;text-decoration:none;transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent;user-select:none;min-height:48px}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn.white{background:var(--paper2)} .btn.pink{background:var(--pink)} .btn.blue{background:var(--blue);color:#fff} .btn.mint{background:var(--mint)} .btn.ink{background:var(--ink);color:var(--paper)}
+.btn.sm{font-size:14px;padding:8px 14px;border-radius:11px;box-shadow:3px 3px 0 var(--ink);min-height:40px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.is-right{background:var(--mint)!important;color:var(--ink)!important;opacity:1!important}
+.btn.is-wrong{background:var(--pink)!important;color:var(--ink)!important;opacity:1!important}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* hero */
+.hero{padding:26px 0 24px}
+.kicker{font-family:var(--type);font-size:14px;color:var(--ink2);margin:0 0 12px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,6.4vw,72px);line-height:1;letter-spacing:-.02em;margin:0 0 14px;max-width:16ch}
+.hero h1 .hl{background:var(--pink);padding:0 .12em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lede{font-size:clamp(17px,2.2vw,20px);max-width:580px;margin:0 0 24px;color:var(--ink2)}
+.sec{margin:44px 0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.sec-h h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.6vw,44px);line-height:1;margin:0}
+.sec-h .note{font-family:var(--type);font-size:13.5px;color:var(--ink2)}
+
+/* workout cards */
+.starter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:720px){.starter{grid-template-columns:minmax(0,1fr);gap:18px}}
+.game-card{position:relative;display:flex;flex-direction:column;gap:9px;min-height:260px;border:3px solid var(--ink);border-radius:22px;padding:22px;box-shadow:var(--sh-lg);text-decoration:none;transition:transform .12s,box-shadow .12s;overflow:hidden}
+.game-card:hover{transform:translate(-2px,-3px) rotate(-.4deg);box-shadow:10px 10px 0 var(--ink)}
+.game-card .num{font-family:var(--type);font-size:12.5px;padding-right:64px}
+.game-card h3{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.6vw,36px);line-height:1;margin:0}
+.game-card p{margin:0;font-size:15.5px;max-width:40ch}
+.badge-ico{position:absolute;right:16px;top:16px;width:58px;height:58px;display:grid;place-items:center;background:var(--paper2);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);transform:rotate(6deg)}
+.badge-ico.big{width:76px;height:76px;border-radius:20px}
+.meter{height:10px;border:2.5px solid var(--ink);border-radius:999px;background:var(--paper2);overflow:hidden;margin-top:auto}
+.meter i{display:block;height:100%;background:var(--ink);transition:width .6s}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.meta .go{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:800}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--type);font-size:12.5px;background:var(--paper2);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip.ink{background:var(--ink);color:var(--paper)}
+.stamp{position:absolute;right:18px;bottom:58px;font-family:var(--display);font-weight:800;font-size:12px;text-transform:uppercase;border:3px double currentColor;border-radius:50%;width:70px;height:70px;display:grid;place-items:center;text-align:center;line-height:1.1;transform:rotate(-14deg)}
+
+/* home: the four topics, then why */
+.topics{border-top:4px solid var(--ink)}
+.topics a{display:grid;grid-template-columns:56px minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:16px;padding:12px 0;border-bottom:3px solid var(--ink);text-decoration:none}
+.t-n{display:grid;place-items:center;width:52px;height:52px;background:var(--c);color:var(--on,var(--ink));border:3px solid var(--ink);border-radius:50%;font-family:var(--display);font-weight:800;font-size:24px}
+.t-t{font-family:var(--display);font-weight:800;font-size:clamp(23px,4.2vw,42px);line-height:1.05;overflow-wrap:anywhere}
+.t-w{color:var(--ink2)}
+.topics a:hover .t-t{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
+@media(max-width:640px){.topics a{grid-template-columns:44px minmax(0,1fr);gap:2px 12px}.t-n{width:42px;height:42px;font-size:19px;grid-row:1/3}.t-w{font-size:14px}}
+.sec-p{max-width:60ch;margin:-6px 0 20px;color:var(--ink2);font-size:17px}
+.sw{display:inline-grid;grid-template-columns:1fr 1fr;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper2);margin-bottom:18px}
+.sw button{border:0;background:none;padding:11px 20px;font-family:var(--display);font-weight:800;font-size:16px;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:940px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.strip{grid-template-columns:minmax(0,1fr)}}
+.panel{position:relative;display:flex;flex-direction:column;min-height:400px;background:var(--c);border:4px solid var(--ink);padding:0 14px;text-align:left;cursor:pointer;overflow:hidden}
+.panel>*{animation:pop .25s}
+.pn-cap{margin:0 -14px 14px;padding:9px 14px;background:var(--ink);color:var(--paper);font-family:var(--display);font-weight:800;font-size:20px;line-height:1.15}
+.pn-them,.pn-you{position:relative;border:3px solid var(--ink);border-radius:18px;padding:10px 13px;font-weight:700;font-size:16.5px;line-height:1.3}
+.pn-them{background:#fff;align-self:flex-start;margin-right:22px}.pn-them small{display:block;font-weight:500;font-size:13px}
+.pn-you{background:var(--paper2);align-self:flex-end;margin:12px 0 14px 26px}
+.panel[data-ok="1"] .pn-you{background:var(--ink);color:var(--yellow)}
+.pn-you::after{content:"";position:absolute;left:26px;bottom:-13px;width:18px;height:18px;background:inherit;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) skew(12deg,12deg)}
+.panel svg{width:148px;height:auto;margin-top:auto;display:block}
+.pn-tag{position:absolute;right:10px;bottom:10px;background:var(--paper2);border:2.5px solid var(--ink);border-radius:999px;padding:3px 11px;font-weight:700;font-size:13px}
+@media(max-width:560px){.panel{min-height:350px}}
+.gc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.game-card .badge-ico{position:static;flex:0 0 auto}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--ink);color:var(--paper);border-radius:24px;padding:30px;box-shadow:7px 7px 0 var(--pink)}
+@media(max-width:720px){.about{grid-template-columns:minmax(0,1fr);padding:22px}}
+.about h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1;margin:0 0 12px}
+.about p{margin:0 0 10px;color:#e9dfcc}
+.about .btn{box-shadow:4px 4px 0 var(--pink)}
+.about-card{background:var(--paper2);color:var(--ink);border-radius:18px;padding:18px;transform:rotate(2deg);border:3px solid var(--paper2)}
+.about-card p{color:var(--ink2);font-family:var(--type);font-size:12.5px;margin:10px 0 0}
+.ac-row{display:flex;gap:8px;margin-top:8px}
+.ac-row span{width:48px;height:48px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:12px}
+footer{font-family:var(--type);font-size:12.5px;color:var(--ink2);text-align:center;padding:12px 0 0}
+
+/* lesson */
+.back{font-family:var(--type);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:6px 0}
+.l-head{position:relative;border:3px solid var(--ink);border-radius:26px;padding:24px 22px 20px;box-shadow:var(--sh-lg);margin:8px 0 16px}
+.l-head h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,7vw,60px);line-height:.95;margin:10px 0 10px;max-width:11ch}
+.l-head .chip{white-space:normal;border-radius:14px}
+.l-head p{margin:0 0 14px;max-width:46ch;font-size:16px}
+.l-head .badge-ico{top:18px}
+.walk{background:rgba(255,250,240,.9);color:var(--ink);border:2.5px solid var(--ink);border-radius:14px;padding:10px 12px;font-weight:600;font-size:15px}
+@media(max-width:520px){.l-head .badge-ico{width:56px;height:56px}.l-head h1{padding-right:50px}}
+
+.tabs{position:sticky;top:8px;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:5px;margin:0 0 18px;background:var(--paper2);border:2.5px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;border-radius:13px;padding:8px 2px 6px;cursor:pointer;min-width:0}
+.tab-i{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink)}
+.tab-ok{position:absolute;right:-5px;top:-4px;width:17px;height:17px;border-radius:50%;background:var(--mint);border:2px solid var(--ink);display:none;place-items:center}
+.tab.done .tab-ok{display:grid}
+.tab-t{font-family:var(--display);font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tab:hover{background:rgba(26,22,17,.06)}
+.tab.on{background:var(--ink);color:var(--paper)} .tab.on .tab-i{border-color:var(--paper)}
+@media(max-width:420px){.tab-t{font-size:11px}.tab-i{width:30px;height:30px}}
+
+.stage{background:var(--paper2);border:3px solid var(--ink);border-radius:24px;box-shadow:var(--sh-lg);padding:20px;position:relative;overflow:hidden;min-height:320px;scroll-margin-top:90px;animation:pop .3s ease}
+@media(max-width:520px){.stage{padding:16px;border-radius:20px}}
+.stage h3{font-family:var(--display);font-weight:800;font-size:clamp(24px,5vw,32px);line-height:1.05;margin:8px 0 10px}
+.round-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--type);font-size:12.5px;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;background:var(--yellow);color:var(--ink)}
+.intro{text-align:center;padding:12px 4px 6px}
+.intro p{margin:0 auto 18px;max-width:42ch;color:var(--ink2)}
+.intro.tight{padding-bottom:0}.intro.tight p{margin-bottom:8px}
+.rest{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:20px;padding-top:18px;border-top:2.5px dashed rgba(26,22,17,.3)}
+.rest .muted{flex-basis:100%;text-align:center}
+
+/* warm-up */
+.stack{display:flex;flex-direction:column;gap:10px;max-width:460px;margin:14px auto 0;text-align:left}
+.opt{width:100%;text-align:left;font-weight:600;font-size:16px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:14px 16px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .08s}
+.opt:active{transform:translate(3px,3px);box-shadow:0 0 0}
+.opt.is-right{background:var(--ok)} .opt.is-wrong{background:var(--no)}
+.wu{max-width:500px;margin:0 auto}
+.wu-top{display:flex;align-items:center;gap:12px}
+.wu-bar{flex:1;height:10px;border:2.5px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.wu-bar i{display:block;height:100%;background:var(--orange);transition:width .4s}
+.lvl-ring{width:120px;height:120px;border-radius:50%;margin:8px auto 4px;display:grid;place-items:center;background:conic-gradient(var(--mint) calc(var(--p)*1%),#fff 0);border:3px solid var(--ink);box-shadow:var(--sh);animation:pop .5s}
+.lvl-ring b{width:84px;height:84px;border-radius:50%;background:var(--paper2);border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:26px}
+
+/* technique shell */
+.tech-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tech-dots{display:flex;gap:6px}
+.tech-dots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff;padding:0;cursor:pointer}
+.tech-dots button.done{background:var(--ink)} .tech-dots button.on{background:var(--yellow);width:26px;border-radius:999px}
+.tech-h{font-family:var(--display);font-weight:800;font-size:clamp(24px,5vw,32px);margin:10px 0 6px}
+.tech-i{margin:0 0 16px;color:var(--ink2);max-width:54ch}
+.tech-nav{display:flex;justify-content:space-between;margin-top:18px}
+
+/* game shared */
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;font-family:var(--type);font-size:13px}
+.hud .score{background:var(--ink);color:var(--yellow);border-radius:999px;padding:4px 12px;font-family:var(--display);font-weight:800;white-space:nowrap}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);display:block}
+.dots i.ok{background:var(--mint)} .dots i.no{background:var(--pink)} .dots i.cur{background:var(--yellow)}
+@media(max-width:420px){.hud:not(.keep)>span:first-child{display:none}}
+.deck{position:relative;margin:4px 0 14px;touch-action:pan-y}
+.pitch{position:relative;border:3px solid var(--ink);border-radius:20px;background:#fff;padding:22px 20px;box-shadow:var(--sh);min-height:210px;display:flex;flex-direction:column;gap:10px;justify-content:center;cursor:grab;transition:transform .25s;touch-action:pan-y;
+  background-image:repeating-linear-gradient(transparent 0 31px,rgba(61,92,255,.09) 31px 32px)}
+.pitch.flat{cursor:default;min-height:150px;margin-bottom:14px}
+.pitch.dragging{transition:none;cursor:grabbing}
+.pitch .from{font-family:var(--type);font-size:12.5px;color:var(--ink2)}
+.pitch .hl{font-family:var(--serif);font-weight:700;font-size:clamp(20px,4.2vw,26px);line-height:1.2;margin:0}
+.boss{position:absolute;right:14px;top:-14px;background:var(--ink);color:var(--yellow);border:2.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;transform:rotate(4deg)}
+.ghost{position:absolute;top:16px;font-family:var(--display);font-weight:800;font-size:22px;border:3px solid currentColor;border-radius:10px;padding:2px 10px;opacity:0}
+.ghost.run{left:16px;color:var(--okd);transform:rotate(-12deg)} .ghost.spike{right:16px;color:var(--nod);transform:rotate(12deg)}
+.swipe-hint{display:flex;justify-content:center;align-items:center;gap:6px;font-family:var(--type);font-size:12.5px;color:var(--ink2);margin:-4px 0 12px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choices .btn{padding:14px 8px;font-size:17px}
+.choices.four .btn{font-size:15px;background:var(--paper2)}
+.feedback{border:3px solid var(--ink);border-radius:18px;padding:16px;margin-top:14px;animation:pop .28s}
+.feedback.ok{background:var(--ok)} .feedback.no{background:var(--no)}
+.verdict{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:21px;margin:0 0 6px}
+.feedback p{margin:0 0 10px} .feedback .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.fixline{font-family:var(--serif);font-style:italic;background:#fff;border:2px dashed var(--ink);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.term-card{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.term-card p{margin:0 0 6px}
+.usage{display:flex;gap:8px;align-items:flex-start;font-family:var(--serif);font-style:italic;color:var(--ink2)}
+.usage .ico{margin-top:3px}
+@keyframes pop{0%{transform:scale(.97);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .25s 2}
+
+.order-list{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.order-item{display:flex;align-items:center;gap:12px;text-align:left;width:100%;cursor:pointer;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:12px 14px;box-shadow:3px 3px 0 var(--ink);font-weight:600}
+.order-item .badge{width:32px;height:32px;border-radius:50%;border:2.5px dashed var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;flex:0 0 auto}
+.order-item.picked{background:var(--yellow)} .order-item.picked .badge{border-style:solid;background:var(--ink);color:var(--yellow)}
+.order-item.right{background:var(--ok)} .order-item.wrong{background:var(--no)}
+.order-item small{display:block;font-weight:400;color:var(--ink2);font-size:13px}
+.goes{margin-left:auto;font-family:var(--type);font-size:12px;white-space:nowrap}
+
+.timer{height:14px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin-bottom:14px}
+.timer i{display:block;height:100%;background:var(--orange);width:100%}
+.sentence{font-family:var(--serif);font-size:clamp(21px,4.6vw,28px);line-height:1.3;text-align:center;min-height:120px;display:grid;place-items:center;padding:8px 4px 16px}
+.blank{display:inline-block;min-width:90px;border-bottom:4px solid var(--ink);margin:0 4px}
+
+.memo{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.memo-h{background:var(--ink);color:var(--paper);font-family:var(--type);font-size:12.5px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.memo-b{padding:16px;font-size:16.5px;line-height:1.8}
+.seg{cursor:pointer;border-radius:6px;padding:1px 3px;border:0;background:rgba(61,92,255,.06);text-align:left;font:inherit;line-height:inherit;display:inline;-webkit-tap-highlight-color:transparent;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.seg:hover{background:rgba(61,92,255,.14)}
+.seg.found{background:var(--yellow);box-shadow:inset 0 -3px 0 var(--ink);font-weight:700}
+.seg.false{background:#e6f7ee;text-decoration:underline wavy var(--okd)}
+.seg.missed{background:var(--no);outline:2px dashed var(--nod)}
+.seg.good{background:#e6f7ee}
+.cluelog{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.clue{border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;background:var(--paper2);font-size:14.5px;animation:pop .25s}
+.clue b{font-family:var(--display);display:inline-flex;align-items:center;gap:4px}
+.clue.useful{background:#e6f7ee} .clue.miss{border-style:dashed;background:var(--no)}
+.picklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:460px){.picklist{grid-template-columns:minmax(0,1fr)}}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:12px;text-align:left;cursor:pointer;font-weight:600;font-size:14.5px;box-shadow:3px 3px 0 var(--ink)}
+.pick small{flex-basis:100%;font-weight:400;font-size:12.5px;color:var(--ink2)}
+.pick.on{background:var(--lilac)} .pick.right{background:var(--ok)} .pick.wrong{background:var(--no)} .pick.missed{outline:3px dashed var(--okd);outline-offset:2px}
+
+/* message house game */
+.house{display:flex;flex-direction:column;align-items:center;margin:8px 0 16px}
+.roof{width:100%;max-width:540px;display:flex;flex-direction:column}
+.roof .tri{height:56px;background:var(--ink);clip-path:polygon(50% 0,100% 100%,0 100%);position:relative}
+.roof .tri::after{content:"";position:absolute;inset:6px 10px 0;background:var(--pink);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.roof .beam{background:var(--pink);border:3px solid var(--ink);border-top:0;border-radius:0 0 10px 10px;padding:4px 10px 10px}
+.pillars{width:100%;max-width:480px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 6px;border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+.foundation{width:100%;max-width:540px;background:var(--blue);border:3px solid var(--ink);border-radius:8px;padding:10px}
+.slot{min-height:60px;width:100%;border:2.5px dashed var(--ink);border-radius:12px;background:rgba(255,255,255,.8);display:grid;place-items:center;padding:6px;font-size:12.5px;text-align:center;cursor:pointer;color:var(--ink2);font-family:var(--type)}
+.pcol{display:flex;flex-direction:column;gap:6px;min-width:0}.pcol .slot{min-height:74px;overflow-wrap:anywhere}.pcol .s-proof{min-height:92px;font-weight:500}
+.slot.armed{background:#fff8c6;border-style:solid}
+.slot.filled{border-style:solid;background:#fff;color:var(--ink);font-family:var(--body);font-weight:700;font-size:13.5px}
+.slot.right{background:var(--ok)} .slot.wrong{background:var(--no)}
+.slot-label{display:flex;align-items:center;gap:6px;font-family:var(--type);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:2px 0 6px;color:var(--ink2)}
+.bin{margin-top:14px;border:3px solid var(--ink);border-radius:16px;padding:10px;background:#efe6d4;width:100%;max-width:540px}
+.bin .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tray{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.piece{border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:9px 11px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-align:left}
+.piece.sel{background:var(--yellow);transform:translate(-1px,-2px) rotate(-1deg)}
+
+/* result */
+.result{border:3px solid var(--ink);border-radius:22px;padding:22px 18px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--sh);animation:pop .35s}
+.medal{width:64px;height:64px;margin:10px auto 0;display:grid;place-items:center;border-radius:50%;background:var(--paper2);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.result .big{font-family:var(--display);font-weight:800;font-size:clamp(60px,14vw,92px);line-height:.95;margin:6px 0}
+.result .big span{font-size:.45em}
+.result .title{font-family:var(--display);font-weight:800;font-size:clamp(22px,4.4vw,28px);margin:0 0 6px}
+.result p{margin:0 auto 12px;max-width:40ch}
+.sig{font-family:var(--type);font-size:12.5px;margin-top:14px;opacity:.8}
+.confetti{position:absolute;width:10px;height:14px;top:-20px;border:1.5px solid var(--ink);animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(440px) rotate(540deg);opacity:0}}
+
+/* your set */
+.set .given{font-family:var(--serif);font-style:italic;font-size:18px;background:var(--no);border:2px dashed var(--ink);border-radius:12px;padding:10px 12px;margin:6px 0 10px}
+.example{font-size:15.5px;color:var(--ink2);margin:0 0 14px;max-width:56ch}
+.fl{display:block;font-family:var(--display);font-weight:700;margin:14px 0 6px}
+.set input,.set textarea,.modal input,.modal select{width:100%;font:inherit;font-size:16px;border:3px solid var(--ink);border-radius:14px;padding:12px;background:#fff;color:var(--ink)}
+.set textarea{min-height:120px;resize:vertical}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:end;margin:18px 0 0;padding:0 4px;border-bottom:7px solid var(--ink)}
+.item{display:flex;flex-direction:column-reverse;align-items:center;gap:6px;background:none;border:0;padding:6px 0 0;cursor:pointer;min-width:0}
+.item span{font-family:var(--display);font-weight:700;font-size:13px;line-height:1.1;text-align:center;padding:3px 6px;border-radius:6px}
+.art{display:block;width:min(100%,76px);height:auto;transition:transform .2s;transform-origin:bottom}
+.item:hover .art{transform:rotate(-3deg)}
+.item[aria-pressed=true] .art{transform:scale(1.12)}
+.item[aria-pressed=true] span{background:var(--ink);color:var(--paper)}
+.shelf-hint{font-size:15px;color:var(--ink2);margin:12px 0}
+.sheet{background:#fff;border:2px solid var(--ink);margin:16px 0 20px;animation:pop .25s}
+.sheet header{padding:14px 16px;border-bottom:2px solid var(--ink)}
+.sheet h4{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.1;margin:0}
+.sheet>h4{font-size:18px;padding:14px 16px 0}
+.sheet header p{margin:5px 0 0;font-size:15px}
+.sheet dl{margin:0;padding:4px 16px 8px}
+.sheet dt{font-weight:700;font-size:14px;padding-top:12px}
+.sheet dd{margin:1px 0 0;padding:0 0 12px;border-bottom:1px solid rgba(26,22,17,.2);font-size:15.5px}
+.sheet dd:last-child{border:0}
+@media(min-width:600px){.sheet dl{display:grid;grid-template-columns:150px minmax(0,1fr)}.sheet dt{padding:12px 12px 12px 0;border-bottom:1px solid rgba(26,22,17,.2)}.sheet dt:last-of-type{border:0}.sheet dd{margin:0;padding:12px 0}}
+.sheet ul{margin:0;padding-left:18px}.sheet>ul{padding:8px 16px 14px 34px}
+.sheet q{font-family:var(--serif);font-style:italic;font-size:17px;quotes:"“" "”"}
+.said{margin:0;padding:16px;font-family:var(--serif);font-size:16.5px;line-height:1.6}
+.sub-h{font-family:var(--display);font-weight:800;font-size:20px;margin:26px 0 6px}
+.rating{margin-top:16px;border:3px solid var(--ink);border-radius:18px;padding:16px;background:#fff;animation:pop .3s}
+.stars{display:flex;gap:6px;justify-content:center;color:#d8cdb8}
+.stars span{animation:pop .3s both;animation-delay:var(--d)}
+.stars span.on{color:var(--ink)} .stars span.on .ico{fill:var(--yellow)}
+.r-sum{text-align:center;margin:6px 0 10px;font-family:var(--display)}
+.checks{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-direction:column;gap:6px}
+.checks li{display:flex;gap:8px;align-items:center;font-size:14.5px;padding:7px 10px;border-radius:10px}
+.checks li.y{background:var(--ok)} .checks li.n{background:var(--no)}
+
+/* cool-down */
+.flips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.flips{grid-template-columns:minmax(0,1fr)}}
+.flip{position:relative;height:172px;perspective:900px;border:0;background:none;padding:0;cursor:pointer;animation:pop .4s both;animation-delay:var(--d)}
+.f-front,.f-back{position:absolute;inset:0;border:3px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;justify-content:center;padding:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s}
+.f-front{background:var(--yellow);align-items:center;text-align:center}
+.f-front b{font-family:var(--display);font-size:21px} .f-front small{font-family:var(--type);font-size:11px;opacity:.7}
+.f-back{background:#fff;transform:rotateY(180deg);text-align:left;gap:6px;font-size:14.5px}
+.f-back em{font-family:var(--serif);color:var(--ink2);font-size:14px}
+.flip.on .f-front{transform:rotateY(-180deg)} .flip.on .f-back{transform:rotateY(0)}
+.stamp-done{display:flex;flex-direction:column;align-items:center;gap:2px;margin:22px auto 0;width:170px;height:170px;justify-content:center;border:4px double var(--ink);border-radius:50%;transform:rotate(-10deg);background:var(--mint);text-align:center;animation:stampin .5s cubic-bezier(.2,1.6,.4,1)}
+.stamp-done b{font-family:var(--display);font-size:15px;line-height:1.1;padding:0 14px} .stamp-done span{font-family:var(--type);font-size:12px}
+@keyframes stampin{0%{transform:scale(2) rotate(-10deg);opacity:0}100%{transform:scale(1) rotate(-10deg);opacity:1}}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(26,22,17,.55);display:grid;place-items:center;z-index:100;padding:16px;animation:pop .2s}
+.modal{width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper2);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--sh-lg);padding:20px}
+.modal h3{font-family:var(--display);font-size:26px;margin:14px 0 4px}
+.modal label{display:block;font-family:var(--display);font-weight:700;font-size:14px;margin:12px 0 0}
+.modal label input,.modal label select{margin-top:5px}
+.modal label.check{display:flex;gap:10px;align-items:flex-start;font-family:var(--body);font-weight:500;font-size:14px;margin:16px 0}
+.modal label.check input{width:22px;height:22px;flex:0 0 auto;margin:1px 0 0}
+.member-card{display:grid;grid-template-columns:1fr auto;align-items:center;background:var(--ink);color:var(--yellow);border-radius:14px;padding:14px 16px;transform:rotate(-1.5deg)}
+.member-card b{font-family:var(--display);font-size:20px;color:var(--paper)} .member-card .ico{grid-row:1/3;grid-column:2}
+
+.toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-family:var(--type);font-size:14px;opacity:0;transition:.25s;z-index:120;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background-image:none}.tabs,.btn,.pill-stamps,.sticker,.toast,.modal-bg{display:none!important}.game-card,.stage{box-shadow:none}}
+/* =========== Technique modules =========== */
+.ex-line{margin:0 0 10px;text-align:center}
+.use{margin:0}.use dt{font-weight:700;margin-top:10px}.use dd{margin:2px 0 0}.use ul,.feedback ul{margin:4px 0 8px;padding-left:20px}
+.cp{border:3px solid var(--ink);background:#fff;padding:14px 16px}
+.cp-why{margin:0 0 12px}
+.cp-head{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1.2fr);gap:10px;font-size:14px;color:var(--ink2)}.cp-head span:last-child{grid-column:3}
+.cp-row{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1.2fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid rgba(26,22,17,.25)}
+.cp-row b{display:block;line-height:1.2}.cp-row small{display:block;color:var(--ink2);font-size:13px;line-height:1.35}
+.cp-to{background:var(--mint);padding:9px 11px;border-radius:8px}.cp-to small{color:var(--ink);margin-top:3px}
+.cp-none{border:2px dashed var(--ink);padding:9px 11px;border-radius:8px}
+.in{animation:pop .3s ease}
+.progress-note{font-family:var(--type);font-size:12.5px;color:var(--ink2);text-align:center;margin:10px 0 0}
+.headline-ex{margin-top:10px;font-family:var(--serif);font-weight:700;font-size:17px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 12px}
+.chips-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tchip{border:2.5px solid var(--ink);border-radius:999px;background:#fff;padding:7px 14px;font-family:var(--display);font-weight:700;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.tchip.on{background:var(--ink);color:var(--paper)}
+.ask{margin:0 0 16px;padding:12px 14px 12px 34px;background:#fff8dc;border:2px solid var(--ink);border-radius:12px;font-weight:600}.ask li+li{margin-top:4px}
+.work-i{margin:0 0 12px}
+.work{border:3px solid var(--ink);border-radius:18px;background:#fff;padding:16px}
+.work-q{font-weight:700;margin:0 0 8px}.work-a+.work-q{margin-top:16px}
+.work-a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.work button{cursor:pointer;border:2.5px solid var(--ink);background:var(--paper);border-radius:12px}
+.work-a button{text-align:left;padding:10px 12px}.work-a b{display:block;font-family:var(--display);line-height:1.15;margin-bottom:4px}.work-a span{font-size:14px;line-height:1.35;display:block}
+.work button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.work-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.work-c button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;font-weight:700}
+.work-out{margin-top:14px;background:var(--lilac);border-radius:12px;padding:18px 14px 12px}
+.work-l{margin:14px 0 0;font-size:14.5px}
+.mk-press,.mk-social,.mk-event{max-width:330px;margin:0 auto;border:3px solid var(--ink);min-height:220px}
+.mk-press{background:#fff;padding:14px 16px;transform:rotate(-1.5deg)}.mk-mast{text-align:center;font-family:var(--serif);font-size:19px;border-bottom:3px double var(--ink);padding-bottom:6px;margin-bottom:10px}
+.mk-press h5{font-family:var(--serif);font-size:25px;line-height:1.12;margin:0 0 8px}.mk-press p{font-family:var(--serif);margin:0;font-size:15px}
+.mk-social{background:#fff;border-radius:18px;max-width:270px;overflow:hidden}.mk-u{font-weight:700;font-size:14px;padding:9px 13px}
+.mk-pic{display:flex;flex-direction:column;align-items:center;justify-content:center;height:180px;background:var(--ink);color:var(--yellow)}.mk-pic b{font-family:var(--display);font-size:60px;line-height:1}.mk-pic span{font-weight:700;color:var(--mint)}.mk-social p{margin:0;padding:10px 13px 13px;font-size:15px}
+.mk-event{background:var(--pink);padding:24px 18px;display:flex;flex-direction:column;justify-content:center;text-align:center;transform:rotate(1.5deg)}.mk-event h5{font-family:var(--display);font-weight:800;font-size:33px;line-height:1.02;margin:0 0 12px}.mk-event p{margin:0;font-weight:600}
+.cpg{display:flex;flex-direction:column;gap:10px}
+.cpg-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
+.cpg-row small{display:block;font-size:13px}
+.cpg-from{background:var(--yellow);padding:12px;border-right:3px solid var(--ink)}.cpg-from b,.cpg-to b{display:block;font-family:var(--display);font-weight:800;font-size:18px;line-height:1.15}
+.cpg-q{padding:12px}.cpg-q>span{display:block;font-size:14px;margin-bottom:7px}.cpg-q div{display:flex;flex-wrap:wrap;gap:6px}
+.cpg-q button{min-height:40px;padding:6px 12px;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.cpg-to{background:var(--mint);padding:12px;animation:slidein .3s}.cpg-to span{display:block;font-size:14.5px;line-height:1.35;margin-top:4px}.cpg-to.none{background:#e6dccb}
+.cpg-why{grid-column:1/3;margin:0;padding:10px 12px;border-top:3px solid var(--ink);font-size:15px}
+.cpg-end{margin:4px 0 0;text-align:center}
+
+/* CATNIPP */
+.catnip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.catnip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cn{aspect-ratio:1/1.15;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;animation:drop .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d);transition:transform .15s,background .2s}
+.cn-l{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1}
+.cn-w{font-family:var(--type);font-size:10.5px;opacity:0;transition:opacity .2s}
+.cn.seen{background:var(--yellow)} .cn.seen .cn-w{opacity:1}
+.cn.on{background:var(--ink);color:var(--yellow);transform:translateY(-6px) rotate(-3deg)}
+@keyframes drop{0%{transform:translateY(-30px);opacity:0}100%{transform:none;opacity:1}}
+.cn-panel{display:flex;gap:14px;align-items:flex-start;margin-top:14px;min-height:130px;border:3px solid var(--ink);border-radius:18px;background:#fff8dc;padding:14px}
+.cn-big{font-family:var(--display);font-weight:800;font-size:64px;line-height:.9;color:var(--pink);-webkit-text-stroke:2px var(--ink)}
+.cn-panel h4,.pyr-info h4,.peso-info h4,.tpanel h4,.mh-info h4{font-family:var(--display);font-size:20px;margin:0 0 4px}
+.cn-panel p,.pyr-info p,.peso-info p,.tpanel p,.mh-info p{margin:0 0 6px}
+
+/* Pyramid */
+.pyr-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:560px){.pyr-wrap{grid-template-columns:minmax(0,1fr)}}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pyr-band{border:3px solid var(--ink);cursor:pointer;font-family:var(--display);font-weight:800;font-size:14px;line-height:1.15;color:var(--ink);display:grid;place-items:center;text-align:center;padding:0 10%;animation:grow .6s cubic-bezier(.2,1.2,.4,1) both;transition:transform .15s,filter .15s}
+.pyr-band span{max-width:200px}
+.pyr-band{border:0}
+.pyr-band.b1{width:100%;height:84px;background:var(--yellow);clip-path:polygon(0 0,100% 0,90% 100%,10% 100%);animation-delay:.05s}
+.pyr-band.b2{width:78%;height:84px;background:var(--mint);clip-path:polygon(0 0,100% 0,87% 100%,13% 100%);animation-delay:.2s}
+.pyr-band.b3{width:56%;height:84px;background:var(--lilac);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);animation-delay:.35s;padding:0 17%}
+.pyr-band.on{background:var(--ink);color:var(--paper)}
+@keyframes grow{0%{transform:scaleX(.2);opacity:0}100%{transform:none;opacity:1}}
+.pyr-info{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:14px;min-height:120px}
+.cutter-box{margin-top:18px;border:3px dashed var(--ink);border-radius:18px;padding:14px;background:#fff}
+.cut-head{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:8px}
+.cut-task{margin:0 0 10px}
+.mini-release{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.cutp{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:9px 10px;cursor:pointer;transition:background .2s}
+.cutp:hover{background:#fff8dc}
+.cutp-t{flex:1;font-family:var(--serif);font-size:14.5px;line-height:1.4}.cutp-t small{display:block;font-family:var(--body);font-weight:700;font-size:12.5px}
+.cutp-b{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:13px;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:5px 10px}
+.cutp[aria-pressed=true]{background:var(--no);border-style:dashed}
+.cutp[aria-pressed=true] .cutp-t{opacity:.55;text-decoration:line-through;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cutp[aria-pressed=true] .cutp-b{background:#fff}
+.cut-verdict{margin:0 0 12px;font-weight:700;font-size:14.5px;padding:8px 10px;border-radius:10px}
+.cut-verdict.ok{background:var(--ok)} .cut-verdict.no{background:var(--no)}
+
+/* Anatomy */
+.anat{display:flex;flex-direction:column;gap:8px}
+.anat-part{text-align:left;border:0;border-left:6px solid var(--c);background:#fff;border-radius:6px 14px 14px 6px;padding:10px 12px;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(26,22,17,.12);opacity:.25;transform:translateY(6px);transition:all .35s;font-family:var(--serif);font-size:14.5px}
+.anat-part.show{opacity:1;transform:none;box-shadow:inset 0 0 0 2.5px var(--ink),3px 3px 0 var(--ink)}
+.anat-lbl{display:inline-block;font-family:var(--type);font-size:11px;background:var(--c);border:1.5px solid var(--ink);border-radius:6px;padding:0 6px;margin-bottom:4px}
+.anat-txt h5{font-family:var(--display);font-size:18px;margin:0;line-height:1.2}
+.anat-why{max-height:0;overflow:hidden;transition:max-height .3s,margin .3s;font-family:var(--body);font-weight:600;font-size:13.5px}
+.anat-part.open .anat-why{max-height:80px;margin-top:6px}
+
+/* Track */
+.track{padding:8px 4px 0}
+.track-line{position:relative;height:8px;background:#e6dccb;border-radius:999px;margin:18px calc(50%/var(--n)) 0}
+.track-fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:999px;transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.track-token{position:absolute;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;transition:left .5s cubic-bezier(.3,1.3,.5,1);box-shadow:2px 2px 0 var(--ink)}
+.track-nodes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin-top:22px}
+.tnode{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;cursor:pointer;padding:4px;font-family:var(--display);font-weight:700;font-size:13px;text-align:center;line-height:1.15}
+.tnode b{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;background:#fff}
+.tnode.done b{background:var(--ink);color:var(--paper)} .tnode.on b{background:var(--yellow)}
+.tpanel{margin:14px 0;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:14px;min-height:120px}
+
+/* Tones */
+.tone-card{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:14px}
+.tone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.tone-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* PESO */
+.peso-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:560px){.peso-wrap{grid-template-columns:minmax(0,1fr)}}
+.peso{position:relative;width:min(100%,280px);aspect-ratio:1;margin:0 auto}
+.pc{position:absolute;width:62%;height:62%;border-radius:50%;border:3px solid var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;mix-blend-mode:multiply;transition:transform .25s;animation:pop .5s both}
+.pc b{font-family:var(--display);font-size:30px;line-height:1} .pc span{font-family:var(--type);font-size:11.5px}
+.pc0{left:0;top:0;background:var(--yellow);padding:0 18% 18% 0} .pc1{right:0;top:0;background:var(--pink);padding:0 0 18% 18%;animation-delay:.1s}
+.pc2{left:0;bottom:0;background:var(--mint);padding:18% 18% 0 0;animation-delay:.2s} .pc3{right:0;bottom:0;background:#8ea0ff;padding:18% 0 0 18%;animation-delay:.3s}
+.pc.on{transform:scale(1.08);z-index:2;mix-blend-mode:normal;box-shadow:4px 4px 0 var(--ink)}
+.peso-info{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:14px;min-height:120px}
+
+/* Reach */
+.people{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.person{position:relative;aspect-ratio:1;border:2.5px solid var(--ink);border-radius:14px;display:grid;place-items:center;background:#fff;color:#bdb2a0;transition:background .2s}
+.person.seen{background:var(--lilac);color:var(--ink)}
+.person .views{position:absolute;right:-6px;top:-8px;font-family:var(--display);font-weight:800;font-size:12px;background:var(--ink);color:var(--yellow);border-radius:999px;padding:0 6px}
+.person .views:empty{display:none}
+.person.pop{animation:bump .3s}
+@keyframes bump{50%{transform:scale(1.15)}}
+.counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.counters > div{border:3px solid var(--ink);border-radius:16px;padding:10px;text-align:center;background:#fff}
+.counters b{display:block;font-family:var(--display);font-size:40px;line-height:1}
+.counters small{font-family:var(--type);font-size:11.5px;color:var(--ink2)}
+.reach-note{text-align:center;font-size:14px;margin:12px 0 0}
+
+/* Record */
+.seg3{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--ink);border-radius:16px;background:#fff;padding:4px;margin-bottom:14px}
+.seg3 button{position:relative;z-index:1;border:0;background:none;padding:10px 4px;font-family:var(--display);font-weight:700;font-size:13.5px;cursor:pointer;transition:color .2s}
+.seg3 button.on{color:var(--paper)}
+.seg3-pill{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/3);background:var(--ink);border-radius:11px;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.rules{display:flex;flex-direction:column;gap:8px}
+.rule{display:flex;align-items:center;gap:10px;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;font-weight:600;transition:background .25s}
+.rule .tick{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;background:#fff}
+.rule.yes{background:var(--ok)} .rule.no{background:var(--no)}
+.record-note{margin:12px 0 0;font-size:15px}
+
+/* Cutter */
+.pad-sent{font-family:var(--serif);font-size:clamp(18px,3.6vw,22px);line-height:1.7;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px}
+.pad{font:inherit;background:var(--no);border:0;border-bottom:3px solid var(--nod);border-radius:6px;padding:0 4px;cursor:pointer;transition:all .22s}
+.pad.shrink{transform:scale(.6);opacity:0}
+.pad.done{background:var(--ok);border-bottom-color:var(--okd);cursor:default}
+.wc{display:flex;align-items:center;gap:10px;margin-top:12px;font-family:var(--type);font-size:13px}
+.wc b{font-family:var(--display);font-size:18px;white-space:nowrap}
+.wc-bar{flex:1;height:10px;border:2.5px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.wc-bar i{display:block;height:100%;background:var(--orange);transition:width .4s}
+
+/* Good brief */
+.gb-title .btn{white-space:nowrap}
+.gb-title{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--paper);padding:14px 16px;border-radius:14px 14px 0 0;font-family:var(--display);font-size:20px}
+.gb{border:3px solid var(--ink);border-radius:18px;overflow:hidden}
+.gb section{background:var(--c);padding:14px 14px 16px;border-top:3px solid var(--ink)}
+.gb h4{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:22px;margin:0 0 10px}
+.gb-cards{display:grid;gap:10px}
+@media(min-width:600px){.gb-cards.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.gb-cards.n3{grid-template-columns:repeat(2,minmax(0,1fr))}.gb-cards.n3 .gb-card:first-child{grid-column:1/3}}
+.gb-card{display:flex;flex-direction:column;background:#fff;border:2.5px solid var(--ink);border-radius:10px;padding:12px 14px}
+.gb-k{font-size:14px;color:var(--ink2)}
+.gb-card p{margin:2px 0 10px;font-size:16px;line-height:1.4;font-weight:600}
+.gb-card.big p{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.2}
+.gb-btn{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:8px;min-height:36px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:3px 13px 3px 5px;font-weight:700;font-size:14px;cursor:pointer}
+.gb-btn span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--yellow);font-size:17px;line-height:1}
+.gb-why{display:none;margin-top:10px;padding-top:10px;border-top:2px dashed var(--ink);font-size:15px}
+.gb-btn[aria-expanded=true]+.gb-why{display:block;animation:pop .2s}
+
+/* Vague vs clear */
+.vlist{display:flex;flex-direction:column;gap:10px}
+.vrow{position:relative;height:58px;perspective:800px;border:0;background:none;padding:0;cursor:pointer}
+.vside{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 14px;border:2.5px solid var(--ink);border-radius:14px;font-weight:600;font-size:15px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s;transition-delay:var(--d);text-align:left}
+.vside.v{background:var(--no);font-family:var(--serif);font-style:italic}
+.vside.c{background:var(--ok);transform:rotateX(180deg)}
+.vrow.flip .v{transform:rotateX(-180deg)} .vrow.flip .c{transform:rotateX(0)}
+
+/* So what ladder */
+.ladder{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.rungs{display:flex;flex-direction:column;gap:8px}
+.rung{border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:10px 14px;font-weight:600;margin-left:calc(var(--k)*4%);box-shadow:2px 2px 0 var(--ink)}
+.rung.new{animation:climb .45s cubic-bezier(.2,1.4,.4,1);background:var(--yellow)}
+@keyframes climb{0%{transform:translateY(24px) scale(.95);opacity:0}100%{transform:none;opacity:1}}
+.ladder-msg{font-family:var(--display);font-weight:800;font-size:clamp(22px,4.6vw,30px);line-height:1.1;text-align:center;background:var(--pink);border:3px solid var(--ink);border-radius:18px;padding:16px;box-shadow:var(--sh);display:none}
+.ladder-msg.in{display:block;animation:stampin2 .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampin2{0%{transform:scale(1.4);opacity:0}100%{transform:none;opacity:1}}
+
+/* Formula */
+.fx{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.2fr);gap:8px;align-items:stretch;margin-bottom:14px}
+@media(max-width:600px){.fx{grid-template-columns:minmax(0,1fr)}.fx-op{text-align:center}}
+.fx-box{border:3px solid var(--ink);border-radius:14px;padding:12px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.fx-box.f3{background:var(--yellow)} .fx-box.f3 b{font-family:var(--display);font-size:19px}
+.fx-op{font-family:var(--display);font-weight:800;font-size:28px;display:grid;place-items:center}
+.fx.run .f1{animation:slidein .45s both} .fx.run .f2{animation:slidein .45s .35s both} .fx.run .f3{animation:stampin2 .5s .8s both}
+.fx.run .fx-op{animation:pop .3s .2s both}
+@keyframes slidein{0%{transform:translateX(-24px);opacity:0}100%{transform:none;opacity:1}}
+
+/* Pitfalls */
+.pit{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:16px;text-align:center}
+.pit-line{font-family:var(--serif);font-weight:700;font-size:clamp(18px,3.8vw,23px);line-height:1.3;padding:12px;border-radius:12px;margin-bottom:8px;transition:opacity .2s,transform .2s}
+.pit-line.bad{background:var(--no)} .pit-line.good{background:var(--ok)}
+.pit-line.morph{opacity:0;transform:scale(.95)}
+.pit-fix{min-height:22px}
+
+/* Message house build */
+.mh{display:flex;flex-direction:column;align-items:center;max-width:520px;margin:0 auto}
+.mh button{cursor:pointer;font:inherit;color:var(--ink)}
+.mh-roof{width:100%;border:0;background:none;padding:0;display:flex;flex-direction:column;opacity:0;transform:translateY(-60px)}
+.mh-roof .tri{height:54px;background:var(--ink);clip-path:polygon(50% 0,100% 100%,0 100%);position:relative}
+.mh-roof .tri::after{content:"";position:absolute;inset:6px 10px 0;background:var(--pink);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.mh-roof .beam{background:var(--pink);border:3px solid var(--ink);border-top:0;border-radius:0 0 10px 10px;padding:6px 12px 10px;font-family:var(--display);font-weight:800;font-size:18px}
+.mh-pillars{width:94%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:8px 0}
+.mh-col{display:flex;flex-direction:column;transform-origin:bottom;transform:scaleY(0)}
+.mh-pillar,.mh-proof{border:3px solid var(--ink);background:#fff;padding:8px;font-size:14px!important;line-height:1.25!important;flex:1;overflow-wrap:break-word}
+.mh-pillar{font-weight:800!important;background:var(--yellow)}.mh-proof{border-top:0;flex:1.2}
+.mh-l{display:block;font-size:12px;font-weight:500;opacity:.8;margin-bottom:3px}
+.mh-found{width:100%;border:3px solid var(--ink);border-radius:10px;background:var(--blue);color:#fff!important;padding:10px 12px;font-weight:700;font-size:14px;opacity:0;transform:translateY(40px)}
+.mh-found .kick{color:#fff}
+.mh.built .mh-found{animation:up .5s cubic-bezier(.2,1.3,.4,1) forwards}
+.mh.built .mh-col{animation:rise .5s cubic-bezier(.2,1.3,.4,1) forwards;animation-delay:calc(.55s + var(--k)*.18s)}
+.mh.built .mh-roof{animation:dropr .6s cubic-bezier(.2,1.5,.4,1) 1.3s forwards}
+@keyframes up{to{opacity:1;transform:none}} @keyframes rise{to{transform:scaleY(1)}} @keyframes dropr{to{opacity:1;transform:none}}
+.mh [data-part].on{outline:3px solid var(--yellow);outline-offset:3px}
+.mh-info{margin-top:14px;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:14px;min-height:90px}
+@media(prefers-reduced-motion:reduce){.mh-roof,.mh-found{opacity:1;transform:none}.mh-col{transform:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* =========================================================
+   THE COPY GYM · settings you can edit
+   ========================================================= */
+const CONFIG = {
+  AUTHOR: "Wathun Myet Chal",
+  FIRST_NAME: "Wathun",
+  SITE: "The Copy Gym",
+  // Your public site link, once hosted (used in WhatsApp share text). Leave "" until then.
+  SITE_URL: "",
+  LINKEDIN: "https://www.linkedin.com/in/wathunmyetchal",
+  // WhatsApp: +959952285933. wa.me links need the digits only, no plus sign.
+  WHATSAPP: "959952285933",
+  // Paste your Google Apps Script web app URL here (see backend/SETUP.txt).
+  // While empty, answers are only kept on the player's own device.
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbxAWsHMjlxyfnUf-Yc4Ji2KsaS7cg6qzt6Ol_YgJuHyFjRKkyzLbU3ouGQi0UKr_bTa/exec"
+};
+
+/* Premium line icons (24px grid, stroke) */
+const ICON_PATHS = {
+  news:'<path d="M4 5h12v14H6a2 2 0 0 1-2-2V5z"/><path d="M16 9h4v8a2 2 0 0 1-2 2h-2"/><path d="M7 9h6M7 12.5h6M7 16h3.5"/>',
+  words:'<path d="M4 5h16v11H9.5L5 20V5"/><path d="M8 9.5h8M8 12.5h5"/>',
+  brief:'<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4.5"/><path d="M13 3l5 5v2.5"/><path d="M8 9h4M8 13h3"/><circle cx="16.5" cy="16.5" r="3.5"/><path d="M19 19l2.5 2.5"/>',
+  message:'<path d="M3 10l9-6 9 6z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/><path d="M3.5 20.5h17"/>',
+  dumbbell:'<path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/>',
+  stopwatch:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2.5M9.5 2.5h5M12 2.5V6"/>',
+  flame:'<path d="M12 3c.8 3 5 5.2 5 10a5 5 0 0 1-10 0c0-2.6 1.4-4 2-6.5 1.2 1 2.2 2.4 2.6 4 .7-2.3.9-5 .4-7.5z"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>',
+  pencil:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
+  cards:'<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M7.5 3.5H19a2 2 0 0 1 2 2V17"/>',
+  cup:'<path d="M4 9h13v4.5A5.5 5.5 0 0 1 11.5 19h-2A5.5 5.5 0 0 1 4 13.5V9z"/><path d="M17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5v2.5M12 3.5v2.5"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  arrowR:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  arrowL:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+  refresh:'<path d="M20 11.5a8 8 0 1 1-2.4-5.7"/><path d="M20 4v6h-6"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 21h7M10 17h4"/>',
+  star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  whatsapp:'<path d="M4 20.5l1.4-4.2A8.5 8.5 0 1 1 8.6 19z"/><path d="M9 8.8c-.3 3 3 6.4 6.2 6.2l.9-1.6-2-1-.9.8a3.6 3.6 0 0 1-2-2l.8-.9-1-2z"/>',
+  linkedin:'<rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/>',
+  scissors:'<circle cx="6" cy="7" r="2.8"/><circle cx="6" cy="17" r="2.8"/><path d="M8.3 8.6L20 18.5M8.3 15.4L20 5.5"/>',
+  bolt:'<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  send:'<path d="M3.5 11.5L20.5 4l-6.5 17-3-7.5z"/><path d="M11 14l9.5-10"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  card:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',
+  play:'<path d="M7 4.5v15l12-7.5z"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+  target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
+  shuffle:'<path d="M3 7h3.5c4.5 0 6.5 10 11 10H21M3 17h3.5c1.5 0 2.7-1 3.7-2.5M13.8 9.5C14.8 8 16 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/>',
+  chart:'<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/>'
+};
+const icon = (n, size=22, cls="") =>
+  `<svg class="ico ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[n]||""}</svg>`;
+/* =========================================================
+   Client briefs for Your Set. These products never appear in Technique or Workout.
+   facts: words that show the answer used the brief · check: numbers from the call notes
+   ========================================================= */
+const BRANDS = [
+  {id:"sunny", name:"Sunny Brew", product:"Breakfast Box", color:"var(--yellow)",
+   what:"A warm egg sandwich and a small coffee, sold together at the counter.",
+   who:"Office workers aged 22 to 35 who skip breakfast on workdays",
+   insight:"I’d rather sleep 15 more minutes than eat.",
+   usps:["Ready in 2 minutes","$3, coffee included","Eggs cooked fresh in every store each morning"],
+   say:"You can have a proper breakfast, even on a rushed morning.",
+   care:"Don’t call it “healthy” or link it to losing weight.",
+   news:["On sale in all 40 stores from 3 August","The first coffee chain in the city to sell a full breakfast for under $4","Thida, Head of Food, can give interviews","Media tasting at 7am on 2 August. Press kit with photos is ready"],
+   notes:"So, it’s a breakfast box. Egg sandwich, small coffee, three dollars, ready in two minutes. Our regulars are office people, 22 to 35, and half of them tell us they’d rather sleep than eat. We’d love to sell 20,000 boxes by the end of September. Oh, and it starts on 3 August, all 40 stores. What else? We need a press release, ten social posts and a tasting for media. There’s $12,000 for all of it. Can you show me ideas on 1 July? Thida has to approve everything. And please, nobody say “healthy”.",
+   facts:/\b(2|two)[- ]min|\$3|\$4|egg|sandwich|coffee|40 stores|3 august|breakfast/i, check:{goal:/20[,.]?000|20k/i,budget:/12[,.]?000|12k/i,date:/1 july|july 1|3 aug|aug\w* 3/i}},
+  {id:"spark", name:"Spark Mobile", product:"Buds Mini", color:"#8ea0ff",
+   what:"Small wireless earbuds with one-tap noise blocking.",
+   who:"University students who study in noisy homes, buses and cafés",
+   insight:"The only quiet place I have is inside my headphones.",
+   usps:["Blocks noise with one tap","30 hours of battery with the case","$15 a pair. Lose one? Replace it for $6"],
+   say:"You can find some quiet anywhere, even on a student budget.",
+   care:"Don’t name or compare other earbud brands.",
+   news:["Online from 10 September","Try them at pop-ups in 5 universities during the first week","Vuthy, Product Lead, can give interviews","20 test pairs for reporters. Press kit is ready"],
+   notes:"They’re earbuds. Tiny ones. Fifteen dollars, you tap once and the noise goes away. Students keep telling us they can’t find anywhere quiet to study, home is loud, the bus is loud. If you lose one bud you can buy just that one for six dollars, people love that. We go online on 10 September. I’m hoping for 8,000 pairs in the first eight weeks. We’ll do pop-ups at five universities, so we need those, plus a press release and twelve short videos. Budget’s $20,000 in total. First ideas by 5 August please. Vuthy says yes or no.",
+   facts:/\$15|\$6|30[- ]hour|one[- ]tap|\btap\b|noise|quiet|10 sept|5 universit|earbud|\bbuds\b/i, check:{goal:/8[,.]?000|8k/i,budget:/20[,.]?000|20k/i,date:/10 sep|sep\w* 10|5 aug|aug\w* 5/i}},
+  {id:"pocket", name:"Pocket Pay", product:"Pocket Split", color:"var(--mint)",
+   what:"A new button in the app that splits a bill between friends.",
+   who:"Friends aged 20 to 30 who eat out together every week",
+   insight:"I hate asking friends for money, so I just pay.",
+   usps:["Split a bill in 3 taps","The app sends the reminder, so you don’t have to","Free for groups of up to 10"],
+   say:"Money doesn’t have to be awkward between friends.",
+   care:"Never make the friend who owes money look bad.",
+   news:["Live in the app from 1 October","Survey of 2,000 users: 6 in 10 have never been paid back by a friend","Maly, the CEO, can give interviews","Survey results and screenshots are in the press kit"],
+   notes:"You know when one friend pays for dinner and then nobody pays them back? That. We asked 2,000 users and six in ten said it’s happened to them. So now there’s a button, three taps, and the app does the reminding. It’s free for up to ten people. It goes live on 1 October. We want 50,000 bills split in the first three months. The people we want are 20 to 30, out every weekend. We need a press release on the survey, eight posts and two creators. We’ve got $18,000. Show me something on 25 August. Maly signs it off herself.",
+   facts:/3 taps|three taps|split|remind|up to (10|ten)|6 in 10|six in ten|2[,.]?000|1 oct|\bbill/i, check:{goal:/50[,.]?000|50k/i,budget:/18[,.]?000|18k/i,date:/1 oct|oct\w* 1|25 aug|aug\w* 25/i}},
+  {id:"glow", name:"Glow Skin", product:"Night Lip Balm", color:"var(--pink)",
+   what:"A thick lip balm in a small pot. You put it on before bed.",
+   who:"Women aged 18 to 30 who sit in air conditioning all day",
+   insight:"My lips crack by lunchtime, and lipstick makes it worse.",
+   usps:["Use it once, at night","No smell, no colour, no sticky pillow","$4 a pot, and one pot lasts 3 months"],
+   say:"Look after dry lips while you sleep.",
+   care:"Don’t say it “cures” or “heals”. The medical team checks every claim.",
+   news:["In shops from 5 November, at the start of the dry season","Tested by 120 office workers for 4 weeks","Dr Nita, skin specialist at Glow Skin, can give interviews","Samples and test results are in the press kit"],
+   notes:"It’s a lip balm but for night. You put it on, you sleep, that’s it. Four dollars, and one pot lasts about three months. It’s for women 18 to 30, office jobs mostly, because the air con destroys your lips. We had 120 of them test it for four weeks. No smell and it doesn’t stick to your pillow. We launch on 5 November because that’s when it gets dry. I want 15,000 pots sold by the end of January. We need a press release, nine posts and six small creators. $10,000, everything in. Ideas on 20 September. The medical team checks the words, then Nina approves.",
+   facts:/\$4|3 months|three months|night|sleep|pillow|120|5 nov|lip/i, check:{goal:/15[,.]?000|15k/i,budget:/10[,.]?000|10k/i,date:/5 nov|nov\w* 5|20 sep|sep\w* 20/i}},
+  {id:"green", name:"Green Ride", product:"Monthly Pass", color:"var(--orange)",
+   what:"One monthly price for the bike-sharing app, instead of paying per ride.",
+   who:"Commuters who live within 5 km of work",
+   insight:"I never know if getting to work will cost me $1 or $5.",
+   usps:["$12 a month for unlimited 30-minute rides","Pause it any month","A free bus ticket on stormy days"],
+   say:"Getting to work can be one less thing to think about.",
+   care:"Everyone on a bike must wear a helmet in photos.",
+   news:["Starts on 1 September","The first 1,000 people pay half price for a month","Lin, Head of Marketing, can give interviews","Commuter cost comparison and photos are in the press kit"],
+   notes:"Right now people pay per ride and they never know what the month will cost. So we’re doing a pass. Twelve dollars, ride as much as you like, thirty minutes each time. If there’s a storm we give you a bus ticket. You can pause it too. It’s for people who live about five kilometres from the office. We start on 1 September and the first thousand people get half price. The target is 6,000 passes in ten weeks. One press release, eight posts, posters at bus stops. The budget is $14,000. I need to see ideas on 15 July. Lin has the final say.",
+   facts:/\$12|30[- ]min|unlimited|pause|bus ticket|storm|1 sept|1[,.]?000|half price|\bpass\b/i, check:{goal:/6[,.]?000|6k/i,budget:/14[,.]?000|14k/i,date:/1 sep|sep\w* 1\b|15 july|july 15/i}}
+];
+/* flat product drawings for the shelf */
+const PRODUCT_ART = {
+  sunny:'<path d="M8 40h42v40H8z" fill="#ffd23f"/><path d="M8 40l6-10h30l6 10z" fill="#fffaf0"/><path d="M16 30c2-8 24-8 26 0z" fill="#ff8a45"/><path d="M14 58h30" /><path d="M50 54h18l-3 26H53z" fill="#fffaf0"/><path d="M48 54h22v-6H48z" fill="#1a1611"/>',
+  spark:'<path d="M10 46a14 14 0 0 1 14-14h28a14 14 0 0 1 14 14v18a14 14 0 0 1-14 14H24a14 14 0 0 1-14-14z" fill="#8ea0ff"/><path d="M10 52h56"/><circle cx="38" cy="62" r="2.5" fill="#1a1611"/><path d="M22 10a7 7 0 0 1 7 7v13h-6V23a7 7 0 0 1-1-13z" fill="#fffaf0"/><path d="M54 10a7 7 0 0 0-7 7v13h6V23a7 7 0 0 0 1-13z" fill="#fffaf0"/>',
+  pocket:'<rect x="16" y="8" width="44" height="72" rx="8" fill="#fffaf0"/><path d="M38 24a16 16 0 0 1 14 24L38 40z" fill="#3ddc9d"/><path d="M50 50a16 16 0 0 1-26-2l14-8z" fill="#ffd23f"/><path d="M23 46a16 16 0 0 1 13-22v16z" fill="#ff6fae"/><path d="M28 68h20"/>',
+  glow:'<path d="M12 50h52v22a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z" fill="#ff6fae"/><rect x="9" y="32" width="58" height="18" rx="5" fill="#fffaf0"/><path d="M42 59a8 8 0 1 0 5 12 9 9 0 0 1-5-12z" fill="#ffd23f"/>',
+  green:'<circle cx="19" cy="62" r="16" fill="#fffaf0"/><circle cx="57" cy="62" r="16" fill="#fffaf0"/><path d="M19 62l10-26h20l8 26M29 36l9 26h-19M38 62l12-26M24 32h10M49 36l-3-10h9" fill="none"/><path d="M42 6h24v14H42z" fill="#ff8a45"/>'
+};
+const productArt = id => `<svg class="art" viewBox="0 0 76 84" fill="none" stroke="#1a1611" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${PRODUCT_ART[id]}</svg>`;
+
+const LESSONS = {};
+
+/* =========================================================
+   3 · NEWSWORTHY OR NOT?
+   ========================================================= */
+LESSONS.news = {
+  order:3, color:"var(--yellow)", icon:"news",
+  title:"Newsworthy or Not?",
+  where:"Press releases",
+  tagline:"Think like an editor. Learn what makes a story news, then decide which pitches get run and which get spiked.",
+  mins:"15 min",
+  outcome:"Judge any announcement with CATNIPP and write a press release a journalist would open.",
+
+  warmup:[
+    {q:"A journalist gets 100+ pitches a day. What makes them open yours?",o:["A clear news angle in the subject line","A long intro about the company","Lots of exclamation marks"],c:0},
+    {q:"Where does the most important information go in a press release?",o:["The first paragraph","The middle","The last paragraph"],c:0},
+    {q:"A journalist asks for your “boilerplate”. What do you send?",o:["The standard “About us” paragraph","The headline","The photo captions"],c:0}
+  ],
+
+  learn:["catnip","pyramid","anatomy","phases","tones"],
+
+  catnip:[
+    {l:"C",w:"Conflict",d:"Good vs evil, little vs big, big vs bigger.",ex:"Local bakery takes on global chain over recipe name"},
+    {l:"A",w:"Action",d:"Something has happened, is happening, or will happen.",ex:"500 students sign up to clean the river in one weekend"},
+    {l:"T",w:"Timeliness",d:"Do people care about it right now? What are they talking about this week?",ex:"Green Ride adds 200 bikes before Monday’s fuel price rise"},
+    {l:"N",w:"Novelty",d:"Is this new? Unique? A first?",ex:"Sunny Brew opens the city’s first café run by deaf baristas"},
+    {l:"I",w:"Impact",d:"What effect will it have, and on how many people?",ex:"Pocket Pay cuts transfer fees for 300,000 small shops"},
+    {l:"P",w:"Proximity",d:"Where is it? Is it close to home, and does it affect the readers?",ex:"Green Ride opens its first bike station on the city’s busiest school street"},
+    {l:"P",w:"Prominence",d:"Are people who matter involved?",ex:"National football captain joins Spark Mobile’s school charging drive"}
+  ],
+
+  sample:{
+    head:"Pocket Pay lets 3 farming cooperatives get paid by phone for the first time",
+    sub:"1,200 farmers can now receive harvest payments on the same day",
+    intro:"2 June · Pocket Pay today launched Harvest Pay, a free service that lets three farming cooperatives pay their members by phone, ending a two-week wait for cash.",
+    body:"Farmers sign up with a phone number, and no bank account is needed. Payments arrive within an hour of the cooperative confirming the sale.",
+    quote:"“My father waited weeks to be paid. My daughter waits an hour,” said Hla Hla, chair of the Riverside Cooperative.",
+    cta:"Cooperatives can register at any Pocket Pay agent from 15 June.",
+    boiler:"About Pocket Pay: Pocket Pay is a payments app used by 2 million people… Media contact: name, phone, email."
+  },
+
+  phases:[
+    {t:"Brief",d:"Ask for everything: objective, who, what, when, where, why, how. Who is quoted? Which media and readers? What’s the deadline? Don’t be shy to ask."},
+    {t:"Discovery",d:"Read past coverage and similar announcements. Check the usual tone and what information is normally included. Emulate, but don’t plagiarise."},
+    {t:"Writing",d:"Pick the angle that fits the objective, the brand, the key message and the news values. Ask: will media be interested?"},
+    {t:"Finalise",d:"Check spellings, names and titles, logos, dates, boilerplate, media contacts and fonts. Pick one standard (1 June or June 1) and stick to it. It should read like the client wrote it."}
+  ],
+
+  tones:[
+    {s:"Public",t:"Official, formal",st:"Straightforward and uplifting",ex:"Government announcements, statements"},
+    {s:"CSR",t:"Caring, empathetic",st:"Straightforward, with more uplifting language",ex:"Donations, sustainability campaigns, community projects"},
+    {s:"Tourism",t:"Informed",st:"Paint a picture with descriptive words",ex:"New attractions, new facilities, survey results"},
+    {s:"Corporate",t:"Professional, formal",st:"Straightforward and accurate",ex:"Senior hires, financial results, business updates"},
+    {s:"Brands",t:"Informal, positive",st:"The brand’s tone, but legally sound and not misleading",ex:"Product launches, collaborations, promotions"},
+    {s:"Tech",t:"Informed",st:"Clear for the audience, never jargon-deaf",ex:"New products, new systems, updates"}
+  ],
+
+  game:{
+    pitches:[
+      {from:"Pocket Pay",h:"Pocket Pay updates its logo from blue to a slightly darker blue",news:false,tags:[],note:"Nobody outside the brand team will notice. A logo change only becomes news with a bigger story behind it."},
+      {from:"Night Owl",h:"Night Owl opens the country’s first laundry where hospital night staff wash for free",news:true,tags:["Novelty","Action","Impact"],note:"A first, plus real people who need it. Lead with the nurses, not the washing machines."},
+      {from:"Spark Mobile",h:"Spark Mobile’s CEO says the company is “passionate about innovation”",news:false,tags:[],note:"A quote is not news. What did they actually do? Find the action, then add the quote."},
+      {from:"Pocket Pay",h:"Pocket Pay outage leaves 200,000 users unable to pay during the holiday weekend",news:true,tags:["Impact","Timeliness","Conflict"],note:"Bad news is still news. Your job here is a fast holding statement, not a launch release."},
+      {from:"Spark Mobile",h:"Spark Mobile survey: 7 in 10 students charge their phones at school",news:true,tags:["Novelty","Proximity"],note:"Original local data is PR gold. Journalists love a number they can put in a headline."},
+      {from:"Sunny Brew",h:"Sunny Brew adds a new caramel syrup to its menu",news:false,tags:[],note:"Fine for Instagram, not for a newsroom. You can rescue this one in Your Set."},
+      {from:"Glow Skin",h:"Glow Skin donates 500 sunscreens to a charity fun run",news:false,tags:[],boss:true,note:"Kind, but small CSR isn’t news on its own. Add impact: who benefits, how many, and is it a first?"},
+      {from:"Green Ride",h:"Green Ride’s bikes take 4,000 cars off downtown roads in the first month",news:true,tags:["Impact","Proximity","Timeliness"],boss:true,note:"A big local number with a clear effect. This is the story a city editor wants."}
+    ],
+    order:[
+      {t:"Riders swap 5,000 torn ponchos for free raincoats",s:"Headline"},
+      {t:"20 May · Raincoat brand Drizzle will give free raincoats to 5,000 motorbike riders in the capital this week, in exchange for their torn plastic ponchos.",s:"Intro paragraph"},
+      {t:"Riders can swap at 12 petrol stations, from 7am to 7pm. The old plastic will be recycled into bags.",s:"Content"},
+      {t:"“I buy a new poncho every month because they always tear,” said Dara, a delivery rider.",s:"Quote"},
+      {t:"To find the nearest swap point, visit the Drizzle page.",s:"Call to action"},
+      {t:"About Drizzle: Drizzle makes pocket raincoats for motorbike riders. Media contact: name, phone, email.",s:"Boilerplate and media contact"}
+    ]
+  },
+
+  tryit:{
+    prompt:"Rescue a spiked story. Rewrite this headline so a journalist would open the email.",
+    given:"Sunny Brew adds a new caramel syrup to its menu",
+    facts:["The syrup is made from palm sugar, not white sugar","The sugar comes from 60 farming families in one village","The farmers earn 30% more than at the market","It’s the first café chain in the city to buy directly from palm sugar farmers","It goes on sale on 4 July in all 40 stores"],
+    example:"The syrup isn’t the story. Look through the facts for a first, a number or a local angle, and use at least one CATNIPP value.",
+    fields:[{k:"headline",label:"Your headline",ph:"Write your headline here",long:false},{k:"why",label:"Which CATNIPP value did you use, and why?",ph:"e.g. Novelty, because…",long:true}],
+    rubric:"headline"
+  },
+
+  words:[
+    {en:"Newsworthiness",d:"How likely the media is to care about a story.",use:"“Before we draft, let’s run it through CATNIPP to check its newsworthiness.”"},
+    {en:"Press release",d:"An official announcement written so the media can turn it into a story.",use:"“The press release goes out at 9am with photos attached.”"},
+    {en:"Spike",d:"An editor’s word for rejecting a story.",use:"“The editor spiked our pitch because there was no news angle.”"},
+    {en:"Inverted pyramid",d:"Most important information at the top, details below.",use:"“Write it in inverted pyramid style so it still works if they cut the end.”"},
+    {en:"Boilerplate",d:"The standard “About us” paragraph at the end of every release.",use:"“Use the updated boilerplate with this year’s store count.”"}
+  ]
+};
+/* =========================================================
+   1 · COMMS LINGO SHOWDOWN
+   ========================================================= */
+LESSONS.words = {
+  order:1, color:"var(--orange)", icon:"words",
+  title:"Comms Lingo Showdown",
+  where:"PR and marketing terms",
+  tagline:"Embargo or exclusive? Reach or impressions? Learn the words people use in briefs, newsrooms and reports, then race the clock.",
+  mins:"12 min",
+  outcome:"Use the everyday terms of PR and marketing correctly, in meetings, emails and reports.",
+
+  warmup:[
+    {q:"A news article about your launch that you didn’t pay for is…",o:["Earned media","Paid media","Owned media"],c:0},
+    {q:"“Register now” at the end of a post is a…",o:["CTA (call to action)","KPI","Boilerplate"],c:0},
+    {q:"A journalist says the story is “under embargo”. That means…",o:["They can’t publish before a set time","It’s been cancelled","It’s only for one outlet"],c:0}
+  ],
+
+  learn:["peso","reach","record","cutter"],
+
+  peso:[
+    {k:"P",w:"Paid",d:"You pay for the space.",ex:"Sponsored posts, ads, advertorials"},
+    {k:"E",w:"Earned",d:"Others choose to talk about you.",ex:"News coverage, reviews, word of mouth"},
+    {k:"S",w:"Shared",d:"Your audience spreads it.",ex:"Shares, reposts, user-generated content"},
+    {k:"O",w:"Owned",d:"You control the channel.",ex:"Website, newsletter, your own social pages"}
+  ],
+
+  cutter:[
+    {from:"In order to",to:"To"},
+    {from:"at this point in time",to:"now"},
+    {from:"is super excited to announce",to:"today announced"},
+    {from:"a very unique and special",to:"a new"},
+    {from:"due to the fact that",to:"because"}
+  ],
+
+  game:{
+    rounds:10, seconds:10,
+    pool:[
+      {s:"You send the release on Friday, but nobody may publish until Monday 9am. It’s under ___.",o:["embargo","exclusive"],c:0,m:"Embargo: an agreement that media won’t publish before a set date and time.",u:"“Sharing under embargo until 9am, 10 June.”"},
+      {s:"One outlet gets the story first, before anyone else. That’s an ___.",o:["exclusive","embargo"],c:0,m:"Exclusive: a story given to only one outlet, usually in return for bigger coverage.",u:"“We’re offering the exclusive to the business desk first.”"},
+      {s:"A food blogger buys your noodles with her own money and writes about them. That’s ___ media.",o:["earned","paid"],c:0,m:"Earned media: coverage you get because the story is interesting, not because you paid.",u:"“The launch got 12 pieces of earned coverage in week one.”"},
+      {s:"You publish the full story on your company blog. That’s ___ media.",o:["owned","earned"],c:0,m:"Owned media: channels your brand controls.",u:"“We’ll put the full story on our owned channels first.”"},
+      {s:"Short invite telling journalists about an upcoming event: send a ___.",o:["media advisory","press release"],c:0,m:"Media advisory: a short invite with the who, what, when and where of an event. The full story comes later in the press release.",u:"“The media advisory goes out 5 days before the launch.”"},
+      {s:"“You can print that, and you can use my name.” The CEO is speaking ___.",o:["on the record","off the record"],c:0,m:"On the record: everything said can be published and credited to the speaker.",u:"“Assume you’re always on the record, even at the after-party.”"},
+      {s:"“You can use this, but don’t say it came from me.” You’re speaking ___.",o:["on background","on the record"],c:0,m:"On background: the information can be used, but not credited to the person by name.",u:"“Our CFO can explain the numbers on background.”"},
+      {s:"Thiri saw your post 5 times this week. She adds just 1 to your ___.",o:["reach","impressions"],c:0,m:"Reach: the number of unique people who saw your content.",u:"“Reach was 40,000, so 40,000 different people saw it.”"},
+      {s:"Thiri saw your post 5 times this week. She adds 5 to your ___.",o:["impressions","reach"],c:0,m:"Impressions: every time the content was shown, even to the same person.",u:"“120,000 impressions on 40,000 reach means people saw it 3 times on average.”"},
+      {s:"Your brand’s share of the conversation compared to competitors: ___.",o:["share of voice","reach"],c:0,m:"Share of voice: how much of the conversation in your category is about you.",u:"“Our share of voice in coffee went from 12% to 20%.”"},
+      {s:"A short first response in a crisis, while you get the facts: a ___.",o:["holding statement","press release"],c:0,m:"Holding statement: a quick, honest first response that buys time to get the full facts.",u:"“Have the holding statement approved within the hour.”"},
+      {s:"The writer’s name at the top of an article is the ___.",o:["byline","boilerplate"],c:0,m:"Byline: the line naming the writer of an article.",u:"“Our CEO got a byline in the business weekly.”"},
+      {s:"An opinion piece your CEO writes for a newspaper is an ___.",o:["op-ed","advertorial"],c:0,m:"Op-ed: an opinion article written by an outside expert, not paid for.",u:"“Let’s pitch an op-ed on why small shops need digital payments.”"},
+      {s:"A paid ad written to look like an article is an ___.",o:["advertorial","op-ed"],c:0,m:"Advertorial: paid content in an article format, usually labelled as sponsored.",u:"“The magazine will label our advertorial as ‘Sponsored’.”"},
+      {s:"A short, quotable line your spokesperson repeats in interviews: a ___.",o:["soundbite","byline"],c:0,m:"Soundbite: a short line that’s easy for media to quote.",u:"“Give the CEO one soundbite under 10 words.”"},
+      {s:"Using a trending news story to get attention for your brand: ___.",o:["newsjacking","clickbait"],c:0,m:"Newsjacking: adding your brand’s angle to a story that’s already in the news. Be careful, because it can backfire.",u:"“Fuel prices are trending. Could Green Ride newsjack it?”"},
+      {s:"Logos, photos, fact sheet and bios for journalists: the ___.",o:["press kit","media list"],c:0,m:"Press kit: everything a journalist needs to write the story, in one place.",u:"“Link the press kit at the end of the release.”"},
+      {s:"Your spreadsheet of journalists, outlets and what they cover: the ___.",o:["media list","press kit"],c:0,m:"Media list: the journalists you’ll pitch, with their outlet, beat and contacts.",u:"“Update the media list. Two tech reporters moved outlets.”"},
+      {s:"Reviews and photos that customers post about you: ___.",o:["UGC","KOL"],c:0,m:"UGC (user-generated content): content made by your customers, not your brand.",u:"“Repost the best UGC with the customer’s permission.”"},
+      {s:"A trusted expert whose opinion moves an audience: a ___.",o:["KOL","UGC"],c:0,m:"KOL (key opinion leader): an expert or creator people trust. Common in Asian marketing.",u:"“We’ll brief 3 skincare KOLs before launch day.”"},
+      {s:"“Tap to book your seat” and “Send us a photo” are both ___.",o:["CTAs","KPIs"],c:0,m:"CTA (call to action): the one thing you want people to do next.",u:"“Every post needs one clear CTA, not three.”"},
+      {s:"The numbers that prove the campaign worked: ___.",o:["KPIs","CTAs"],c:0,m:"KPI (key performance indicator): a target you agree on before you start.",u:"“Our KPIs are 10,000 sign-ups and 15 earned articles.”"},
+      {s:"Tough questions with approved answers for the spokesperson: a ___.",o:["Q&A document","boilerplate"],c:0,m:"Q&A document: likely questions and approved answers, prepared before media meet your spokesperson.",u:"“Add the pricing question to the Q&A doc.”"},
+      {s:"A reporter’s area of coverage, like tech or health: their ___.",o:["beat","byline"],c:0,m:"Beat: the topic a journalist regularly covers.",u:"“Only pitch reporters whose beat is fintech.”"},
+      {s:"How far ahead a magazine plans its issues: the ___.",o:["lead time","deadline"],c:0,m:"Lead time: how early you need to pitch before the issue goes out. Monthly magazines can need 3 months.",u:"“Their lead time is 3 months, so pitch the December issue in September.”"},
+      {s:"Selling to other businesses, not to consumers: ___.",o:["B2B","B2C"],c:0,m:"B2B (business to business). B2C is business to consumer.",u:"“Pocket Pay for shops is a B2B campaign, so LinkedIn matters more.”"}
+    ]
+  },
+
+  tryit:{
+    prompt:"Pick a client and write a short pitch email to a journalist about their launch. Use at least 2 terms from this lesson, like embargo, exclusive or press kit.",
+    example:"You could open with “Hi Ko Aung, sharing this under embargo until 9am on…” Keep it under 100 words. Journalists read pitches on their phones.",
+    brandPick:true, sheet:"news",
+    fields:[{k:"subject",label:"Subject line",ph:"Make them want to open it",long:false},{k:"body",label:"Your pitch email",ph:"Hi …",long:true}],
+    rubric:"pitch"
+  },
+
+  words:[
+    {en:"Embargo",d:"Media agree not to publish before a set time.",use:"“Under embargo until 9am, 10 June.”"},
+    {en:"Earned media",d:"Coverage you didn’t pay for.",use:"“We got 12 earned articles.”"},
+    {en:"Reach vs impressions",d:"Reach is unique people. Impressions count every view.",use:"“Reach 40k, impressions 120k.”"},
+    {en:"Holding statement",d:"A first response in a crisis.",use:"“Holding statement approved by legal.”"},
+    {en:"Share of voice",d:"Your slice of the conversation vs competitors.",use:"“Share of voice up to 20%.”"},
+    {en:"KOL",d:"Key opinion leader. A trusted expert or creator.",use:"“We’re briefing 3 KOLs.”"}
+  ]
+};
+/* =========================================================
+   4 · BRIEF DETECTIVE
+   seg types: {t} plain · {t,u} useful line · {t,c,n} problem
+   ========================================================= */
+LESSONS.brief = {
+  order:4, color:"var(--blue)", dark:true, icon:"brief",
+  title:"Brief Detective",
+  where:"Reading a client brief",
+  tagline:"Some lines in a brief help you, and some will cause problems later. Learn what a good brief looks like, then find the problems in a real-looking one.",
+  mins:"15 min",
+  outcome:"Spot what’s missing or vague in a brief on day one, and turn it into a clear brief your team can work from.",
+
+  warmup:[
+    {q:"A client says “make it go viral”. What do you ask first?",o:["What does success look like, in numbers?","Which song should we use?","Nothing, just start"],c:0},
+    {q:"What is a debrief?",o:["Explaining the brief to your own team","Forwarding the client’s email","The final campaign report"],c:0},
+    {q:"Which of these is usually NOT in a client brief?",o:["The final headline","The budget","The target audience"],c:0}
+  ],
+
+  learn:["goodbrief","flow","vague"],
+
+  goodBrief:{
+    brand:"Green Ride", title:"Creative brief · Green Ride city launch",
+    parts:[
+      {k:"Background",t:"Green Ride is a bike-sharing app. We’re launching 500 bikes downtown on 1 March.",why:"Gives the team context in two lines. No history lesson needed."},
+      {k:"Objective",t:"Get 10,000 people to take their first ride in the first 6 weeks.",why:"One number, one deadline. Now everyone knows what “success” means."},
+      {k:"Audience",t:"Office workers aged 22 to 40 who live within 5 km of downtown and hate the morning traffic.",why:"Specific enough to picture one real person."},
+      {k:"Insight",t:"“I lose an hour a day sitting in traffic, and I can’t get it back.”",why:"The human truth the idea will be built on."},
+      {k:"Key message",t:"Get there before the bus does.",why:"The one thing we want people to remember."},
+      {k:"Deliverables",t:"1 press release, 1 launch event, 8 social posts, 3 KOL partnerships.",why:"A clear list. No “maybe an event?”"},
+      {k:"Mandatories",t:"Logo on every post. Helmet shown in every photo. City council logo on the press release.",why:"The rules, agreed now instead of discovered at the final review."},
+      {k:"Budget",t:"$15,000 for everything, including media buying.",why:"Ideas can match what the client can actually pay for."},
+      {k:"Timeline",t:"Ideas on 20 Jan · final materials 15 Feb · launch 1 March.",why:"Real dates instead of “ASAP”."},
+      {k:"Approver",t:"Lin, Head of Marketing, gives final sign-off.",why:"You know who has to say yes, so you can present to them directly."}
+    ]
+  },
+
+  flow:[
+    {t:"Collect the brief",d:"Understand the client’s pain points, their personality (bold? conservative?) and what they really want. Don’t hesitate to ask."},
+    {t:"Debrief the team",d:"Summarise the objectives, highlight the key insights, clarify action points, and align on direction, deliverables and timeline."},
+    {t:"Brainstorm",d:"Creative and strategy explore ideas together, using IDEA: Investigate, Define, Explore, Activate."},
+    {t:"Proposal",d:"A clean deck that matches the client’s goals, with clear objectives, timeline and budget, and realistic for both."}
+  ],
+
+  vague:[
+    {v:"Make it go viral.",c:"Get 10,000 trial cups in 4 weeks."},
+    {v:"Target audience is everyone.",c:"Office workers aged 22 to 35 in the city centre."},
+    {v:"Budget is flexible.",c:"$8,000, including influencer fees."},
+    {v:"We need it ASAP.",c:"Ideas by 14 June, 3pm."},
+    {v:"Do the press release and maybe an event?",c:"1 press release and 6 social posts. No event."}
+  ],
+
+  briefs:[
+    {id:"mango", brand:"Mango Moon", from:"Kate, Marketing, Mango Moon", subject:"New snack launch!!",
+     segs:[
+      {t:"Hi team! "},
+      {t:"We’re launching Mango Moon, dried mango with no added sugar, on 1 March.",u:"Product, difference and launch date. Exactly what you need."},
+      {t:" "},{t:"It will be sold in 200 convenience stores and online.",u:"Tells you where people can buy it."},
+      {t:" "},{t:"We want the whole country talking about it.",c:"No real objective",n:"That’s a dream, not an objective. Ask what success looks like: sales, trial or coverage? How much?"},
+      {t:" "},{t:"Our main buyers are office workers aged 22 to 35 who want something sweet in the afternoon.",u:"A specific audience with a moment. Great for ideas."},
+      {t:" "},{t:"But please also speak to kids, parents and tourists.",c:"Audience undone",n:"This cancels the useful line before it. Confirm the main audience in writing."},
+      {t:" "},{t:"The only ingredient is ripe mango.",u:"Real proof you can build a message on."},
+      {t:" "},{t:"Don’t worry about money for now.",c:"No budget",n:"You should worry. Get a range before you brainstorm."},
+      {t:" "},{t:"Please do a press release and 6 social posts.",u:"Clear deliverables."},
+      {t:" "},{t:"If you have time, a small pop-up would be lovely too.",c:"Scope creep",n:"“If you have time” turns into extra unpaid work. Confirm the final list."},
+      {t:" "},{t:"Everyone here is excited to see something soon.",c:"No date, unclear approver",n:"When is “soon”, and who is “everyone”? Ask for the meeting date and the decision-maker."},
+      {t:" Thanks!"}],
+     missing:[{t:"Who will be quoted in the press release",m:true},{t:"Main competitors",m:true},{t:"Brand guidelines and mandatories",m:true},{t:"The launch date",m:false},{t:"The product difference",m:false},{t:"Where it will be sold",m:false}]},
+
+    {id:"night", brand:"Night Owl", from:"Leo, Brand Manager, Night Owl", subject:"Opening day, need media!",
+     segs:[
+      {t:"Hi all, "},
+      {t:"We’re opening our biggest 24-hour laundry on Station Road on 15 June.",u:"Clear what, where and when."},
+      {t:" "},{t:"We’d like media there, lots of media.",c:"No news angle",n:"An opening alone rarely brings journalists. Ask: what’s new or different that they would want to report?"},
+      {t:" "},{t:"Doors open at 8pm and the first 100 customers wash for free.",u:"A hook for the crowd and a clear call to action."},
+      {t:" "},{t:"Our CEO will give a short speech.",u:"You have a spokesperson. Prepare a soundbite and a Q&A document."},
+      {t:" "},{t:"We want it to feel premium, fun, and also cheap.",c:"Mixed direction",n:"These pull in different directions. Ask for 2 or 3 examples they love."},
+      {t:" "},{t:"Can you also handle influencers?",c:"Unclear scope",n:"How many? Paid or gifted? What budget? Get it in writing."},
+      {t:" "},{t:"Neighbours asked for no loud music after 10pm.",u:"A rule found early. It saves a painful change later."},
+      {t:" "},{t:"We have around $8,000 for everything.",u:"A real number, so ideas can be realistic."},
+      {t:" "},{t:"We’ll send the brand guidelines later.",c:"Rules arriving late",n:"“Later” often means after you’ve designed everything. Ask for them before you start."},
+      {t:" "},{t:"Results should be good.",c:"No KPIs",n:"Good how? Visitors, sales, coverage, posts? Agree on the numbers now."},
+      {t:" Cheers, Leo"}],
+     missing:[{t:"The deadline for the proposal",m:true},{t:"Who gives final approval",m:true},{t:"Which media and how many",m:true},{t:"Event date and time",m:false},{t:"Budget",m:false},{t:"Who will speak",m:false}]},
+
+    {id:"pocket", brand:"Pocket Pay", from:"Mia, Head of Comms, Pocket Pay", subject:"URGENT: app outage",
+     segs:[
+      {t:"Hi team, "},
+      {t:"Pocket Pay was down for 3 hours this morning, from 8 to 11am.",u:"Exact facts. Start the holding statement with these."},
+      {t:" "},{t:"About 200,000 users couldn’t send money.",u:"You know the size of the impact."},
+      {t:" "},{t:"It was caused by a server update, and no money was lost.",u:"Cause and reassurance. Customers need this most."},
+      {t:" "},{t:"Reporters are already calling.",u:"Tells you how urgent it is."},
+      {t:" "},{t:"Legal doesn’t want us to say sorry.",c:"Apology blocked",n:"Customers expect an apology. Get comms and legal in one call to agree wording that is caring and still legally safe."},
+      {t:" "},{t:"Just say everything is fine.",c:"Misleading",n:"It wasn’t fine for 200,000 people. Being honest protects trust. Spin damages it."},
+      {t:" "},{t:"Our CEO is on a flight until tonight.",u:"You know who can’t speak, so line up another spokesperson."},
+      {t:" "},{t:"Please write something nice for social and the press.",c:"Vague deliverables",n:"Name them: holding statement, social post, Q&A doc, and replies for customer service."},
+      {t:" "},{t:"Send it whenever you can.",c:"No deadline in a crisis",n:"In a crisis, every hour counts. Agree on a time, like within 60 minutes."},
+      {t:" Thanks, Mia"}],
+     missing:[{t:"Who approves the statement today",m:true},{t:"Who will speak to media instead of the CEO",m:true},{t:"Whether users will get compensation",m:true},{t:"What caused the outage",m:false},{t:"How many users were affected",m:false},{t:"When it happened",m:false}]},
+
+    {id:"drizzle", brand:"Drizzle", from:"Nina, Product Manager, Drizzle", subject:"Influencer campaign for the raincoat",
+     segs:[
+      {t:"Hello! "},
+      {t:"We’re launching Drizzle in April, a raincoat for motorbike riders that folds to the size of a phone.",u:"Product, timing and its main difference."},
+      {t:" "},{t:"Our research says 7 in 10 riders have been caught without a raincoat this year.",u:"A real insight. This is gold for the key message."},
+      {t:" "},{t:"We want all the influencers.",c:"No influencer plan",n:"How many, how big, paid or gifted? Ask for the budget per creator."},
+      {t:" "},{t:"We’re talking to daily riders aged 18 to 40 in the two biggest cities.",u:"A clear audience and location."},
+      {t:" "},{t:"It should look like a luxury fashion brand, but be the cheapest option.",c:"Positioning clash",n:"Luxury and cheapest confuse people. Ask which matters more."},
+      {t:" "},{t:"It costs $9.",u:"Price is a proof point for people who buy a new poncho every month."},
+      {t:" "},{t:"Every rider in our photos must wear a helmet.",u:"A mandatory you must plan for."},
+      {t:" "},{t:"Can posts go live next week?",c:"Unrealistic timeline",n:"Contracts, filming and approvals take time. Agree a realistic date."},
+      {t:" "},{t:"Success means lots of likes.",c:"Vanity metric",n:"Likes don’t show sales. Ask for KPIs like sales, or reach among riders."},
+      {t:" "},{t:"We’re still discussing the budget.",c:"No budget",n:"Without a budget you can’t choose influencers. Ask for a range."},
+      {t:" Thank you!"}],
+     missing:[{t:"How each influencer will be paid",m:true},{t:"Competing raincoats",m:true},{t:"The number of posts needed",m:true},{t:"The price",m:false},{t:"The target audience",m:false},{t:"The launch month",m:false}]}
+  ],
+
+  tryit:{
+    prompt:"Now write a real brief. Pick a client, read the notes from their call, and turn them into a brief your team can use.",
+    example:"Clients talk in circles, so everything you need is in the notes but nothing is in order. Leave out what your team doesn’t need.",
+    brandPick:true, sheet:"notes",
+    fields:[
+      {k:"objective",label:"Objective (with a number)",ph:"e.g. Get … in … weeks",long:false},
+      {k:"audience",label:"Audience",ph:"Who exactly? Age, place, habit",long:false},
+      {k:"message",label:"Key message",ph:"The one thing to remember",long:false},
+      {k:"deliverables",label:"Deliverables",ph:"e.g. 1 press release, 6 posts",long:false},
+      {k:"budget",label:"Budget",ph:"e.g. $8,000",long:false},
+      {k:"timeline",label:"Timeline",ph:"Key dates",long:false},
+      {k:"kpi",label:"How we’ll measure success",ph:"e.g. 15 earned articles",long:false}
+    ],
+    rubric:"brief"
+  },
+
+  words:[
+    {en:"Brief",d:"What the client needs: objective, audience, deliverables, budget, timeline.",use:"“Can we get the brief in writing before Friday?”"},
+    {en:"Debrief",d:"The account team explaining the brief to the internal team.",use:"“Debrief at 2pm, creative and strategy both in.”"},
+    {en:"Mandatories",d:"Things that must appear: logos, legal lines, hashtags.",use:"“The council logo is a mandatory.”"},
+    {en:"Scope creep",d:"When extra work slowly gets added without new budget or time.",use:"“A ‘small’ event is scope creep. Let’s quote it separately.”"},
+    {en:"Sign-off",d:"Final approval from the decision-maker.",use:"“Lin gives sign-off on all key visuals.”"}
+  ]
+};
+/* =========================================================
+   2 · FIX THE MESSAGE
+   ========================================================= */
+LESSONS.message = {
+  order:2, color:"var(--pink)", icon:"message",
+  title:"Fix the Message",
+  where:"Key messages, message houses and content pillars",
+  tagline:"Find the one line people will remember, prove it, then turn it into things you can post about every week.",
+  mins:"20 min",
+  outcome:"Write a short, human key message and back it up with a full message house, and turn it into content pillars.",
+
+  warmup:[
+    {q:"A key message is…",o:["The one thing you want people to remember","The campaign tagline","Everything the product does"],c:0},
+    {q:"Which of these is a proof point?",o:["“2-day battery life”","“We are passionate”","“The future is here”"],c:0},
+    {q:"What sits at the bottom of a message house?",o:["The audience insight","The logo","The budget"],c:0}
+  ],
+
+  learn:["sowhat","formula","pitfalls","house","pillars"],
+
+  ladder:{
+    brand:"Spark Mobile A1",
+    steps:[
+      "It has a 6,000mAh battery.",
+      "It lasts 2 days on one charge.",
+      "You don’t need to carry a charger.",
+      "Your phone won’t die on a night out.",
+      "You never miss the photo at the end of the night."
+    ],
+    message:"Still on 40% when the party’s over."
+  },
+
+  formulas:[
+    {b:"Sunny Brew Cold",feel:"Awake and like myself at 3pm, not like a zombie",gives:"Cold brew with half the sugar of an iced latte",msg:"Your 3pm called. It wants Sunny Brew."},
+    {b:"Pocket Pay",feel:"Respected, and not like I’m chasing my own money",gives:"Payment within a minute of an invoice being approved",msg:"Get paid before your coffee gets cold."},
+    {b:"Glow Daily SPF 50",feel:"Protected, without feeling sticky all day",gives:"A weightless gel sunscreen for $6",msg:"SPF you’ll actually reapply."}
+  ],
+
+  pitfalls:[
+    {t:"Too product-led",bad:"Glow Daily contains SPF 50, zinc oxide and hyaluronic acid.",fix:"Ask “So what?” until you reach a feeling.",good:"SPF you’ll actually reapply."},
+    {t:"Too generic",bad:"Quality you can trust.",fix:"Use the audience’s real words and a specific moment.",good:"Get there before the bus does."},
+    {t:"Too complicated",bad:"Pocket Pay is the safe, fast, affordable, rewarding, community-first payments app for families and businesses.",fix:"Say one clear thing.",good:"Get paid before your coffee gets cold."}
+  ],
+
+  /* the full worked example for Technique */
+  house:{
+    brand:"Spark Mobile A1", who:"a budget phone for university students",
+    insight:"“I don’t want my phone to die before the night is over.”",
+    roof:"Still on 40% when the party’s over.",
+    pillars:[["Lasts all night","2 days on one charge"],["Ready fast","50% charge in 20 minutes"],["Fits a student budget","$99, or $9 a month"]],
+    /* same message, two ways to frame it. use = which pillar the idea proves */
+    angles:[
+      {n:"The friend who’s still awake",d:"Treat the phone like the one friend who never goes home early.",
+       press:{h:"6 in 10 students run out of battery before the night is over",s:"A new survey asked 1,000 students about their last night out.",use:0},
+       social:{big:"2:14am",sub:"40% left",cap:"Everyone else went home. Your phone didn’t.",use:0},
+       event:{h:"The Still Awake Corner",s:"Sofas, noodles and a 20-minute charge. Campus gate, until 3am.",use:1}},
+      {n:"The great charger hunt",d:"Laugh about what we all do when the battery hits 5%.",
+       press:{h:"Students spend 40 minutes a week hunting for a socket",s:"Cafés say the table next to the wall is always the first to go.",use:0},
+       social:{big:"5%",sub:"and no socket",cap:"Tag the friend who sits on the floor next to the only socket.",use:0},
+       event:{h:"Goodbye, Old Charger Day",s:"Bring a dead charger and start your plan for $9 a month.",use:2}}
+    ]
+  },
+  /* rows: [part of the house, where it is, content pillar, one post, best move: 0 keep · 1 change · 2 one post, why] */
+  pillarCases:[
+    {brand:"Spark Mobile A1",end:"Here, the content pillars are the same as the message pillars.",
+     rows:[["Lasts all night","Pillar 1","Lasts all night","“The last photo of the night”, every weekend",0,"Every weekend gives you a new story, so it works as it is."],
+      ["Ready fast","Pillar 2","Ready fast","What can you do in a 20-minute charge?",0,"You can show it in a new way each week."],
+      ["Fits a student budget","Pillar 3","Fits a student budget","A night out for $10, planned by students",0,"Saving money is something students already talk about."]]},
+    {brand:"Glow Daily SPF 50",end:"Here, the content pillars are different, but each one still comes from the house.",
+     rows:[["Real protection","Pillar 1","SPF myths","“It’s cloudy, so I don’t need it.” True or false?",1,"It’s a dry claim. The myths around it are much more fun to follow."],
+      ["Feels like nothing","Pillar 2","Skin talk","Real people try it for a week",1,"You can’t film “nothing”. Let real people describe it."],
+      ["$6 a tube","Pillar 3","No pillar","Post it once, on launch day",2,"Good proof, but nobody wants to read about a price every week."],
+      ["“It feels sticky, so I skip it”","The insight","The 2pm top-up","A daily reminder from a different desk",1,"The insight is full of stories, so it can become a pillar too."]]}
+  ],
+
+  /* Workout clients are only used here, never in Technique */
+  game:{
+    opts:["Too product-led","Too generic","Too complicated","Nailed it"],
+    nailed:[
+      {b:"Hush Hotel, for light sleepers",m:"Sleep like nobody’s awake.",why:"Every light sleeper knows this feeling. It sells the night, not the walls."},
+      {b:"Sprout Box, a herb-growing kit",m:"Pick dinner from your balcony.",why:"You can see it straight away, and it’s about your evening, not the pots."},
+      {b:"Old Pages, a family recipe app",m:"Save grandma’s recipes while she can still correct you.",why:"Funny, warm and a little urgent. It could only be about this product."},
+      {b:"Clockwise, a work-planning app",m:"Go home on time today.",why:"One clear promise in five words. No features needed."},
+      {b:"The Fix Shop, a repair service",m:"Your old fan has ten more summers in it.",why:"Specific and visual. It makes repair feel smart, not cheap."}
+    ],
+    broken:[
+      {b:"Sprout Box, a herb-growing kit",m:"Sprout Box includes 6 pots, 2 kg of soil and 12 seed packets.",c:0,fix:"“Basil for tonight, two steps away.”",why:"That’s what’s in the box. What does it do for my evening?"},
+      {b:"Hush Hotel, for light sleepers",m:"The comfort you deserve.",c:1,fix:"“The only thing you’ll hear is your alarm.”",why:"A sofa, a car or an airline could say this too."},
+      {b:"Night Owl, a 24-hour laundry",m:"The open, fast, clean, friendly and eco-conscious laundry for students, families, hotels and shift workers.",c:2,fix:"“Clean clothes at 3am? Come in.”",why:"Five benefits and four audiences. Nobody will remember any of them."},
+      {b:"Drizzle, a pocket raincoat",m:"Made from 190T polyester with heat-taped seams.",c:0,fix:"“Arrive dry.”",why:"Riders don’t care what it’s made of. They care how they arrive."},
+      {b:"Mango Moon, a dried mango snack",m:"Taste the difference.",c:1,fix:"“One mango. Nothing else.”",why:"Different from what? Say the thing only you can say."},
+      {b:"Little Wave, swimming for adults",m:"We utilise a progressive aquatic competency framework for adult learners.",c:2,fix:"“From the steps to the deep end in 8 weeks.”",why:"Try saying it out loud to a friend. You can’t."},
+      {b:"The Fix Shop, a repair service",m:"Our workshop has 14 tools and 3 workbenches.",c:0,fix:"“Bring it broken. Take it home working.”",why:"That’s about the shop. Talk about the person holding a broken fan."},
+      {b:"Coin Jar, a savings app",m:"Your partner for a brighter tomorrow.",c:1,fix:"“Save the price of a coffee without noticing.”",why:"Every bank has said this. Find the small, real moment."}
+    ],
+    /* pillars: [theme, its proof] · content.p: [content pillar, where it comes from] · posts.p: 0 to 2, or 3 = doesn’t fit */
+    houses:[
+      {brand:"Drizzle",who:"A $9 pocket raincoat for motorbike riders",
+       insight:"“The rain always starts when I’m halfway to work.”",roof:"Rain? Keep riding.",
+       pillars:[["Always with you","Folds to the size of a phone"],["On in seconds","Goes over your bag and helmet in 10 seconds"],["Built for the road","Reflective strips drivers can see from 100 metres"]],
+       bin:["Our office has a new meeting room","“We are committed to excellence”"],
+       content:{same:"The same",note:"All three message pillars are easy to show on video, week after week. No need to change them.",
+        p:[["Always with you","Pillar 1"],["On in seconds","Pillar 2"],["Built for the road","Pillar 3"]],
+        posts:[{t:"Video: what’s under this rider’s seat?",p:0,why:"It shows the raincoat living where the rider needs it."},{t:"Challenge: can you put it on before the light turns green?",p:1,why:"A game that proves the speed claim."},{t:"Photo: the same road at night, with and without reflective strips",p:2,why:"This is the road-safety proof, in one picture."},{t:"Poll: which pocket do you keep yours in?",p:0,why:"It’s about carrying it every day."},{t:"How to brake safely on a wet road",p:2,why:"No product shot needed. It still says “we understand the road”."},{t:"Happy birthday to our finance manager!",p:3,why:"Nice for the office chat. It says nothing about riding in the rain."}]}},
+      {brand:"Mango Moon",who:"Dried mango with no added sugar, for office workers",
+       insight:"“I want something sweet at 4pm, but then I feel bad about it.”",roof:"The 4pm snack you won’t regret.",
+       pillars:[["Sweet, with nothing added","One ingredient: ripe mango"],["From real farms","Bought from 80 family orchards"],["Easy to keep at your desk","A bag that closes again and stays fresh for 30 days"]],
+       bin:["Our factory has 3 floors","“Snacking, reimagined”"],
+       content:{same:"Different",note:"The bag that closes again is good proof, but you’d run out of posts in a week. The 4pm feeling is a much richer theme, so the insight gets its own content pillar.",
+        p:[["The 4pm club","The insight"],["Meet the grower","Pillar 2"],["Nothing to hide","Pillar 1"]],
+        posts:[{t:"Meme: your face at 4pm, before and after a snack",p:0,why:"It’s the insight, turned into a joke people will tag friends in."},{t:"Interview: Daw Khin has grown mangoes for 30 years",p:1,why:"A real person from a real farm."},{t:"Video: reading our whole ingredient list in one second",p:2,why:"It proves there’s nothing added."},{t:"Poll: what’s in your office snack drawer?",p:0,why:"It’s about the audience’s afternoon, not the product."},{t:"Photo diary: harvest week at the orchard",p:1,why:"Farm life is this pillar’s story."},{t:"A trending dance with no link to snacks",p:3,why:"It may get views, but nobody will connect it to the message."}]}},
+      {brand:"Little Wave",who:"Swimming lessons for adults who never learned",
+       insight:"“Everyone thinks I can swim. I’ve been making excuses for years.”",roof:"It’s not too late for the deep end.",
+       pillars:[["Nobody will judge you","Adults only, with 4 people in a class"],["You’ll be safe","A teacher in the water and a lifeguard at every lesson"],["You’ll really learn","9 in 10 students swim 25 metres by week 8"]],
+       bin:["Our pool tiles are blue","Our logo won a design award"],
+       content:{same:"Same ideas, new names",note:"The themes match, but “You’ll be safe” is a promise, not something people follow. “Water basics” is the same idea in a form you can post every week.",
+        p:[["First-timer stories","Pillar 1 + the insight"],["Water basics","Pillar 2"],["The week 8 swim","Pillar 3"]],
+        posts:[{t:"“I was 41 and I hid at every pool party.” Su’s story",p:0,why:"It tells other adults they’re not the only one."},{t:"What the flags and signs at a pool mean",p:1,why:"Useful safety knowledge anyone can save."},{t:"Video: Min finishes his first 25 metres",p:2,why:"This is the result, on camera."},{t:"5 students on what scared them before their first class",p:0,why:"Honest first-timer feelings."},{t:"What a lifeguard looks for, explained in a minute",p:1,why:"It builds trust in safety without boasting."},{t:"Giveaway: win a rice cooker",p:3,why:"You’ll get people who want a rice cooker, not swimming lessons."}]}},
+      {brand:"Night Owl",who:"A 24-hour laundry for people who work late",
+       insight:"“By the time I finish work, everything is closed.”",roof:"Open when you finally are.",
+       pillars:[["Never closed","Open 24 hours, holidays too"],["Quick","Washed, dried and folded in 90 minutes"],["Safe at night","Bright lights and staff on every shift"]],
+       bin:["We bought very big machines","“Laundry with passion”"],
+       content:{same:"Different",note:"“Never closed” is one fact, and you can only post it once. The people who work at night are a bigger story, so that becomes the content pillar.",
+        p:[["People of the night shift","The insight + pillar 1"],["What to do in 90 minutes","Pillar 2"],["Meet the night team","Pillar 3"]],
+        posts:[{t:"Portraits: a nurse, a baker and a taxi driver at 3am",p:0,why:"It’s about the customers and their hours."},{t:"A nap, noodles or one episode? Pick your wash plan",p:1,why:"It turns the waiting time into something fun."},{t:"Ko Zaw keeps the lights on here from midnight to 8am",p:2,why:"A friendly face makes the place feel safe."},{t:"Poll: what time does your work day end?",p:0,why:"It gets night workers talking about their lives."},{t:"Timer video: muddy uniform to folded shirt",p:1,why:"It proves the 90 minutes."},{t:"Quote of the day: “Success is a journey”",p:3,why:"Any brand could post this. It isn’t about the night, or the laundry."}]}}
+    ]
+  },
+
+  tryit:{
+    prompt:"Pick a client and build their key message, from the first feeling to the content pillars.",
+    example:"Read the brief first. Start with how the audience wants to feel, then find the fact in the brief that gives them that feeling.",
+    brandPick:true, sheet:"brief",
+    fields:[
+      {h:"1. The key message",k:"feel",label:"I want to feel…",ph:"How the audience wants to feel",long:false},
+      {k:"gives",label:"This product gives me…",ph:"One fact from the brief",long:false},
+      {k:"message",label:"My key message is…",ph:"One short line",long:false},
+      {h:"2. The pillars, each with proof",k:"p1",label:"Pillar 1 and its proof",ph:"Theme: fact that proves it",long:false},
+      {k:"p2",label:"Pillar 2 and its proof",ph:"Theme: fact that proves it",long:false},
+      {k:"p3",label:"Pillar 3 and its proof",ph:"Theme: fact that proves it",long:false},
+      {h:"3. The content pillars",k:"c1",label:"Content pillar 1, and one post idea",ph:"Could you post about it every week?",long:false},
+      {k:"c2",label:"Content pillar 2, and one post idea",ph:"Same as a message pillar, or different?",long:false}
+    ],
+    rubric:"message"
+  },
+
+  words:[
+    {en:"Key message",d:"The one thing you want the audience to remember and feel.",use:"“Every post should link back to the key message.”"},
+    {en:"Insight",d:"A human truth about how the audience feels. Not a product fact.",use:"“The insight is that people feel guilty skipping sunscreen.”"},
+    {en:"Message house",d:"Key message on top, pillars with proof in the middle, insight at the bottom.",use:"“Let’s get the message house signed off before we brief creative.”"},
+    {en:"Message pillar",d:"A reason to believe the key message. Each one needs proof.",use:"“Price is our third pillar. What’s the proof?”"},
+    {en:"Proof point",d:"A fact that makes a pillar believable.",use:"“The 2-day battery is our strongest proof point.”"},
+    {en:"Content pillar",d:"A theme you post about again and again. It grows out of the message house, but it isn’t always the same as a message pillar.",use:"“Our content pillars are SPF myths, the 2pm top-up and skin talk.”"}
+  ]
+};
+/* =========================================================
+   THE COPY GYM · interactive "Technique" modules
+   Each module: { t: title, i: intro, html(L), init(el, L) }
+   ========================================================= */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+
+/* shared: step track (phases / flow) */
+function trackModule(key, title, intro){
+  return {
+    t:title, i:intro,
+    html:L => { const items=L[key]||L.flow; return `
+      <div class="track" style="--n:${items.length}">
+        <div class="track-line"><i class="track-fill"></i><span class="track-token">${icon("dumbbell",18)}</span></div>
+        <div class="track-nodes">${items.map((p,k)=>`<button class="tnode" data-k="${k}"><b>${k+1}</b><span>${esc(p.t)}</span></button>`).join("")}</div>
+      </div>
+      <div class="tpanel" aria-live="polite"></div>
+      <div class="btn-row center"><button class="btn sm white" data-prev>${icon("arrowL",16)} Back</button><button class="btn sm" data-nxt>Next step ${icon("arrowR",16)}</button></div>`; },
+    init:(el,L)=>{
+      const items=L[key]||L.flow; let k=0;
+      const go = n => { k=Math.max(0,Math.min(items.length-1,n));
+        $$(".tnode",el).forEach((b,i)=>{ b.classList.toggle("on",i===k); b.classList.toggle("done",i<k); });
+        const pct = items.length>1 ? k/(items.length-1)*100 : 0;
+        $(".track-fill",el).style.width=pct+"%"; $(".track-token",el).style.left=pct+"%";
+        const p=$(".tpanel",el); p.classList.remove("in"); void p.offsetWidth;
+        p.innerHTML=`<span class="kick">Step ${k+1} of ${items.length}</span><h4>${esc(items[k].t)}</h4><p>${esc(items[k].d)}</p>`; p.classList.add("in");
+      };
+      $$(".tnode",el).forEach(b=>b.onclick=()=>go(+b.dataset.k));
+      $("[data-nxt]",el).onclick=()=>go(k+1); $("[data-prev]",el).onclick=()=>go(k-1);
+      go(0);
+    }
+  };
+}
+
+const LEARN = {
+
+/* ---------------- NEWS ---------------- */
+catnip:{
+  t:"CATNIPP: the 7 news values", i:"Editors judge every story with these. Tap each letter. The more letters a story has, the more likely it gets covered.",
+  html:L=>`<div class="catnip">${L.catnip.map((c,k)=>`<button class="cn" data-k="${k}" style="--d:${k*70}ms"><span class="cn-l">${c.l}</span><span class="cn-w">${esc(c.w.split(" ")[0])}</span></button>`).join("")}</div>
+    <div class="cn-panel" aria-live="polite"><p class="muted">Tap a letter to start.</p></div>
+    <p class="progress-note"><span data-c>0</span>/7 explored</p>`,
+  init:(el,L)=>{ const seen=new Set();
+    $$(".cn",el).forEach(b=>b.onclick=()=>{ const c=L.catnip[+b.dataset.k]; seen.add(b.dataset.k);
+      $$(".cn",el).forEach(x=>x.classList.remove("on")); b.classList.add("on","seen");
+      const p=$(".cn-panel",el); p.classList.remove("in"); void p.offsetWidth;
+      p.innerHTML=`<div class="cn-big">${c.l}</div><div><h4>${esc(c.w)}</h4><p>${esc(c.d)}</p><div class="headline-ex"><span class="kick">Example headline</span>${esc(c.ex)}</div></div>`;
+      p.classList.add("in"); $("[data-c]",el).textContent=seen.size; });
+  }
+},
+
+pyramid:{
+  t:"The inverted pyramid", i:"News is written from most important to least important. Editors cut from the bottom when they run out of space, so the top has to work on its own.",
+  html:L=>`<div class="pyr-wrap">
+      <div class="pyr">
+        <button class="pyr-band b1" data-b="0"><span>Main points + key message</span></button>
+        <button class="pyr-band b2" data-b="1"><span>Supporting details, quotes</span></button>
+        <button class="pyr-band b3" data-b="2"><span>Background, boilerplate</span></button>
+      </div>
+      <div class="pyr-info" aria-live="polite"></div>
+    </div>
+    <div class="cutter-box">
+      <div class="cut-head">${icon("scissors",20)}<b>Be the editor</b></div>
+      <p class="cut-task">You’re running out of space. Tap a part to cut it, and see what happens to the story.</p>
+      <div class="mini-release">${[["Headline",L.sample.head],["Intro",L.sample.intro],["Details",L.sample.body],["Quote",L.sample.quote],["Boilerplate",L.sample.boiler]].map((p,k)=>`<button class="cutp" data-p="${k}" aria-pressed="false"><span class="cutp-t"><small>${p[0]}</small>${esc(p[1])}</span><span class="cutp-b"></span></button>`).join("")}</div>
+      <div class="cut-verdict" aria-live="polite"></div>
+      <button class="btn sm white" data-restore>${icon("refresh",16)} Put it all back</button>
+    </div>`,
+  init:(el,L)=>{
+    const info=[
+      {h:"Top: the news",p:"Who, what, when, where, why and how, plus the key message. Ask: what do we want the media to write?"},
+      {h:"Middle: the proof",p:"Specifics, numbers and quotes from real people. This is what makes the story believable."},
+      {h:"Bottom: the extras",p:"Call to action, background and boilerplate. Useful, but it’s fine if this gets cut."}];
+    const show=n=>{ $$(".pyr-band",el).forEach((b,i)=>b.classList.toggle("on",i===n)); const p=$(".pyr-info",el); p.classList.remove("in"); void p.offsetWidth; p.innerHTML=`<h4>${info[n].h}</h4><p>${info[n].p}</p>`; p.classList.add("in"); };
+    $$(".pyr-band",el).forEach(b=>b.onclick=()=>show(+b.dataset.b)); show(0);
+    const parts=$$(".cutp",el), v=$(".cut-verdict",el);
+    /* one line per part, top to bottom: the most important part that was cut decides what we say */
+    const SAY=["Headline cut. The story is still there, but nobody will stop to read it.","You’ve cut the intro. The headline alone isn’t enough. That’s why the intro carries the 5Ws.","Details cut. Thin, but the news survives in the top two lines.","Quote cut. Still a complete story, just less human.","Boilerplate cut. The story still works."];
+    const draw=()=>{ const cut=parts.map(b=>b.getAttribute("aria-pressed")==="true"), top=cut.indexOf(true);
+      parts.forEach((b,k)=>{ $(".cutp-b",b).innerHTML=cut[k]?`${icon("refresh",14)} Put back`:`${icon("scissors",14)} Cut`; });
+      v.className="cut-verdict "+(top<0||top>1?"ok":"no");
+      v.textContent=top<0?"Nothing cut yet. The full story is there.":cut[0]&&cut[1]?"Headline and intro cut. The news is gone, and what’s left makes no sense on its own.":SAY[top]; };
+    parts.forEach(b=>b.onclick=()=>{ b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="false"); draw(); });
+    $("[data-restore]",el).onclick=()=>{ parts.forEach(b=>b.setAttribute("aria-pressed","false")); draw(); }; draw();
+  }
+},
+
+anatomy:{
+  t:"Anatomy of a press release", i:"Six parts, always in this order. Press Build to put one together, then tap any part to see its job.",
+  html:L=>{ const s=L.sample; const parts=[
+      ["Headline + sub-headline",`<h5>${esc(s.head)}</h5><em>${esc(s.sub)}</em>`,"Catch attention and summarise the story in one go.","var(--yellow)"],
+      ["Intro paragraph",esc(s.intro),"Who, what, when, where, why, how. The whole story in one paragraph.","var(--mint)"],
+      ["Content",esc(s.body),"Specifics and supporting details.","var(--lilac)"],
+      ["Quotes",esc(s.quote),"What a real person said, in quote marks. Adds accuracy and emotion.","var(--pink)"],
+      ["Call to action",esc(s.cta),"What happens next, or where to learn more.","var(--orange)"],
+      ["Boilerplate + media contact",esc(s.boiler),"The standard “About us” paragraph and who journalists should call.","#d8cdb8"]];
+    return `<div class="btn-row center" style="margin-bottom:12px"><button class="btn sm" data-build>${icon("play",14)} Build it</button></div>
+      <div class="anat">${parts.map((p,k)=>`<button class="anat-part" data-k="${k}" style="--c:${p[3]}"><span class="anat-lbl">${k+1} · ${p[0]}</span><div class="anat-txt">${p[1]}</div><div class="anat-why">${p[2]}</div></button>`).join("")}</div>`;},
+  init:el=>{ const parts=$$(".anat-part",el);
+    $("[data-build]",el).onclick=()=>{ parts.forEach(p=>p.classList.remove("show","open")); parts.forEach((p,k)=>setTimeout(()=>p.classList.add("show"),180+k*380)); };
+    parts.forEach(p=>p.onclick=()=>{ p.classList.add("show"); p.classList.toggle("open"); });
+  }
+},
+
+phases: trackModule("phases","The 4 phases of a press release","Most mistakes happen because a phase was rushed. Walk through each one."),
+
+tones:{
+  t:"Tone by sector", i:"The same rules, written in a different voice. Pick a sector.",
+  html:L=>`<div class="chips-row">${L.tones.map((x,k)=>`<button class="tchip" data-k="${k}">${esc(x.s)}</button>`).join("")}</div><div class="tone-card" aria-live="polite"></div>`,
+  init:(el,L)=>{ const show=k=>{ const x=L.tones[k]; $$(".tchip",el).forEach((b,i)=>b.classList.toggle("on",i===k)); const c=$(".tone-card",el); c.classList.remove("in"); void c.offsetWidth;
+      c.innerHTML=`<div class="tone-grid"><div><span class="kick">Tone</span><b>${esc(x.t)}</b></div><div><span class="kick">Style</span><b>${esc(x.st)}</b></div><div><span class="kick">Used for</span><b>${esc(x.ex)}</b></div></div>`; c.classList.add("in"); };
+    $$(".tchip",el).forEach(b=>b.onclick=()=>show(+b.dataset.k)); show(0); }
+},
+
+/* ---------------- WORDS ---------------- */
+peso:{
+  t:"The PESO model", i:"Every channel you use fits one of four types. Tap a circle.",
+  html:L=>`<div class="peso-wrap"><div class="peso">${L.peso.map((p,k)=>`<button class="pc pc${k}" data-k="${k}"><b>${p.k}</b><span>${p.w}</span></button>`).join("")}</div><div class="peso-info" aria-live="polite"></div></div>`,
+  init:(el,L)=>{ const show=k=>{ const p=L.peso[k]; $$(".pc",el).forEach((b,i)=>b.classList.toggle("on",i===k)); const i=$(".peso-info",el); i.classList.remove("in"); void i.offsetWidth;
+      i.innerHTML=`<h4>${p.w} media</h4><p>${esc(p.d)}</p><p class="muted"><b>For example:</b> ${esc(p.ex)}</p>`; i.classList.add("in"); };
+    $$(".pc",el).forEach(b=>b.onclick=()=>show(+b.dataset.k)); show(1); }
+},
+
+reach:{
+  t:"Reach vs impressions", i:"The two numbers in every report that people mix up. Try it: show the post to people and watch both counters.",
+  html:()=>`<div class="reach-demo">
+      <div class="people">${[0,1,2,3,4,5].map(k=>`<div class="person" data-k="${k}">${icon("user",26)}<span class="views"></span></div>`).join("")}</div>
+      <div class="counters"><div><span class="kick">Reach</span><b data-r>0</b><small>unique people</small></div><div><span class="kick">Impressions</span><b data-i>0</b><small>total views</small></div></div>
+      <div class="btn-row center"><button class="btn sm" data-new>${icon("user",16)} Show to a new person</button><button class="btn sm white" data-again>${icon("refresh",16)} Show again</button><button class="btn sm white" data-reset>Reset</button></div>
+      <p class="reach-note muted">Reach only grows with new people. Impressions grow every time.</p></div>`,
+  init:el=>{ let views=[0,0,0,0,0,0], last=-1;
+    const draw=()=>{ $$(".person",el).forEach((p,k)=>{ p.classList.toggle("seen",views[k]>0); $(".views",p).textContent=views[k]>0?"×"+views[k]:""; });
+      $("[data-r]",el).textContent=views.filter(v=>v).length; $("[data-i]",el).textContent=views.reduce((a,b)=>a+b,0); };
+    const bump=k=>{ views[k]++; last=k; const p=$$(".person",el)[k]; p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop"); draw(); };
+    $("[data-new]",el).onclick=()=>{ const k=views.indexOf(0); if(k<0){ toast("Everyone has seen it. Try “Show again”."); return; } bump(k); };
+    $("[data-again]",el).onclick=()=>{ if(last<0){ toast("Show it to someone first"); return; } bump(last); };
+    $("[data-reset]",el).onclick=()=>{ views=[0,0,0,0,0,0]; last=-1; draw(); };
+  }
+},
+
+record:{
+  t:"On the record, on background, off the record", i:"Agree on this before you speak to a journalist. Slide to see what they’re allowed to do.",
+  html:()=>`<div class="seg3"><button data-k="0" class="on">On the record</button><button data-k="1">On background</button><button data-k="2">Off the record</button><i class="seg3-pill"></i></div>
+    <div class="rules">
+      <div class="rule" data-r="0"><span class="tick"></span>They can publish the information</div>
+      <div class="rule" data-r="1"><span class="tick"></span>They can name you as the source</div>
+    </div>
+    <p class="record-note"></p>`,
+  init:el=>{ const S=[[1,1,"Everything you say can be quoted with your name. Assume this is the default."],[1,0,"They can use what you say, but describe you as “a company source”."],[0,0,"For understanding only. Nothing gets published. Always agree this before you speak, not after."]];
+    const set=k=>{ $$(".seg3 button",el).forEach((b,i)=>b.classList.toggle("on",i===k)); $(".seg3-pill",el).style.transform=`translateX(${k*100}%)`;
+      $$(".rule",el).forEach((r,i)=>{ const ok=S[k][i]; r.classList.toggle("yes",!!ok); r.classList.toggle("no",!ok); $(".tick",r).innerHTML=icon(ok?"check":"x",16); });
+      $(".record-note",el).textContent=S[k][2]; };
+    $$(".seg3 button",el).forEach(b=>b.onclick=()=>set(+b.dataset.k)); set(0); }
+},
+
+cutter:{
+  t:"Cut the padding", i:"Comms writing is short and plain. Tap each highlighted phrase to shrink it.",
+  html:L=>`<div class="pad-sent">${(()=>{ const c=L.cutter; return `<button class="pad" data-k="0">${c[0].from}</button> celebrate its 5th birthday, Sunny Brew <button class="pad" data-k="2">${c[2].from}</button> <button class="pad" data-k="3">${c[3].from}</button> menu <button class="pad" data-k="1">${c[1].from}</button>, <button class="pad" data-k="4">${c[4].from}</button> customers asked for more cold drinks.`; })()}</div>
+    <div class="wc"><span>Word count</span><b data-wc></b><i class="wc-bar"><i></i></i></div>`,
+  init:(el,L)=>{ const count=()=>$(".pad-sent",el).textContent.trim().split(/\s+/).length; const start=count();
+    const upd=()=>{ const n=count(); $("[data-wc]",el).textContent=n+" words"; $(".wc-bar i",el).style.width=(n/start*100)+"%"; };
+    $$(".pad",el).forEach(b=>b.onclick=()=>{ if(b.classList.contains("done")) return; b.classList.add("shrink"); setTimeout(()=>{ b.textContent=L.cutter[+b.dataset.k].to; b.classList.remove("shrink"); b.classList.add("done"); upd(); if(!$$(".pad:not(.done)",el).length) toast("From "+start+" words to "+count()+". Much better."); },220); });
+    upd(); }
+},
+
+/* ---------------- BRIEF ---------------- */
+goodbrief:{
+  t:"What a good brief looks like", i:"A real sample brief, in four parts. Open “Why it’s here” to see what each line does for your team. You’ll write one yourself in Your set.",
+  html:L=>{ const g=L.goodBrief, GROUPS=[["The goal","target","var(--orange)",["Background","Objective"]],["The people","user","var(--pink)",["Audience","Insight"]],["The work","pencil","var(--mint)",["Key message","Deliverables","Mandatories"]],["The limits","stopwatch","var(--yellow)",["Budget","Timeline","Approver"]]];
+    return `<div class="gb"><div class="gb-title"><b>Green Ride city launch</b><button class="btn sm" data-allwhy>Open all</button></div>
+    ${GROUPS.map(([t,ic,c,keys])=>`<section style="--c:${c}"><h4>${icon(ic,22)} ${t}</h4><div class="gb-cards n${keys.length}">${keys.map(k=>{ const p=g.parts.find(x=>x.k===k), first=k==="Background";
+      return `<article class="gb-card ${k==="Objective"||k==="Key message"?"big":""}"><b class="gb-k">${esc(p.k)}</b><p>${esc(p.t)}</p><button class="gb-btn" aria-expanded="${first}"><span>${first?"−":"+"}</span> Why it’s here</button><div class="gb-why">${esc(p.why)}</div></article>`; }).join("")}</div></section>`).join("")}</div>`;},
+  init:el=>{ const bs=$$(".gb-btn",el), all=$("[data-allwhy]",el);
+    const set=(b,on)=>{ b.setAttribute("aria-expanded",on); $("span",b).textContent=on?"−":"+"; };
+    const label=()=>{ all.textContent=bs.every(b=>b.getAttribute("aria-expanded")==="true")?"Close all":"Open all"; };
+    bs.forEach(b=>b.onclick=()=>{ set(b,b.getAttribute("aria-expanded")!=="true"); label(); });
+    all.onclick=()=>{ const on=all.textContent==="Open all"; bs.forEach(b=>set(b,on)); label(); }; }
+},
+
+flow: trackModule("flow","How a brief moves through a team","From the client’s email to your proposal. Most problems start because step 1 was rushed."),
+
+vague:{
+  t:"Vague vs clear", i:"The same brief, but useful. Tap a line to make it clear, or flip them all.",
+  html:L=>`<div class="btn-row center" style="margin-bottom:12px"><button class="btn sm" data-all>${icon("shuffle",16)} Make them all clear</button></div>
+    <div class="vlist">${L.vague.map((v,k)=>`<button class="vrow" data-k="${k}" style="--d:${k*120}ms"><span class="vside v">${esc(v.v)}</span><span class="vside c">${icon("check",16)} ${esc(v.c)}</span></button>`).join("")}</div>`,
+  init:el=>{ let all=false; $$(".vrow",el).forEach(r=>r.onclick=()=>r.classList.toggle("flip"));
+    $("[data-all]",el).onclick=e=>{ all=!all; $$(".vrow",el).forEach(r=>r.classList.toggle("flip",all)); e.currentTarget.lastChild.textContent=all?" Back to vague":" Make them all clear"; }; }
+},
+
+/* ---------------- MESSAGE ---------------- */
+sowhat:{
+  t:"The “So what?” ladder", i:"Start with a product fact. Keep asking “So what?” until you reach a feeling. That’s where key messages come from.",
+  html:L=>`<div class="ladder"><div class="rungs"></div><div class="ladder-msg"></div></div>
+    <div class="btn-row center"><button class="btn" data-so>So what?</button><button class="btn sm white" data-reset>Start again</button></div>`,
+  init:(el,L)=>{ const D=L.ladder; let n=0;
+    const draw=()=>{ $(".rungs",el).innerHTML=D.steps.slice(0,n+1).map((s,k)=>`<div class="rung ${k===n?"new":""}" style="--k:${k}"><span class="kick">${k===0?"Product fact":"So what?"}</span>${esc(s)}</div>`).reverse().join("");
+      const m=$(".ladder-msg",el);
+      if(n>=D.steps.length-1){ m.innerHTML=`<span class="kick">Key message</span>“${esc(D.message)}”`; m.classList.add("in"); $("[data-so]",el).disabled=true; }
+      else { m.classList.remove("in"); m.innerHTML=""; $("[data-so]",el).disabled=false; } };
+    $("[data-so]",el).onclick=()=>{ n=Math.min(n+1,D.steps.length-1); draw(); };
+    $("[data-reset]",el).onclick=()=>{ n=0; draw(); }; draw(); }
+},
+
+formula:{
+  t:"The key message formula", i:"What the audience wants to feel, plus what the product gives them, equals the message.",
+  html:()=>`<div class="fx"><div class="fx-box f1"><span class="kick">I want to feel…</span><b></b></div><div class="fx-op">+</div><div class="fx-box f2"><span class="kick">This product gives me…</span><b></b></div><div class="fx-op">=</div><div class="fx-box f3"><span class="kick">My message is…</span><b></b></div></div>
+    <div class="btn-row center"><span class="fx-brand chip"></span><button class="btn sm" data-n>Next brand ${icon("arrowR",16)}</button></div>`,
+  init:(el,L)=>{ let k=0; const show=()=>{ const f=L.formulas[k]; const fx=$(".fx",el); fx.classList.remove("run"); void fx.offsetWidth;
+      $(".f1 b",el).textContent=f.feel; $(".f2 b",el).textContent=f.gives; $(".f3 b",el).textContent="“"+f.msg+"”"; $(".fx-brand",el).textContent=f.b; fx.classList.add("run"); };
+    $("[data-n]",el).onclick=()=>{ k=(k+1)%L.formulas.length; show(); }; show(); }
+},
+
+pitfalls:{
+  t:"The 3 pitfalls", i:"Most weak key messages fail in one of three ways. Pick one, then fix it.",
+  html:L=>`<div class="chips-row">${L.pitfalls.map((p,k)=>`<button class="tchip" data-k="${k}">${esc(p.t)}</button>`).join("")}</div>
+    <div class="pit"><div class="pit-line"></div><p class="pit-fix muted"></p><button class="btn sm" data-fix>${icon("pencil",16)} Fix it</button></div>`,
+  init:(el,L)=>{ let k=0, fixed=false;
+    const show=()=>{ const p=L.pitfalls[k]; $$(".tchip",el).forEach((b,i)=>b.classList.toggle("on",i===k)); const line=$(".pit-line",el);
+      line.className="pit-line "+(fixed?"good":"bad"); line.textContent="“"+(fixed?p.good:p.bad)+"”"; $(".pit-fix",el).textContent=fixed?"Fix: "+p.fix:"";
+      $("[data-fix]",el).innerHTML=fixed?`${icon("refresh",16)} Show the weak one`:`${icon("pencil",16)} Fix it`; };
+    $$(".tchip",el).forEach(b=>b.onclick=()=>{ k=+b.dataset.k; fixed=false; show(); });
+    $("[data-fix]",el).onclick=()=>{ fixed=!fixed; const l=$(".pit-line",el); l.classList.add("morph"); setTimeout(()=>{ show(); l.classList.remove("morph"); },200); }; show(); }
+},
+
+house:{
+  t:"The full message house", i:"Your key message needs something to stand on and something to hold it up. Tap any part to see its job.",
+  html:L=>{ const h=L.house; return `<p class="ex-line">Example: <b>${esc(h.brand)}</b>, ${esc(h.who)}</p>
+    <div class="mh">
+      <button class="mh-roof" data-part="roof"><span class="tri"></span><span class="beam"><span class="mh-l">Key message</span>${esc(h.roof)}</span></button>
+      <div class="mh-pillars">${h.pillars.map((p,k)=>`<div class="mh-col" style="--k:${k}"><button class="mh-pillar" data-part="pillar"><span class="mh-l">Pillar ${k+1}</span>${esc(p[0])}</button><button class="mh-proof" data-part="proof"><span class="mh-l">Proof</span>${esc(p[1])}</button></div>`).join("")}</div>
+      <button class="mh-found" data-part="insight"><span class="mh-l">Audience insight</span>${esc(h.insight)}</button>
+    </div>
+    <div class="mh-info" aria-live="polite"><p class="muted">Build it from the ground up: insight, key message, pillars, then proof.</p></div>
+    <div class="btn-row center" style="margin-top:12px"><button class="btn sm white" data-build>${icon("play",14)} Build it again</button></div>
+    <h4 class="sub-h">Now put the house to work</h4>
+    <p class="work-i">The message stays the same. The <b>creative angle</b> is how you frame it, and the <b>execution</b> is where people meet it. Change both and see what happens.</p>
+    <div class="work">
+      <div class="work-q">1. Pick an angle</div>
+      <div class="work-a">${h.angles.map((a,k)=>`<button data-angle="${k}" aria-pressed="${!k}"><b>${esc(a.n)}</b><span>${esc(a.d)}</span></button>`).join("")}</div>
+      <div class="work-q">2. Pick where it shows up</div>
+      <div class="work-c">${[["press","news","Press"],["social","user","Social"],["event","target","Event"]].map((c,k)=>`<button data-ch="${c[0]}" aria-pressed="${!k}">${icon(c[1],20)} ${c[2]}</button>`).join("")}</div>
+      <div class="work-out" aria-live="polite"></div>
+    </div>`;},
+  init:(el,L)=>{ const info={
+      insight:["The insight is the ground","What the audience feels, fears or hopes for. If this is wrong, everything above it falls over."],
+      pillar:["Pillars hold up the roof","The reasons to believe your key message. Three is a good number. If you take one away, the message should feel weaker."],
+      proof:["Proof makes a pillar solid","A number, a fact or a feature. A pillar with no proof is just a nice sentence, so give each one at least one."],
+      roof:["The key message is the roof","The one line you want people to remember. It joins what the audience feels with what the product gives them."]};
+    const mh=$(".mh",el);
+    $("[data-build]",el).onclick=()=>{ mh.classList.remove("built"); void mh.offsetWidth; mh.classList.add("built"); };
+    $$("[data-part]",el).forEach(b=>b.onclick=()=>{ const i=info[b.dataset.part]; $$("[data-part]",el).forEach(x=>x.classList.remove("on")); b.classList.add("on");
+      const m=$(".mh-info",el); m.classList.remove("in"); void m.offsetWidth; m.innerHTML=`<h4>${i[0]}</h4><p>${i[1]}</p>`; m.classList.add("in"); });
+    setTimeout(()=>mh.classList.add("built"),300);
+    let ang=0, ch="press"; const h=L.house;
+    const work=()=>{ const x=h.angles[ang][ch], o=$(".work-out",el); o.classList.remove("in"); void o.offsetWidth;
+      $$("[data-angle]",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.angle===ang)); $$("[data-ch]",el).forEach(b=>b.setAttribute("aria-pressed",b.dataset.ch===ch));
+      const mock=ch==="press"?`<div class="mk-press"><div class="mk-mast">The City Paper</div><h5>${esc(x.h)}</h5><p>${esc(x.s)}</p></div>`
+        :ch==="social"?`<div class="mk-social"><div class="mk-u">sparkmobile</div><div class="mk-pic"><b>${esc(x.big)}</b><span>${esc(x.sub)}</span></div><p>${esc(x.cap)}</p></div>`
+        :`<div class="mk-event"><h5>${esc(x.h)}</h5><p>${esc(x.s)}</p></div>`;
+      o.innerHTML=`${mock}<p class="work-l"><b>Same message:</b> ${esc(h.roof)}<br><b>Proof it uses:</b> ${esc(h.pillars[x.use][1])}</p>`; o.classList.add("in"); };
+    $$("[data-angle]",el).forEach(b=>b.onclick=()=>{ ang=+b.dataset.angle; work(); }); $$("[data-ch]",el).forEach(b=>b.onclick=()=>{ ch=b.dataset.ch; work(); }); work();
+  }
+},
+
+pillars:{
+  t:"From message house to content pillars", i:"A message pillar is a reason to believe you. A content pillar is a theme you post about again and again. Sometimes they’re the same, sometimes they’re not. You decide.",
+  html:L=>`<ol class="ask"><li>Could you post about it every week for 3 months?</li><li>Would people care if you hid the logo?</li><li>Can you point to where it comes from in the house?</li></ol>
+    <div class="chips-row">${L.pillarCases.map((c,k)=>`<button class="tchip" data-k="${k}">${esc(c.brand)}</button>`).join("")}</div>
+    <div class="cpg"></div>`,
+  init:(el,L)=>{ const MOVES=["Keep it","Change it","Just one post"]; const picks=L.pillarCases.map(()=>({})); let k=0;
+    const show=()=>{ const c=L.pillarCases[k], P=picks[k], done=Object.keys(P).length;
+      $$(".tchip",el).forEach((b,i)=>b.classList.toggle("on",i===k));
+      $(".cpg",el).innerHTML=c.rows.map((r,n)=>{ const a=P[n], open=a!==undefined;
+        return `<div class="cpg-row ${open?"open":""}"><div class="cpg-from"><small>${esc(r[1])}</small><b>${esc(r[0])}</b></div>
+          ${open?`<div class="cpg-to ${r[4]===2?"none":""}"><small>${r[4]===2?"In the feed":"Content pillar"}</small><b>${esc(r[2])}</b><span>${esc(r[3])}</span></div><p class="cpg-why"><b>${a===r[4]?"Good call.":"We’d "+["keep it","change it","post it once"][r[4]]+"."}</b> ${esc(r[5])}</p>`
+            :`<div class="cpg-q"><span>Is it a content pillar?</span><div>${MOVES.map((m,x)=>`<button data-row="${n}" data-move="${x}">${m}</button>`).join("")}</div></div>`}</div>`; }).join("")
+        +`<p class="cpg-end" aria-live="polite">${done===c.rows.length?`<b>${esc(c.end)}</b>${k<L.pillarCases.length-1?" Now try the next brand.":" Most brands need 2 to 4."}`:`${done} of ${c.rows.length} decided`}</p>`;
+      $$("[data-move]",el).forEach(b=>b.onclick=()=>{ P[+b.dataset.row]=+b.dataset.move; show(); }); };
+    $$(".tchip",el).forEach(b=>b.onclick=()=>{ k=+b.dataset.k; show(); }); show(); }
+}
+};
+/* =========================================================
+   THE COPY GYM · Workouts (games)
+   ========================================================= */
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pickRandom = (arr, avoidKey) => { const last=store.get(avoidKey,null); const pool=arr.length>1?arr.filter((x,i)=>i!==last):arr; const item=pool[Math.floor(Math.random()*pool.length)]; store.set(avoidKey,arr.indexOf(item)); return item; };
+
+const dotsHud = (n, i, marks, score, label) => `<div class="hud"><span>${label} ${i+1} of ${n}</span>
+  <div class="dots">${Array.from({length:n},(_,k)=>`<i class="${marks[k]===true?"ok":marks[k]===false?"no":k===i?"cur":""}"></i>`).join("")}</div>
+  <span class="score">${score} ${score===1?"rep":"reps"}</span></div>`;
+
+/* ---------------- Newsworthy or Not ---------------- */
+function gameNews(el){
+  const G=LESSONS.news.game; let i, score, marks, log, locked, orderScore;
+  const intro=()=>{ i=0;score=0;marks=[];log=[];orderScore=0;
+    el.innerHTML=`<div class="intro"><span class="round-tag">Round 1 of 2</span><h3>You’re the news editor</h3>
+      <p>8 pitches just landed. <b>Run it</b> if a journalist would care, or <b>spike it</b> if it doesn’t belong in a newsroom. Swipe or tap.</p>
+      <button class="btn" data-go>Open the inbox ${icon("arrowR",18)}</button></div>`;
+    $("[data-go]",el).onclick=card; };
+  const card=()=>{ locked=false; const p=G.pitches[i];
+    el.innerHTML=`${dotsHud(G.pitches.length,i,marks,score,"Pitch")}
+      <div class="deck"><article class="pitch" id="pc">${p.boss?'<span class="boss">Heavy set</span>':""}
+        <span class="ghost run">RUN IT</span><span class="ghost spike">SPIKE</span>
+        <div class="from">From: ${esc(p.from)} · For immediate release</div><p class="hl">${esc(p.h)}</p></article></div>
+      <div class="swipe-hint">${icon("arrowL",14)} swipe to spike · swipe to run ${icon("arrowR",14)}</div>
+      <div class="choices"><button class="btn pink" data-a="0">${icon("trash",18)} Spike it</button><button class="btn mint" data-a="1">${icon("send",18)} Run it</button></div><div id="fb"></div>`;
+    $$("[data-a]",el).forEach(b=>b.onclick=()=>answer(b.dataset.a==="1")); swipe($("#pc",el)); };
+  const swipe=c=>{ let x0=null,dx=0; const run=$(".ghost.run",c), sp=$(".ghost.spike",c);
+    c.addEventListener("pointerdown",e=>{ if(locked) return; x0=e.clientX; dx=0; c.classList.add("dragging"); c.setPointerCapture(e.pointerId); });
+    c.addEventListener("pointermove",e=>{ if(x0===null) return; dx=e.clientX-x0; c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`; run.style.opacity=Math.max(0,dx/90); sp.style.opacity=Math.max(0,-dx/90); });
+    const end=()=>{ if(x0===null) return; c.classList.remove("dragging"); x0=null; if(Math.abs(dx)>90) answer(dx>0); else { c.style.transform=""; run.style.opacity=0; sp.style.opacity=0; } };
+    c.addEventListener("pointerup",end); c.addEventListener("pointercancel",end); };
+  const answer=said=>{ if(locked) return; locked=true; const p=G.pitches[i], ok=said===p.news;
+    if(ok) score++; marks[i]=ok; log.push({pitch:p.h,said:said?"run":"spike",correct:ok});
+    const c=$("#pc",el); c.style.transform=`translateX(${said?40:-40}px) rotate(${said?4:-4}deg)`; $(said?".ghost.run":".ghost.spike",c).style.opacity=1;
+    $$("[data-a]",el).forEach(b=>b.disabled=true); $(".hud",el).outerHTML=dotsHud(G.pitches.length,i,marks,score,"Pitch");
+    $("#fb",el).innerHTML=`<div class="feedback ${ok?"ok":"no"}"><p class="verdict">${icon(ok?"check":"x",20)} ${ok?"Good call.":"Not quite."} ${p.news?"It’s news.":"Spike it."}</p>
+      ${p.tags.length?`<div class="chips">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>`:""}<p>${esc(p.note)}</p>
+      <button class="btn sm" data-next>${i<G.pitches.length-1?"Next pitch":"Go to round 2"} ${icon("arrowR",16)}</button></div>`;
+    $("[data-next]",el).onclick=()=>{ i++; i<G.pitches.length?card():orderRound(); }; };
+  const orderRound=()=>{ const items=shuffle(G.order.map((o,k)=>({...o,k}))); let picked=[];
+    const draw=(done=false)=>{ el.innerHTML=`<div class="intro tight"><span class="round-tag">Round 2 of 2</span><h3>Build the release</h3><p>This release got mixed up. Tap the parts in the right order, top to bottom.</p></div>
+      <div class="order-list">${items.map(it=>{ const pos=picked.indexOf(it.k); let cls=pos>-1?"picked":""; if(done) cls=pos===it.k?"right":"wrong";
+        return `<button class="order-item ${cls}" data-k="${it.k}" ${done?"disabled":""}><span class="badge">${pos>-1?pos+1:""}</span><span>${esc(it.t)}${done?`<small>${esc(it.s)}</small>`:""}</span>${done&&pos!==it.k?`<span class="goes">goes #${it.k+1}</span>`:""}</button>`; }).join("")}</div>
+      <div class="btn-row center">${done?`<button class="btn" data-fin>See my score ${icon("arrowR",16)}</button>`:`<button class="btn white sm" data-undo ${picked.length?"":"disabled"}>${icon("arrowL",14)} Undo</button>`}</div>`;
+      if(done){ $("[data-fin]",el).onclick=finish; return; }
+      $$("[data-k]",el).forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; if(picked.includes(k)) return; picked.push(k);
+        if(picked.length===items.length){ orderScore=picked.filter((k,pos)=>k===pos).length; log.push({order:picked}); draw(true); } else draw(); });
+      const u=$("[data-undo]",el); if(u) u.onclick=()=>{ picked.pop(); draw(); }; };
+    draw(); };
+  const finish=()=>finishGame(el,"news",{score:score+orderScore,total:G.pitches.length+G.order.length,answers:log,
+    ranks:[{min:.85,t:"Front Page Editor",d:"Journalists would open every email you send."},{min:.6,t:"Sharp Desk Reporter",d:"Good instincts. Have another look at CATNIPP before your next set."},{min:0,t:"Newsroom Intern",d:"Everyone starts here. Go back to Technique and try again."}],
+    extra:`Round 1: ${score}/${G.pitches.length} pitches · Round 2: ${orderScore}/${G.order.length} sections`,onAgain:intro});
+  intro();
+}
+
+/* ---------------- Comms Lingo Showdown ---------------- */
+function gameWords(el){
+  const G=LESSONS.words.game; let deck,i,score,marks,log,t,timer,speed;
+  const intro=()=>{ el.innerHTML=`<div class="intro"><span class="round-tag">${G.rounds} rounds · ${G.seconds} seconds each</span><h3>Speak the lingo</h3>
+      <p>Pick the right term before the clock runs out. Right or wrong, you’ll see what it means and how people use it at work.</p>
+      <button class="btn" data-go>Start ${icon("stopwatch",18)}</button></div>`; $("[data-go]",el).onclick=start; };
+  const start=()=>{ deck=shuffle(G.pool).slice(0,G.rounds).map(q=>{ const f=Math.random()<.5; return {...q,o:f?[q.o[1],q.o[0]]:q.o,c:f?1-q.c:q.c}; }); i=0;score=0;marks=[];log=[];speed=0; q(); };
+  const q=()=>{ const x=deck[i]; t=G.seconds;
+    el.innerHTML=`${dotsHud(deck.length,i,marks,score,"Round")}<div class="timer"><i id="tb"></i></div>
+      <div class="sentence">${esc(x.s).replace("___",'<span class="blank">&nbsp;</span>')}</div>
+      <div class="choices">${x.o.map((o,k)=>`<button class="btn ${k?"blue":""}" data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="fb"></div>`;
+    $$("[data-k]",el).forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+    clearInterval(timer); const tb=$("#tb",el); requestAnimationFrame(()=>{ tb.style.transition=`width ${G.seconds}s linear`; tb.style.width="0%"; });
+    timer=setInterval(()=>{ t--; if(t<=0) answer(-1); },1000); };
+  const answer=k=>{ clearInterval(timer); const x=deck[i], ok=k===x.c; if(marks[i]!==undefined) return;
+    if(ok){ score++; speed+=t; } marks[i]=ok; log.push({q:x.s,picked:k<0?"(time up)":x.o[k],correct:ok});
+    const tb=$("#tb",el); const w=getComputedStyle(tb).width; tb.style.transition="none"; tb.style.width=w;
+    $$("[data-k]",el).forEach(b=>{ b.disabled=true; const bk=+b.dataset.k; if(bk===x.c) b.classList.add("is-right"); else if(bk===k) b.classList.add("is-wrong"); });
+    $(".hud",el).outerHTML=dotsHud(deck.length,i,marks,score,"Round");
+    $("#fb",el).innerHTML=`<div class="feedback ${ok?"ok":"no"}"><p class="verdict">${icon(ok?"check":"x",20)} ${k<0?"Time’s up.":ok?"Correct.":"Not this time."}</p>
+      <div class="term-card"><p><b>${esc(x.m)}</b></p><p class="usage">${icon("words",16)} ${esc(x.u)}</p></div>
+      <button class="btn sm" data-next>${i<deck.length-1?"Next round":"See my score"} ${icon("arrowR",16)}</button></div>`;
+    $("[data-next]",el).onclick=()=>{ i++; i<deck.length?q():finish(); }; };
+  const finish=()=>finishGame(el,"words",{score,total:deck.length,answers:log,
+    ranks:[{min:.9,t:"Lingo Pro",d:"You speak fluent agency. Nobody can lose you in a status meeting."},{min:.6,t:"Fluent in Meetings",d:"Solid. Look again at the terms that tripped you up."},{min:0,t:"Learning the Lingo",d:"Lots of new words. Flip through the Cool-down cards and go again."}],
+    extra:`${score}/${deck.length} correct · ${speed} seconds to spare`,onAgain:intro});
+  el._cleanup=()=>clearInterval(timer);
+  intro();
+}
+
+/* ---------------- Brief Detective ---------------- */
+function gameBrief(el){
+  const L=LESSONS.brief; let B, found, falses, missPicks, log;
+  const intro=()=>{ B=pickRandom(L.briefs,"lastBrief"); found=[]; falses=0; missPicks=0; log=[];
+    const n=B.segs.filter(s=>s.c).length;
+    el.innerHTML=`<div class="intro"><span class="round-tag">Round 1 of 2 · random brief</span><h3>A brief from ${esc(B.brand)}</h3>
+      <p>Some lines are useful, and some will cause problems later. Find the <b>${n} problems</b>. If you tap a useful line, it counts as a false alarm.</p>
+      <button class="btn" data-go>Open the email ${icon("arrowR",18)}</button></div>`;
+    $("[data-go]",el).onclick=round1; };
+  const round1=()=>{ const n=B.segs.filter(s=>s.c).length;
+    el.innerHTML=`<div class="hud keep"><span id="cnt">Problems 0/${n}</span><span id="fa">False alarms 0</span></div>
+      <div class="memo"><div class="memo-h"><span>From: ${esc(B.from)}</span><span>Subject: ${esc(B.subject)}</span></div>
+      <div class="memo-b">${B.segs.map((s,k)=>(s.c||s.u)?`<button class="seg" data-k="${k}">${esc(s.t)}</button>`:esc(s.t)).join("")}</div></div>
+      <div class="btn-row center" style="margin-top:14px"><button class="btn" data-done>I’m done ${icon("arrowR",16)}</button></div><div class="cluelog" id="log"></div>`;
+    $$(".seg",el).forEach(b=>b.onclick=()=>{ const k=+b.dataset.k, s=B.segs[k]; if(b.classList.contains("found")||b.classList.contains("false")) return;
+      if(s.c){ found.push(k); b.classList.add("found"); $("#log",el).insertAdjacentHTML("afterbegin",`<div class="clue"><b>${icon("target",15)} ${esc(s.c)}:</b> ${esc(s.n)}</div>`); $("#cnt",el).textContent=`Problems ${found.length}/${n}`; if(found.length===n) toast("All "+n+" problems found"); }
+      else { falses++; b.classList.add("false","shake"); $("#fa",el).textContent=`False alarms ${falses}`; $("#log",el).insertAdjacentHTML("afterbegin",`<div class="clue useful"><b>${icon("check",15)} Actually useful:</b> ${esc(s.u)}</div>`); setTimeout(()=>b.classList.remove("shake"),600); } });
+    $("[data-done]",el).onclick=reveal; };
+  const reveal=()=>{ B.segs.forEach((s,k)=>{ const b=$(`.seg[data-k="${k}"]`,el); if(!b) return; b.disabled=true;
+      if(s.c&&!found.includes(k)){ b.classList.add("missed"); $("#log",el).insertAdjacentHTML("afterbegin",`<div class="clue miss"><b>Missed · ${esc(s.c)}:</b> ${esc(s.n)}</div>`); }
+      if(s.u&&!b.classList.contains("false")) b.classList.add("good"); });
+    log.push({brief:B.id,found:found.map(k=>B.segs[k].c),falseAlarms:falses});
+    $("[data-done]",el).parentElement.innerHTML=`<button class="btn" data-r2>Round 2: what’s missing? ${icon("arrowR",16)}</button>`;
+    $("[data-r2]",el).onclick=round2; };
+  const round2=()=>{ const list=shuffle(B.missing), need=B.missing.filter(m=>m.m).length; let on=new Set();
+    const draw=(done=false)=>{ el.innerHTML=`<div class="intro tight"><span class="round-tag">Round 2 of 2</span><h3>What’s not in the brief at all?</h3><p>Some things aren’t vague, they’re just missing. Pick the <b>${need}</b> you’d have to ask for.</p></div>
+      <div class="picklist">${list.map((m,k)=>{ let cls=on.has(k)?"on":""; if(done) cls=on.has(k)?(m.m?"right":"wrong"):(m.m?"missed":"");
+        return `<button class="pick ${cls}" data-k="${k}" ${done?"disabled":""}>${done?icon(m.m?"check":"x",15):""} ${esc(m.t)}${done&&!m.m?`<small>Already in the brief</small>`:""}</button>`; }).join("")}</div>
+      <div class="btn-row center">${done?`<button class="btn" data-fin>See my score ${icon("arrowR",16)}</button>`:`<button class="btn" data-chk ${on.size===need?"":"disabled"}>Check (${on.size}/${need})</button>`}</div>`;
+      if(done){ missPicks=[...on].filter(k=>list[k].m).length; log.push({missingPicked:[...on].map(k=>list[k].t)}); $("[data-fin]",el).onclick=finish; return; }
+      $$(".pick",el).forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; if(on.has(k)) on.delete(k); else if(on.size<need) on.add(k); draw(); });
+      $("[data-chk]",el).onclick=()=>draw(true); };
+    draw(); };
+  const finish=()=>{ const n=B.segs.filter(s=>s.c).length, need=B.missing.filter(m=>m.m).length;
+    finishGame(el,"brief",{score:Math.max(0,found.length+missPicks-falses),total:n+need,answers:log,
+      ranks:[{min:.85,t:"Chief Brief Detective",d:"No vague brief gets past you. Your account director owes you coffee."},{min:.6,t:"Sharp Account Exec",d:"You caught most of it. The ones you missed are the ones that cause late-night revisions."},{min:0,t:"Fresh Recruit",d:"Briefs are tricky. Look at the good brief in Technique, then try a new one."}],
+      extra:`${esc(B.brand)} brief · ${found.length}/${n} problems · ${missPicks}/${need} missing items · ${falses} false alarm${falses===1?"":"s"}`,onAgain:intro}); };
+  intro();
+}
+
+/* ---------------- Fix the Message ---------------- */
+function gameMessage(el){
+  const G=LESSONS.message.game; let items,i,score,marks,houseScore,houseTotal,postScore,log;
+  const intro=()=>{ items=shuffle([...shuffle(G.nailed).slice(0,3).map(n=>({...n,c:3})),...shuffle(G.broken).slice(0,5)]); i=0;score=0;marks=[];houseScore=0;log=[];
+    el.innerHTML=`<div class="intro"><span class="round-tag">Round 1 of 3</span><h3>Message review</h3><p>8 key messages came in for sign-off. What’s wrong with each one? Some of them are already great.</p>
+      <button class="btn" data-go>Start reviewing ${icon("arrowR",18)}</button></div>`; $("[data-go]",el).onclick=item; };
+  const item=()=>{ const it=items[i];
+    el.innerHTML=`${dotsHud(items.length,i,marks,score,"Message")}<article class="pitch flat"><div class="from">${esc(it.b)}</div><p class="hl">“${esc(it.m)}”</p></article>
+      <div class="choices four">${G.opts.map((o,k)=>`<button class="btn" data-k="${k}">${o}</button>`).join("")}</div><div id="fb"></div>`;
+    $$("[data-k]",el).forEach(b=>b.onclick=()=>answer(+b.dataset.k)); };
+  const answer=k=>{ const it=items[i], ok=k===it.c; if(ok) score++; marks[i]=ok; log.push({message:it.m,picked:G.opts[k],correct:ok});
+    $$("[data-k]",el).forEach(b=>{ b.disabled=true; const bk=+b.dataset.k; if(bk===it.c) b.classList.add("is-right"); else if(bk===k) b.classList.add("is-wrong"); });
+    $(".hud",el).outerHTML=dotsHud(items.length,i,marks,score,"Message");
+    $("#fb",el).innerHTML=`<div class="feedback ${ok?"ok":"no"}"><p class="verdict">${icon(ok?"check":"x",20)} ${ok?"Correct.":"It’s "+G.opts[it.c].toLowerCase()+"."}</p><p>${esc(it.why)}</p>
+      ${it.fix?`<div class="fixline">A stronger version: ${esc(it.fix)}</div>`:""}<button class="btn sm" data-next>${i<items.length-1?"Next message":"Round 2: build the house"} ${icon("arrowR",16)}</button></div>`;
+    $("[data-next]",el).onclick=()=>{ i++; i<items.length?item():house(); }; };
+  const house=()=>{ const H=pickRandom(G.houses,"lastHouse");
+    /* t = where it goes, g = which pillar a proof belongs under */
+    const cards=[{t:H.insight,s:"insight"},{t:H.roof,s:"roof"},...H.pillars.flatMap((p,g)=>[{t:p[0],s:"pillar",g},{t:p[1],s:"proof",g}]),...H.bin.map(t=>({t,s:"bin"}))];
+    const tray=shuffle(cards.map((_,k)=>k)); const slots={roof:[null],pillar:[null,null,null],proof:[null,null,null],insight:[null],bin:[null,null]}; let sel=null, checked=false;
+    const placed=()=>Object.values(slots).flat().filter(v=>v!==null);
+    const right=(t,n)=>{ const c=cards[slots[t][n]]; if(!c||c.s!==t) return false; if(t!=="proof") return true; const above=cards[slots.pillar[n]]; return !!above&&above.s==="pillar"&&above.g===c.g; };
+    const slot=(t,n,label)=>{ const v=slots[t][n], c=v!==null?cards[v]:null; let cls=c?"filled":(sel!==null?"armed":""); if(checked&&c) cls+=right(t,n)?" right":" wrong";
+      return `<button class="slot s-${t} ${cls}" data-t="${t}" data-n="${n}" ${checked?"disabled":""}>${c?esc(c.t):label}</button>`; };
+    const draw=()=>{ const pl=placed(), all=pl.length===cards.length;
+      el.innerHTML=`<div class="intro tight"><span class="round-tag">Round 2 of 3</span><h3>Build the house for ${esc(H.brand)}</h3><p>${esc(H.who)}. Tap a card, then tap where it goes. Put each proof under the pillar it supports, and bin the two cards that don’t belong.</p></div>
+        ${checked?"":`<div class="tray">${tray.filter(k=>!pl.includes(k)).map(k=>`<button class="piece ${sel===k?"sel":""}" data-p="${k}">${esc(cards[k].t)}</button>`).join("")||'<span class="muted small">All cards placed. Check your house below.</span>'}</div>`}
+        <div class="house">
+          <div class="roof"><div class="tri"></div><div class="beam">${slot("roof",0,"Key message")}</div></div>
+          <div class="pillars">${[0,1,2].map(n=>`<div class="pcol">${slot("pillar",n,"Pillar "+(n+1))}${slot("proof",n,"Its proof")}</div>`).join("")}</div>
+          <div class="foundation">${slot("insight",0,"Audience insight")}</div>
+          <div class="bin"><div class="slot-label">${icon("trash",14)} Doesn’t belong</div><div class="slots">${slot("bin",0,"Bin")}${slot("bin",1,"Bin")}</div></div>
+        </div>
+        ${checked&&houseScore<cards.length?`<div class="feedback no"><p class="verdict">The finished house</p><p><b>${esc(H.roof)}</b></p><ul>${H.pillars.map(p=>`<li><b>${esc(p[0])}:</b> ${esc(p[1])}</li>`).join("")}</ul><p>${esc(H.insight)}</p></div>`:""}
+        <div class="btn-row center">${checked?`<button class="btn" data-r3>Round 3: plan the content ${icon("arrowR",16)}</button>`:`<button class="btn" data-chk ${all?"":"disabled"}>Check my house</button>`}</div>`;
+      $$("[data-p]",el).forEach(b=>b.onclick=()=>{ sel=sel===+b.dataset.p?null:+b.dataset.p; draw(); });
+      $$(".slot",el).forEach(b=>b.onclick=()=>{ const t=b.dataset.t,n=+b.dataset.n; if(slots[t][n]!==null){ slots[t][n]=null; draw(); return; } if(sel===null){ toast("Tap a card first, then a slot"); return; } slots[t][n]=sel; sel=null; draw(); });
+      const c=$("[data-chk]",el); if(c) c.onclick=()=>{ checked=true; houseTotal=cards.length; houseScore=Object.entries(slots).reduce((a,[t,arr])=>a+arr.filter((_,n)=>right(t,n)).length,0); log.push({house:H.brand,correct:houseScore}); draw(); };
+      const f=$("[data-r3]",el); if(f) f.onclick=()=>content(H); };
+    draw(); };
+  const content=H=>{ const C=H.content, posts=shuffle(C.posts), pm=[]; let n=0; postScore=0;
+    const start=()=>{ el.innerHTML=`<div class="intro tight"><span class="round-tag">Round 3 of 3</span><h3>${esc(H.brand)}’s content pillars</h3></div>
+        <div class="cp"><p class="cp-why"><b>${esc(C.same)}.</b> ${esc(C.note)}</p>${C.p.map(p=>`<div class="cp-row"><div><small>${esc(p[1])}</small><b>${esc((m=>m?H.pillars[m[1]-1][0]:H.insight)(p[1].match(/illar (\d)/)))}</b></div>${icon("arrowR",20)}<div class="cp-to"><b>${esc(p[0])}</b></div></div>`).join("")}</div>
+        <div class="intro tight"><p>Next, sort 6 post ideas into these pillars. One of them doesn’t fit anywhere.</p><button class="btn" data-go>Sort the posts ${icon("arrowR",18)}</button></div>`; $("[data-go]",el).onclick=post; };
+    const post=()=>{ const x=posts[n];
+      el.innerHTML=`${dotsHud(posts.length,n,pm,postScore,"Post")}<article class="pitch flat"><div class="from">Post idea for ${esc(H.brand)}</div><p class="hl">${esc(x.t)}</p></article>
+        <div class="choices four">${[...C.p.map(p=>p[0]),"Doesn’t fit"].map((o,k)=>`<button class="btn" data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="fb"></div>`;
+      $$("[data-k]",el).forEach(b=>b.onclick=()=>{ const k=+b.dataset.k, ok=k===x.p; if(ok) postScore++; pm[n]=ok; log.push({post:x.t,correct:ok});
+        $$("[data-k]",el).forEach(o=>{ o.disabled=true; const ok2=+o.dataset.k; if(ok2===x.p) o.classList.add("is-right"); else if(ok2===k) o.classList.add("is-wrong"); });
+        $(".hud",el).outerHTML=dotsHud(posts.length,n,pm,postScore,"Post");
+        $("#fb",el).innerHTML=`<div class="feedback ${ok?"ok":"no"}"><p class="verdict">${icon(ok?"check":"x",20)} ${ok?"Correct.":"Not this one."}</p><p>${esc(x.why)}</p><button class="btn sm" data-next>${n<posts.length-1?"Next post":"See my score"} ${icon("arrowR",16)}</button></div>`;
+        $("[data-next]",el).onclick=()=>{ n++; n<posts.length?post():finish(posts.length); }; }); };
+    start(); scrollStage(); };
+  const finish=postTotal=>finishGame(el,"message",{score:score+houseScore+postScore,total:items.length+houseTotal+postTotal,answers:log,
+    ranks:[{min:.85,t:"Message Architect",d:"Clients will quote your key messages back to you."},{min:.6,t:"Message Mechanic",d:"You can tell what’s broken. Next step: fix it in one line."},{min:0,t:"Apprentice Builder",d:"Go back to the message house in Technique and rebuild."}],
+    extra:`Messages ${score}/${items.length}, house ${houseScore}/${houseTotal}, content pillars ${postScore}/${postTotal}`,onAgain:intro});
+  intro();
+}
+
+const GAMES={news:gameNews,words:gameWords,brief:gameBrief,message:gameMessage};
+/* =========================================================
+   THE COPY GYM · app shell
+   ========================================================= */
+const store={ get(k,d){ try{ const v=localStorage.getItem("cg3_"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{ localStorage.setItem("cg3_"+k,JSON.stringify(v)); }catch(e){} } };
+const best=id=>store.get("best_"+id,null);
+const IDS=Object.keys(LESSONS).sort((a,b)=>LESSONS[a].order-LESSONS[b].order);
+const STATIONS=[
+  {k:"warmup",t:"Warm-up",i:"flame",d:"3 quick questions"},
+  {k:"technique",t:"Technique",i:"book",d:"Learn the method"},
+  {k:"workout",t:"Workout",i:"dumbbell",d:"The game"},
+  {k:"set",t:"Your set",i:"pencil",d:"Write your own"},
+  {k:"cooldown",t:"Cool-down",i:"cards",d:"Key terms"}
+];
+const prog=id=>store.get("prog_"+id,{});
+const markDone=(id,k)=>{ const p=prog(id); p[k]=true; store.set("prog_"+id,p); };
+const doneCount=id=>STATIONS.filter(s=>prog(id)[s.k]).length;
+const stamps=()=>IDS.filter(id=>doneCount(id)===STATIONS.length).length;
+
+function toast(msg){ let t=$(".toast"); if(!t){ t=document.createElement("div"); t.className="toast"; document.body.appendChild(t); } t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2000); }
+function confetti(el){ const cols=["var(--pink)","var(--yellow)","var(--blue)","var(--mint)","var(--orange)"]; for(let i=0;i<26;i++){ const c=document.createElement("i"); c.className="confetti"; c.style.left=Math.random()*100+"%"; c.style.background=cols[i%5]; c.style.animationDelay=Math.random()*.4+"s"; el.appendChild(c); setTimeout(()=>c.remove(),2200); } }
+
+/* ---------------- player + backend ---------------- */
+const player=()=>store.get("player",null);
+function pid(){ let id=store.get("pid",null); if(!id){ id="p_"+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4); store.set("pid",id); } return id; }
+function logEvent(type,lesson,data){
+  const p=player()||{};
+  const row={ts:new Date().toISOString(),playerId:pid(),name:p.name||"",level:p.level||"",workplace:p.work||"",lesson:lesson?LESSONS[lesson].title:"",type,score:data.score??"",total:data.total??"",data};
+  const local=store.get("log",[]); local.push(row); store.set("log",local.slice(-300));
+  if(CONFIG.ENDPOINT && p.share){
+    try{ fetch(CONFIG.ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(row)}).catch(()=>{}); }catch(e){}
+  }
+}
+function profileModal(onDone){
+  const p=player()||{}, edit=!onDone;
+  const m=document.createElement("div"); m.className="modal-bg";
+  m.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="member-card"><span class="kick">${CONFIG.SITE}</span><b>Membership card</b>${icon("card",26)}</div>
+    <h3 id="mt">${edit?"Your details":"Before your first set"}</h3><p class="muted">${edit?"Change anything here, any time.":"So your scores make sense, tell us a little about you."}</p>
+    <label>First name<input id="pn" value="${esc(p.name||"")}" placeholder="e.g. Su" autocomplete="given-name"></label>
+    <label>Your level<select id="pl">${["","Student or new to comms","Junior (0 to 2 years)","Mid-level (3 to 6 years)","Senior (7+ years)"].map(o=>`<option ${o===p.level?"selected":""} value="${o}">${o||"Choose one"}</option>`).join("")}</select></label>
+    <label>Where you work<select id="pw">${["","Agency","In-house","Freelance","Studying","Other"].map(o=>`<option ${o===p.work?"selected":""} value="${o}">${o||"Choose one"}</option>`).join("")}</select></label>
+    <label class="check"><input type="checkbox" id="ps" ${p.share?"checked":""}> <span>Share my answers with ${CONFIG.FIRST_NAME} to help improve The Copy Gym. Only ${CONFIG.FIRST_NAME} sees them.</span></label>
+    <div class="btn-row"><button class="btn" data-ok>${edit?"Save":"Let’s go "+icon("arrowR",16)}</button><button class="btn white sm" data-skip>${edit?"Cancel":"Skip for now"}</button></div></div>`;
+  document.body.appendChild(m); $("#app").inert=true;
+  const close=save=>{ if(save){ const v={name:$("#pn",m).value.trim(),level:$("#pl",m).value,work:$("#pw",m).value,share:$("#ps",m).checked}; store.set("player",v); if(!edit) logEvent("joined",null,{}); } else if(!edit) store.set("player",{share:false,skipped:true}); m.remove(); $("#app").inert=false; onDone&&onDone(); updatePill(); };
+  $("[data-ok]",m).onclick=()=>close(true); $("[data-skip]",m).onclick=()=>close(false); m.onkeydown=e=>{ if(e.key==="Escape") close(false); };
+  setTimeout(()=>$("#pn",m).focus(),50);
+}
+
+/* ---------------- result card ---------------- */
+function finishGame(el,id,{score,total,ranks,extra,answers,onAgain}){
+  const L=LESSONS[id], pct=score/total, rank=ranks.find(r=>pct>=r.min)||ranks[ranks.length-1];
+  const prev=best(id), isBest=!prev||score>prev.score; if(isBest) store.set("best_"+id,{score,total,rank:rank.t});
+  logEvent("workout",id,{score,total,rank:rank.t,answers}); markDone(id,"workout");
+  const share=`I scored ${score}/${total} on “${L.title}” and got ${rank.t}. Can you beat me?\n${CONFIG.SITE}, comms workouts by ${CONFIG.AUTHOR}${CONFIG.SITE_URL?"\n"+CONFIG.SITE_URL:""}`;
+  el.innerHTML=`<div class="result" style="background:${L.color};${L.dark?"color:#fff":""}">
+      <span class="round-tag">${isBest&&prev?"New personal best":"Final score"}</span>
+      <div class="medal">${icon("trophy",34)}</div><div class="big">${score}<span>/${total}</span></div>
+      <div class="title">${esc(rank.t)}</div><p>${esc(rank.d)}</p><p class="small">${extra}</p>
+      <div class="btn-row center"><button class="btn ink" data-copy>${icon("copy",16)} Copy my score</button>
+        <a class="btn white" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(share)}">${icon("whatsapp",16)} Share</a>
+        <button class="btn white" data-again>${icon("refresh",16)} Again</button></div>
+      <div class="sig">${CONFIG.SITE} · ${CONFIG.AUTHOR}</div></div>
+    <div class="after">${nextOrRest(id,"workout")}</div>`;
+  $("[data-copy]",el).onclick=async()=>{ try{ await navigator.clipboard.writeText(share); toast("Copied. Paste it in the group chat."); }catch(e){ toast("Couldn’t copy on this browser"); } };
+  $("[data-again]",el).onclick=onAgain; bindAfter(el,id);
+  if(pct>=.7) confetti($(".result",el)); updateTabs(id); updatePill();
+}
+
+function nextOrRest(id,k){
+  const i=STATIONS.findIndex(s=>s.k===k), n=STATIONS[i+1];
+  return `<div class="rest">${n?`<button class="btn" data-goto="${n.k}">Next: ${n.t} ${icon("arrowR",16)}</button>`:""}
+    <a class="btn white" href="#/">${icon("cup",16)} Take a break</a><span class="muted small">Your progress is saved. Come back any time.</span></div>`;
+}
+function bindAfter(el,id){ $$("[data-goto]",el).forEach(b=>b.onclick=()=>openStation(id,b.dataset.goto)); }
+
+/* ---------------- rating (Your set) ---------------- */
+const HYPE=/\b(exciting|excited|amazing|passionate|passion|innovative|innovation|revolutionary|world-class|game-?changing|best-in-class|cutting-edge|seamless|leverage|optimi[sz]e|synergy|solutions?|empower|quality|trusted)\b/i;
+const words=s=>(s||"").trim().split(/\s+/).filter(Boolean).length;
+const RUBRICS={
+  headline:(v)=>[
+    ["You wrote a new headline",words(v.headline)>=4&&v.headline.toLowerCase()!==LESSONS.news.tryit.given.toLowerCase()],
+    ["Short enough to scan (under 16 words)",words(v.headline)>0&&words(v.headline)<16],
+    ["Names the brand",/sunny/i.test(v.headline)],
+    ["Has a number, a first, or a place",/\d|first|only|record|city|town|local|downtown/i.test(v.headline)],
+    ["No hype words like “exciting” or “innovative”",!!v.headline&&!HYPE.test(v.headline)],
+    ["Names a CATNIPP value",/conflict|action|timel|novel|impact|proxim|promin/i.test(v.why)]],
+  pitch:(v,b)=>{ const text=v.subject+" "+v.body, terms=["embargo","exclusive","press kit","media advisory","on the record","on background","boilerplate","holding statement","kol","soundbite","op-ed","byline","media list"]; const used=terms.filter(t=>new RegExp("\\b"+t+"s?\\b","i").test(text)).length; return [
+    ["Subject line under 12 words",words(v.subject)>0&&words(v.subject)<12],
+    ["Pitch between 15 and 100 words",words(v.body)>=15&&words(v.body)<=100],
+    ["Uses at least 2 terms from the lesson",used>=2],
+    ["Names the brand",new RegExp(b.name.split(" ")[0],"i").test(text)],
+    ["Uses a fact from the client’s brief",b.facts.test(v.body)],
+    ["Gives a date or time",/\d\s?(am|pm)\b|\b(mon|tues|wednes|thurs|fri|satur|sun)day\b|\b(today|tomorrow)\b|\d+ (july|aug|sept|oct|nov)/i.test(text)],
+    ["Has a clear ask",/\?|would you|could you|let me know|happy to/i.test(v.body)]]; },
+  brief:(v,b)=>[
+    ["Objective uses the client’s target number",b.check.goal.test(v.objective)],
+    ["Audience is specific (5+ words)",words(v.audience)>=5],
+    ["Key message is short (under 12 words), with no hype",words(v.message)>0&&words(v.message)<12&&!HYPE.test(v.message)],
+    ["Deliverables include a press release and a number",/release/i.test(v.deliverables)&&/\d|\b(one|two|five|six|eight|nine|ten|twelve)\b/i.test(v.deliverables)],
+    ["Budget matches what the client said",b.check.budget.test(v.budget)],
+    ["Timeline has a date from the call",b.check.date.test(v.timeline)],
+    ["Success has a number",/\d/.test(v.kpi)],
+    ["Every box says something different",allDifferent(v)]],
+  message:(v,b)=>[
+    ["Starts from a feeling (4+ words)",words(v.feel)>=4],
+    ["Benefit uses a fact from the brief",b.facts.test(v.gives)],
+    ["Key message is short (10 words or fewer)",words(v.message)>0&&words(v.message)<=10],
+    ["No jargon or generic words",!!v.message&&!HYPE.test(v.message)],
+    ["It’s your own line, not one from the brief or the lesson",!!v.message&&![b.say,b.insight,LESSONS.message.house.roof,...LESSONS.message.formulas.map(f=>f.msg)].some(x=>same(x,v.message))],
+    ["All 3 pillars have proof from the brief",[v.p1,v.p2,v.p3].every(x=>words(x)>=3&&b.facts.test(x))],
+    ["2 content pillars, each with a post idea",words(v.c1)>=5&&words(v.c2)>=5],
+    ["Every box says something different",allDifferent(v)]]
+};
+const plain=s=>(s||"").toLowerCase().replace(/[^a-z0-9 ]/g,"").trim();
+const same=(a,b)=>plain(a)===plain(b);
+const allDifferent=v=>{ const a=Object.values(v).map(plain).filter(Boolean); return a.length>1&&new Set(a).size===a.length; };
+
+/* ---------------- stations ---------------- */
+function stWarmup(el,id){
+  const L=LESSONS[id]; const ans=[]; let self=null, i=0;
+  const ask=()=>{ el.innerHTML=`<div class="intro"><span class="round-tag">${icon("flame",14)} Warm-up</span><h3>How often do you do this at work?</h3><p>${esc(L.where)}</p>
+      <div class="stack">${["Not yet","Sometimes","Every week"].map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join("")}</div></div>`;
+    $$("[data-o]",el).forEach(b=>b.onclick=()=>{ self=b.dataset.o; q(); }); };
+  const q=()=>{ const x=L.warmup[i];
+    el.innerHTML=`<div class="wu"><div class="wu-top"><span class="round-tag">Question ${i+1} of ${L.warmup.length}</span><div class="wu-bar"><i style="width:${i/L.warmup.length*100}%"></i></div></div>
+      <h3>${esc(x.q)}</h3><div class="stack">${shuffle(x.o.map((o,k)=>({o,k}))).map(o=>`<button class="opt" data-k="${o.k}">${esc(o.o)}</button>`).join("")}</div></div>`;
+    $$("[data-k]",el).forEach(b=>b.onclick=()=>{ const ok=+b.dataset.k===x.c; ans.push({q:x.q,a:x.o[+b.dataset.k],correct:ok});
+      $$("[data-k]",el).forEach(o=>{ o.disabled=true; if(+o.dataset.k===x.c) o.classList.add("is-right"); }); if(!ok) b.classList.add("is-wrong");
+      const mine=visit; setTimeout(()=>{ if(mine!==visit) return; i++; i<L.warmup.length?q():done(); },850); }); };
+  const done=()=>{ const s=ans.filter(a=>a.correct).length; const lvl=s===3?["Strong start","You know the basics. Go straight to the heavy sets in the workout."]:s===2?["Warmed up","Good base. Technique will fill the gaps."]:["Fresh legs","Perfect, this topic will teach you a lot. Start with Technique."];
+    logEvent("warmup",id,{score:s,total:3,self,answers:ans}); markDone(id,"warmup"); updateTabs(id);
+    el.innerHTML=`<div class="intro"><div class="lvl-ring" style="--p:${s/3*100}"><b>${s}/3</b></div><h3>${lvl[0]}</h3><p>${lvl[1]}</p></div>${nextOrRest(id,"warmup")}`; bindAfter(el,id); };
+  ask();
+}
+function stTechnique(el,id){
+  const L=LESSONS[id], mods=L.learn.map(k=>LEARN[k]); let k=0;
+  const draw=()=>{ const M=mods[k];
+    el.innerHTML=`<div class="tech-top"><span class="round-tag">${icon("book",14)} ${k+1} of ${mods.length}</span><div class="tech-dots">${mods.map((_,j)=>`<button class="${j===k?"on":j<k?"done":""}" data-j="${j}" aria-label="Part ${j+1}"></button>`).join("")}</div></div>
+      <h3 class="tech-h">${esc(M.t)}</h3><p class="tech-i">${esc(M.i)}</p><div class="tech-body">${M.html(L)}</div>
+      <div class="tech-nav"><button class="btn white sm" data-partback ${k?"":"disabled"}>${icon("arrowL",16)} Back</button>${k<mods.length-1?`<button class="btn sm" data-partnext>Next ${icon("arrowR",16)}</button>`:""}</div>
+      ${k===mods.length-1?nextOrRest(id,"technique"):""}`;
+    M.init($(".tech-body",el),L);
+    $$("[data-j]",el).forEach(b=>b.onclick=()=>{ k=+b.dataset.j; draw(); scrollStage(); });
+    const n=$("[data-partnext]",el); if(n) n.onclick=()=>{ k++; draw(); scrollStage(); };
+    $("[data-partback]",el).onclick=()=>{ k=Math.max(0,k-1); draw(); scrollStage(); };
+    if(k===mods.length-1){ markDone(id,"technique"); updateTabs(id); bindAfter(el,id); } };
+  draw();
+}
+/* kind: "brief" (message), "news" (pitch), "notes" (raw call notes for the brief lesson) */
+function briefSheet(b,kind){
+  const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`, row=(k,v)=>`<dt>${k}</dt><dd>${v}</dd>`;
+  const head=`<header style="background:${b.color}"><div><h4>${esc(b.name)} ${esc(b.product)}</h4><p>${esc(b.what)}</p></div></header>`;
+  if(kind==="notes") return `<div class="sheet">${head}<p class="said">“${esc(b.notes)}”</p></div>`;
+  return `<div class="sheet">${head}<dl>${row("Who it’s for",esc(b.who))}${row("What they told us",`<q>${esc(b.insight)}</q>`)}${row("Why buy it",list(b.usps))}${row("What the client wants to say",esc(b.say))}${kind==="news"?row("The launch",list(b.news)):""}${row("Be careful",esc(b.care))}</dl></div>`;
+}
+function stSet(el,id){
+  const L=LESSONS[id], T=L.tryit, saved=store.get("try_"+id,{}); let brand=saved._brand||null;
+  el.innerHTML=`<div class="set"><span class="round-tag">${icon("pencil",14)} Your set</span><h3>${esc(T.prompt)}</h3>
+    ${T.given?`<div class="given">“${esc(T.given)}”</div>`:""}<p class="example">${esc(T.example)}</p>
+    ${T.facts?`<div class="sheet"><h4>What the client told you</h4><ul>${T.facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
+    ${T.brandPick?`<div class="shelf" role="group" aria-label="Pick a client">${BRANDS.map(b=>`<button class="item" data-b="${b.id}" aria-pressed="${brand===b.id}">${productArt(b.id)}<span>${b.name}</span></button>`).join("")}</div><div id="sheet" aria-live="polite"></div>`:""}
+    ${T.fields.map(f=>`${f.h?`<h4 class="sub-h">${esc(f.h)}</h4>`:""}<label class="fl" for="f_${f.k}">${esc(f.label)}</label>${f.long?`<textarea id="f_${f.k}" data-f="${f.k}" placeholder="${esc(f.ph)}">${esc(saved[f.k]||"")}</textarea>`:`<input id="f_${f.k}" data-f="${f.k}" placeholder="${esc(f.ph)}" value="${esc(saved[f.k]||"")}">`}`).join("")}
+    <div class="btn-row" style="margin-top:16px;align-items:center"><button class="btn" data-rate>${icon("star",16)} Rate my answer</button><span class="muted small" id="sv"></span></div>
+    <div id="rating"></div></div>`;
+  const vals=()=>{ const v={}; $$("[data-f]",el).forEach(f=>v[f.dataset.f]=f.value.trim()); return v; };
+  const save=()=>{ store.set("try_"+id,{...vals(),_brand:brand}); $("#sv",el).textContent="Saved on this device"; };
+  $$("[data-f]",el).forEach(f=>f.addEventListener("input",save));
+  const sheet=()=>{ const s=$("#sheet",el); if(!s) return; const b=BRANDS.find(x=>x.id===brand); s.innerHTML=b?briefSheet(b,T.sheet):'<p class="shelf-hint">Pick a product to open its brief.</p>'; };
+  $$(".item",el).forEach(b=>b.onclick=()=>{ brand=b.dataset.b; $$(".item",el).forEach(x=>x.setAttribute("aria-pressed",x===b)); sheet(); save(); }); sheet();
+  $("[data-rate]",el).onclick=()=>{
+    if(T.brandPick&&!brand){ toast("Pick a client first"); return; }
+    const v=vals(); if(!Object.values(v).some(Boolean)){ toast("Write your answer first"); return; }
+    const B=BRANDS.find(b=>b.id===brand); const checks=RUBRICS[T.rubric](v,B); const pass=checks.filter(c=>c[1]).length; const stars=Math.max(1,Math.round(pass/checks.length*5));
+    logEvent("your_set",id,{score:pass,total:checks.length,brand:B?B.name:"",answers:v,stars});
+    markDone(id,"set"); updateTabs(id);
+    const shared=CONFIG.ENDPOINT&&(player()||{}).share;
+    $("#rating",el).innerHTML=`<div class="rating"><div class="stars" aria-label="${stars} out of 5">${[1,2,3,4,5].map(n=>`<span class="${n<=stars?"on":""}" style="--d:${n*90}ms">${icon("star",28)}</span>`).join("")}</div>
+      <p class="r-sum"><b>${pass} of ${checks.length}</b> checks passed</p>
+      <ul class="checks">${checks.map(c=>`<li class="${c[1]?"y":"n"}">${icon(c[1]?"check":"x",16)} ${esc(c[0])}</li>`).join("")}</ul>
+      <p class="muted small">This automatic check covers the basics. It can’t tell if your idea is good. For that, read it out loud, or send it to a friend.${shared?` Your answer was shared with ${CONFIG.FIRST_NAME}.`:""}</p></div>${nextOrRest(id,"set")}`;
+    bindAfter(el,id);
+  };
+}
+function stCooldown(el,id){
+  const L=LESSONS[id];
+  el.innerHTML=`<span class="round-tag">${icon("cards",14)} Cool-down</span><h3 class="tech-h">Words to keep</h3><p class="tech-i">Tap a card to flip it.</p>
+    <div class="flips">${L.words.map((w,k)=>`<button class="flip" style="--d:${k*80}ms"><span class="f-front"><b>${esc(w.en)}</b><small>tap to flip</small></span><span class="f-back"><span>${esc(w.d)}</span><em>${esc(w.use)}</em></span></button>`).join("")}</div>
+    <div class="complete"></div>`;
+  $$(".flip",el).forEach(f=>f.onclick=()=>f.classList.toggle("on"));
+  markDone(id,"cooldown"); updateTabs(id); logEvent("cooldown",id,{});
+  const all=doneCount(id)===STATIONS.length, next=IDS[IDS.indexOf(id)+1];
+  $(".complete",el).innerHTML=all?`<div class="stamp-done">${icon(L.icon,28)}<b>${esc(L.title)}</b><span>Topic complete</span></div><div class="rest">${next?`<a class="btn" href="#/lesson/${next}">Next topic: ${esc(LESSONS[next].title)} ${icon("arrowR",16)}</a>`:""}<a class="btn white" href="#/">Back to the gym floor</a></div>`
+    :`<div class="rest"><a class="btn white" href="#/">${icon("cup",16)} Take a break</a><span class="muted small">Finish all 5 stations to earn this topic’s stamp.</span></div>`;
+  updatePill();
+}
+const ST={warmup:stWarmup,technique:stTechnique,workout:(el,id)=>GAMES[id](el),set:stSet,cooldown:stCooldown};
+
+let stageEl=null, visit=0; /* visit changes on every page or tab change, so late timers know to stop */
+function scrollStage(){ const s=$("#stage"); if(s){ const y=s.getBoundingClientRect().top+scrollY-84; if(Math.abs(scrollY-y)>40) scrollTo({top:y,behavior:"smooth"}); } }
+function openStation(id,k,noScroll){
+  visit++;
+  if(stageEl&&stageEl._cleanup) stageEl._cleanup();
+  const s=$("#stage"); s.innerHTML=""; s.className="stage st-"+k; s._cleanup=null; stageEl=s;
+  store.set("last_"+id,k); $$(".tab").forEach(t=>t.classList.toggle("on",t.dataset.k===k));
+  ST[k](s,id); if(!noScroll) scrollStage();
+}
+function updateTabs(id){ const p=prog(id); $$(".tab").forEach(t=>t.classList.toggle("done",!!p[t.dataset.k])); }
+function updatePill(){ const s=$(".pill-stamps"); if(s) s.innerHTML=`${icon("card",16)} ${stamps()}/${IDS.length} stamps`; }
+
+/* ---------------- pages ---------------- */
+function topbar(){ return `<header class="top"><a class="logo" href="#/"><span class="logo-mark">${icon("dumbbell",18)} The Copy Gym</span><span class="logo-by">by ${CONFIG.AUTHOR}</span></a><button class="pill-stamps" title="Change your details">${icon("card",16)} ${stamps()}/${IDS.length} stamps</button></header>`; }
+
+/* four everyday conversations: [who’s talking, what they say, your answer before, your answer after, why it matters] */
+const SCENES={
+  words:["Your boss","Send it to the KOLs, under embargo.","Sure! (What’s an embargo?)","Sure. Embargo until 9am?","Speak the language"],
+  message:["A friend","So what does your client actually do?","It’s a holistic, end-to-end, innovative…","They keep your phone alive all night.","Know what to say"],
+  news:["A journalist","Why would my readers care?","Um. We have a new logo?","It’s a first, and 300 nurses use it.","Make it news"],
+  brief:["A client","Make it pop! ASAP. Budget’s flexible.","On it! (It’s now 2:47am.)","Love it. By what date, and for how much?","Spot trouble early"]
+};
+const PROPS={
+  words:'<path d="M92 84h34v40H92z" fill="#fffaf0"/><path d="M99 95h20M99 104h20M99 113h12"/>',
+  message:'<path d="M92 98l32-16v36l-32-14z" fill="#ffd23f"/><path d="M96 105v15h8v-12"/><path d="M131 90l7-4M132 100h8M131 110l7 4"/>',
+  news:'<path d="M88 82h42v42H88z" fill="#fffaf0"/><path d="M94 90h30M94 99h13v13H94zM113 100h11M113 107h11M94 118h30"/>',
+  brief:'<path d="M88 94h42v26H88z" fill="#fffaf0"/><path d="M82 125h54M104 107h10"/>'
+};
+const person=(id,ok)=>`<svg viewBox="0 0 150 130" fill="none" stroke="#1a1611" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M14 128c0-28 16-40 40-40s40 12 40 40z" fill="${id==="words"?"#3d5cff":id==="message"?"#ffd23f":id==="news"?"#ff6fae":"#ff8a45"}"/>
+  <circle cx="54" cy="16" r="11" fill="#1a1611"/><path d="M46 76h16v16a8 8 0 0 1-16 0z" fill="#e8b48c"/><circle cx="54" cy="52" r="29" fill="#e8b48c"/>
+  <path d="M25 50c0-20 12-29 29-29s29 9 29 29c-12-2-20-8-25-16-6 9-18 15-33 16z" fill="#1a1611"/>
+  <circle cx="44" cy="56" r="2.5" fill="#1a1611"/><circle cx="65" cy="56" r="2.5" fill="#1a1611"/>
+  ${ok?'<path d="M45 66c5 7 14 7 19 0"/>':'<path d="M47 70c3-5 6 2 9-2s5 1 6 1"/><path d="M39 47l8-2M62 45l8 2" stroke-width="3"/><path d="M93 34c5 7 6 10 6 13a6 6 0 0 1-12 0c0-3 1-6 6-13z" fill="#fff" stroke-width="3"/>'}
+  ${PROPS[id]}</svg>`;
+const drawPanel=(b,ok)=>{ const id=b.dataset.id, s=SCENES[id]; b.dataset.ok=ok?1:""; b.innerHTML=`<span class="pn-cap">${esc(s[4])}</span><span class="pn-them"><small>${esc(s[0])}</small>${esc(s[1])}</span><span class="pn-you">${esc(s[ok?3:2])}</span>${person(id,ok)}<span class="pn-tag">${ok?"After":"Before"}</span>`; };
+function initWhy(){ const ps=$$(".panel"), sw=$$("[data-sw]");
+  const sync=()=>{ const n=ps.filter(p=>p.dataset.ok).length; sw.forEach((b,i)=>b.setAttribute("aria-pressed",i?n===ps.length:n===0)); };
+  ps.forEach(p=>{ drawPanel(p,false); p.onclick=()=>{ drawPanel(p,!p.dataset.ok); sync(); }; });
+  sw.forEach(b=>b.onclick=()=>{ ps.forEach(p=>drawPanel(p,b.dataset.sw==="1")); sync(); }); }
+
+function hub(){
+  const p=player();
+  return `<div class="wrap">${topbar()}
+  <section class="hero">
+    <h1>Train the skills you use every day.</h1>
+    <p class="lede">${p&&p.name?`Welcome back, ${esc(p.name)}. `:""}Four short workouts for PR and comms people, built from real workshop material.</p>
+  </section>
+
+  <nav class="topics" aria-label="The four topics">${IDS.map(id=>{ const L=LESSONS[id]; return `<a href="#/lesson/${id}" style="--c:${L.color};${L.dark?"--on:#fff":""}"><span class="t-n">${L.order}</span><span class="t-t">${esc(L.title)}</span><span class="t-w">${esc(L.where)}</span></a>`; }).join("")}</nav>
+
+  <section class="sec" id="why">
+    <div class="sec-h"><h2>Why these four?</h2></div>
+    <p class="sec-p">Because you’ve been in at least one of these conversations.</p>
+    <div class="sw" role="group" aria-label="Compare"><button data-sw="0" aria-pressed="true">Before the gym</button><button data-sw="1" aria-pressed="false">After the gym</button></div>
+    <div class="strip">${IDS.map(id=>{ const L=LESSONS[id]; return `<button class="panel" data-id="${id}" style="--c:${L.color}" aria-label="${esc(L.title)}: switch between before and after"></button>`; }).join("")}</div>
+  </section>
+
+  <section class="sec" id="workouts">
+    <div class="sec-h"><h2>Now, play</h2></div>
+    <p class="sec-p">New to comms? Start with number 1. Been around a while? Jump in anywhere.</p>
+    <div class="starter">${IDS.map(id=>{ const L=LESSONS[id], b=best(id), d=doneCount(id);
+      const play={words:"10 terms, 10 seconds each. Pick the right word before the clock runs out.",message:"Review 8 key messages, build a message house, then sort posts into content pillars.",news:"You’re the editor. Run the pitch or spike it, then put a mixed-up release back in order.",brief:"Read a client’s email, find the lines that will cause trouble, and spot what’s missing."}[id];
+      return `<a class="game-card" href="#/lesson/${id}" style="background:${L.color};${L.dark?"color:#fff":""}">
+        <div class="gc-top"><h3>${esc(L.title)}</h3><span class="badge-ico">${icon(L.icon,30)}</span></div><p>${play}</p>
+        <div class="meter"><i style="width:${d/STATIONS.length*100}%"></i></div>
+        <div class="meta"><span class="chip">${L.mins}</span><span class="chip">${d===STATIONS.length?icon("check",13)+" Done":d+"/5 stations"}</span>${b?`<span class="chip ink">Best ${b.score}/${b.total}</span>`:""}<span class="go">${d?"Continue":"Start"} ${icon("arrowR",16)}</span></div>
+      </a>`; }).join("")}</div>
+  </section>
+
+  <section class="sec">
+    <div class="about">
+      <div><h2>Hi, I’m ${CONFIG.FIRST_NAME}</h2>
+        <p>I work in creative and comms, and I’ve put together a few writing workshops along the way. The Copy Gym turns those notes into short workouts you can do on your phone.</p>
+        <p>It’s a side project and it’s still growing. If you try it, I’d love to hear what you think and what you’d like next.</p>
+        <div class="btn-row" style="margin-top:16px"><a class="btn" target="_blank" rel="noopener" href="${CONFIG.LINKEDIN}">${icon("linkedin",18)} LinkedIn</a><a class="btn white" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(`Hi ${CONFIG.FIRST_NAME}, I tried The Copy Gym!`)}">${icon("whatsapp",18)} WhatsApp</a></div></div>
+      <div class="about-card"><span class="kick">The Copy Gym</span><div class="ac-row">${IDS.map(id=>`<span style="background:${LESSONS[id].color};${LESSONS[id].dark?"color:#fff":""}">${icon(LESSONS[id].icon,22)}</span>`).join("")}</div><p>4 topics, 20 stations. All brands are made up.</p></div>
+    </div>
+  </section>
+  <footer>${CONFIG.SITE} · ${CONFIG.AUTHOR} · Brands in the games are made up</footer></div>`;
+}
+
+function lessonPage(id){
+  const L=LESSONS[id], p=prog(id);
+  return `<div class="wrap narrow">${topbar()}<a class="back" href="#/">${icon("arrowL",16)} Gym floor</a>
+    <header class="l-head" style="background:${L.color};${L.dark?"color:#fff":""}">
+      <span class="badge-ico big">${icon(L.icon,40)}</span><span class="chip">${esc(L.where)}</span>
+      <h1>${esc(L.title)}</h1><p>${esc(L.tagline)}</p>
+      <div class="walk"><span class="kick">You’ll walk away able to</span>${esc(L.outcome)}</div>
+    </header>
+    <nav class="tabs" aria-label="Stations">${STATIONS.map((s,k)=>`<button class="tab ${p[s.k]?"done":""}" data-k="${s.k}"><span class="tab-i">${icon(s.i,18)}<span class="tab-ok">${icon("check",11)}</span></span><span class="tab-t">${s.t}</span></button>`).join("")}</nav>
+    <section id="stage" class="stage"></section>
+    <footer style="margin-top:28px">${CONFIG.SITE} · ${CONFIG.AUTHOR}</footer></div>`;
+}
+
+/* ---------------- router ---------------- */
+function route(){
+  visit++; $$(".modal-bg").forEach(m=>m.remove()); $("#app").inert=false;
+  if(stageEl&&stageEl._cleanup) stageEl._cleanup(); stageEl=null;
+  const app=$("#app"), m=location.hash.match(/^#\/lesson\/(\w+)/);
+  if(m&&LESSONS[m[1]]){
+    const id=m[1]; app.innerHTML=lessonPage(id); document.title=`${LESSONS[id].title} · ${CONFIG.SITE}`;
+    $$(".tab").forEach(t=>t.onclick=()=>openStation(id,t.dataset.k));
+    const start=()=>{ const p=prog(id); const first=STATIONS.find(s=>!p[s.k]); openStation(id,first?first.k:store.get("last_"+id,"warmup"),true); };
+    window.scrollTo(0,0);
+    if(!player()) profileModal(start); else start();
+  } else {
+    if(location.hash&&!location.hash.startsWith("#/")) return;
+    app.innerHTML=hub(); initWhy(); document.title=`${CONFIG.SITE} · Workouts for comms people`; window.scrollTo(0,0);
+    $$("[data-scroll]").forEach(a=>a.onclick=e=>{ e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth"}); });
+  }
+}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",e=>{ if(e.target.closest(".pill-stamps")) profileModal(); });
+route();
+</script>
+</body>
+</html>
